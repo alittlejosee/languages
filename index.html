@@ -268,15 +268,16 @@ body.pykana .rom{display:none!important}.py-det>summary{list-style:none;cursor:p
 .vc .act{display:flex;gap:4px;margin-top:6px}
 .vc .act .btn{padding:3px 9px;white-space:nowrap}
 .fc-wrap{display:flex;flex-direction:column;align-items:center;gap:14px}
-.fc{width:min(420px,100%);height:250px;perspective:1000px;cursor:pointer}
+.fc{width:min(420px,100%);height:250px;perspective:1000px;cursor:pointer;transition:height .2s}
 .fc-in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
 .fc.flip .fc-in{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;border-radius:22px;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px;text-align:center}
+.face{position:absolute;inset:0;border-radius:22px;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px;text-align:center;justify-content:safe center;overflow-y:auto;overflow-wrap:anywhere;box-sizing:border-box}
 .front{background:linear-gradient(150deg,var(--sky),var(--p));color:#fff;box-shadow:0 10px 24px rgba(91,155,213,.35)}
 .front .hz{font-size:64px;font-weight:700}
 .back{background:#fff;border:2px solid var(--sky);transform:rotateY(180deg)}
 .back .py{font-size:22px;color:var(--p-dark);font-weight:700}
 .back .vi{font-size:20px;font-weight:600}
+.back .fc-ex{font-size:18px;margin-top:6px;line-height:1.5}.back .fc-ex.long{font-size:15px}.back .fc-exvi{font-size:13px;line-height:1.45}
 .grades{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:min(420px,100%)}
 .grades .btn{display:flex;flex-direction:column;align-items:center;padding:6px}
 .grades small{font-size:11px;color:var(--muted);font-weight:500}
@@ -437,7 +438,7 @@ video.pl{width:100%;display:block;border-radius:18px 18px 0 0;background:#000;ma
 .in-c b{font-size:24px;font-weight:600}.in-c i{font-size:11px;color:#6b7c90;font-style:normal}.in-big{font-size:52px;font-weight:600;font-family:"Be Vietnam Pro","Segoe UI",Arial,sans-serif}.in-grid{display:grid;gap:6px}.in-idx{display:grid;gap:10px}.tp-course.lk{opacity:.6}
 @media(max-width:600px){.in-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 .ef-card{perspective:1200px;max-width:460px;height:270px;margin:12px auto 0;cursor:pointer;outline:none}.ef-in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}.ef-card.flip .ef-in{transform:rotateY(180deg)}
-.ef-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;border:2px solid var(--line);background:#fff;box-shadow:0 8px 24px rgba(30,60,110,.1);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;text-align:center;gap:6px}
+.ef-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;border:2px solid var(--line);background:#fff;box-shadow:0 8px 24px rgba(30,60,110,.1);display:flex;flex-direction:column;align-items:center;justify-content:center;justify-content:safe center;padding:18px;text-align:center;gap:6px;overflow-y:auto;overflow-wrap:anywhere;box-sizing:border-box}
 .ef-back{transform:rotateY(180deg);background:linear-gradient(160deg,#f3fbf6,#eef5ff)}.ef-big{font-size:40px;font-weight:700;color:var(--p-dark);line-height:1.2}.ef-hint{position:absolute;bottom:10px;font-size:12px;color:#9aa8b8}.ef-ex{font-size:14.5px;margin-top:8px;max-width:400px}
 .ef-ctl{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:12px}
 .ev-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.ev-card{background:linear-gradient(135deg,#f0fbf3,#eef5ff)!important}.ev-card+.ev-card{background:linear-gradient(135deg,#fff7ea,#eef5ff)!important}@media(max-width:700px){.ev-cards{grid-template-columns:1fr}}
@@ -2543,6 +2544,9 @@ function wordCard(i){
   setTimeout(()=>{ if(m.isConnected) say(v.w,.8); },150);
 }
 /* 3. Thẻ nhớ */
+function fitFc(fc){ fc.style.height=""; const base=fc.offsetHeight||250; let need=base;
+  fc.querySelectorAll(".face").forEach(f=>{ const h=f.style.height; f.style.height="auto"; f.style.bottom="auto"; need=Math.max(need,f.scrollHeight+4); f.style.height=h; f.style.bottom=""; });
+  fc.style.height=Math.min(need,Math.max(320,Math.round(window.innerHeight*.62)))+"px"; }
 function rFlash(el){
   const extra=store.get("srt_cards",[]).filter(w=>!V().some(v=>v.w===w)&&LEX[w]);
   const words=[...V().map(v=>v.w),...extra]; let queue=shuffle(words), seen=0; const total=queue.length;
@@ -2554,8 +2558,9 @@ function rFlash(el){
     $("#cnt").textContent=`Còn ${queue.length} thẻ · đã thuộc ${seen}/${total}`;
     const fc=$("#fc"); fc.classList.remove("flip"); let flipped=false;
     fc.querySelector(".front").innerHTML=`<div class="hz zh">${esc(w)}</div><div style="opacity:.85;font-size:13px">Bấm để lật thẻ</div>`;
-    fc.querySelector(".back").innerHTML=`<div class="py">${esc(pyOf(w))}</div><div class="vi">${esc(meanOf(w))}</div>${ex[0]?`<div class="zh" style="font-size:18px;margin-top:6px">${esc(ex[0])}</div>${romL(ex[0])}<div class="muted" style="font-size:13px">${esc(ex[1])}</div>`:""}`;
-    fc.onclick=()=>{ fc.classList.toggle("flip"); if(!flipped){ flipped=true; say(w); grades(); } };
+    fc.querySelector(".back").innerHTML=`<div class="py">${esc(pyOf(w))}</div><div class="vi">${esc(meanOf(w))}</div>${ex[0]?`<div class="zh fc-ex${ex[0].length>28?" long":""}">${esc(ex[0])}</div>${romL(ex[0])}<div class="muted fc-exvi">${esc(ex[1])}</div>`:""}`;
+    fitFc(fc); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{ if(fc.isConnected) fitFc(fc); });
+    fc.onclick=()=>{ fitFc(fc); fc.classList.toggle("flip"); if(!flipped){ flipped=true; say(w); grades(); } };
     $("#gr").innerHTML=`<button class="btn sm" id="fs">🔊 Nghe</button>${CUR_LANG==="zh"&&hasHan(w)?` <button class="btn sm" id="fd">✍ Xem nét & bộ thủ</button>`:""}`; $("#fs").onclick=e=>{ e.stopPropagation(); say(w); }; if($("#fd")) $("#fd").onclick=e=>{ e.stopPropagation(); wordDetail(w,{py:pyOf(w),vi:meanOf(w),ex:ex[0],exVi:ex[1]}); };
   }
   function grades(){
