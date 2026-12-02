@@ -542,7 +542,8 @@ video.pl{width:100%;display:block;border-radius:18px 18px 0 0;background:#000;ma
 .wtile{position:relative;border:2px solid var(--line);background:#fff;border-radius:18px;padding:12px 10px 10px;display:flex;flex-direction:column;align-items:center;gap:1px;transition:.15s}
 .wtile:hover{border-color:var(--p);transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.06)}
 .wt-n{position:absolute;left:8px;top:6px;font-size:11px;color:var(--muted);font-weight:700}
-.wt-w{font-size:30px;font-weight:700;line-height:1.25}
+.wt-w{font-size:30px;font-weight:700;line-height:1.25;max-width:100%;overflow-wrap:anywhere;text-align:center}.wt-w.l1{font-size:25px}.wt-w.l2{font-size:21px}.wt-w.l3{font-size:17px}
+.wtile{min-width:0;overflow:hidden}.wt-py,.wt-vi{max-width:100%;overflow-wrap:anywhere;text-align:center}
 .wt-py{color:var(--p-dark);font-weight:600;font-size:13px}
 .wt-vi{font-size:12px;color:var(--muted);text-align:center;line-height:1.3}
 .modal.wcard{width:min(440px,100%);padding:0;overflow:auto}
@@ -654,6 +655,7 @@ video.pl{width:100%;display:block;border-radius:18px 18px 0 0;background:#000;ma
 .qt span{font-size:12px;color:var(--muted)}
 .qt em{font-style:normal;font-weight:800;color:var(--no)}
 .sec-t{margin:26px 0 10px;font-size:18px}
+.dsec-img{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:4px 0 10px}.dsec-img img{max-width:min(100%,440px);max-height:300px;background:#fff;border-radius:12px;border:1px solid var(--line);cursor:zoom-in}
 .lcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
 .lcard{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:2px solid var(--line);background:#fff;border-radius:20px;padding:16px;transition:.15s}
 .lcard:hover{border-color:var(--p);transform:translateY(-2px)}
@@ -2489,10 +2491,11 @@ function rWarm(el){
 function rVocab(el){
   const zh=CUR_LANG==="zh";
   el.innerHTML=guide(zh?"Bấm vào một từ để mở thẻ học: nghe đọc mẫu, xem câu ví dụ, <b>nét viết & bộ thủ</b>, tập viết và ghi âm.":"Bấm vào một từ để mở thẻ học: nghe đọc mẫu, câu ví dụ và ghi âm.")+
-    `<div class="wtiles">${V().map((v,i)=>`<button class="wtile" data-k="${i}"><span class="wt-n">${i+1}</span><span class="wt-w zh">${esc(v.w)}</span><span class="wt-py">${CUR_LANG==="ja"?(hasHan(v.w)&&v.py&&!isLatin(v.py)?`<small class="wt-kana">${esc(v.py)}</small>`:"")+esc(jaRomTok(v.w)||v.py):esc(v.py)}</span><span class="wt-vi">${esc(v.vi)}</span></button>`).join("")}</div>`;
+    `<div class="wtiles">${V().map((v,i)=>`<button class="wtile" data-k="${i}"><span class="wt-n">${i+1}</span><span class="wt-w zh${wtLen(v.w)}">${esc(v.w)}</span><span class="wt-py">${CUR_LANG==="ja"?(hasHan(v.w)&&v.py&&!isLatin(v.py)?`<small class="wt-kana">${esc(v.py)}</small>`:"")+esc(jaRomTok(v.w)||v.py):esc(v.py)}</span><span class="wt-vi">${esc(v.vi)}</span></button>`).join("")}</div>`;
   el.querySelectorAll(".wtile").forEach(b=>b.onclick=()=>wordCard(+b.dataset.k));
   markDone(1);
 }
+function wtLen(w){ const n=String(w||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").length; const wide=/[\u3000-\u9fff\uac00-\ud7af]/.test(w); const k=wide?n*1.8:n; return k>16?" l3":k>12?" l2":k>8?" l1":""; }
 function sentPy(zhText){ if(CUR_LANG==="ja") return jaRom(zhText); return tok(zhText).map(t=>isWordy(t)?pyOf(t):t).join(" ").replace(/\s+([，。！？、,.!?])/g,"$1").replace(/\s+/g," ").trim(); }
 function wordExamples(v){
   const out=[]; if(v.ex) out.push([v.ex,v.exVi||""]); if(v.ex2) out.push([v.ex2,v.ex2Vi||""]);
@@ -2598,7 +2601,7 @@ function rGram(el){
 function rDialog(el){
   el.innerHTML=guide("Bấm <b>▶ Nghe cả bài</b> hoặc bấm vào từng câu để nghe.")+
    `<div style="margin-bottom:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn p" id="playAll">▶ Nghe cả bài</button><button class="btn" id="toSh">🎬 Sang Video shadowing</button></div>
-   <div class="dlg">${DLG().map((d,i)=>`${d.sec&&(i===0||DLG()[i-1].sec!==d.sec)?`<div class="dsec">📖 ${esc(d.sec)}</div>`:""}<div class="bub ${d.s==="B"?"r":""}" data-i="${i}" data-zh="${esc(d.zh)}" data-vi="${esc(d.vi)}"><div class="who"><div class="av">${esc(AVOF(d))}</div><div class="wn zh">${esc(d.n||WHO(d.s).name)}</div></div><div class="tx"><div class="zhs zh">${zhLine(tok(d.zh))}</div><div class="vi">${esc(d.vi)}</div></div></div>`).join("")}</div>`;
+   <div class="dlg">${DLG().map((d,i)=>`${d.sec&&(i===0||DLG()[i-1].sec!==d.sec)?`<div class="dsec">📖 ${esc(d.sec)}</div>`:""}${(()=>{ const u=(Array.isArray(d.imgs)?d.imgs:d.img?[d.img]:[]).filter(u=>/^(data:image\/(webp|png|jpe?g|gif);base64,|https:\/\/)/.test(String(u))); return u.length?`<div class="dsec-img">${u.map(x=>`<img src="${esc(x)}" alt="Tranh minh họa" loading="lazy" title="Bấm để phóng to">`).join("")}</div>`:""; })()}<div class="bub ${d.s==="B"?"r":""}" data-i="${i}" data-zh="${esc(d.zh)}" data-vi="${esc(d.vi)}"><div class="who"><div class="av">${esc(AVOF(d))}</div><div class="wn zh">${esc(d.n||WHO(d.s).name)}</div></div><div class="tx"><div class="zhs zh">${zhLine(tok(d.zh))}</div><div class="vi">${esc(d.vi)}</div></div></div>`).join("")}</div>`;
   let tk=0;
   const playLine=(i,chain)=>{ const my=++tk; document.querySelectorAll(".bub").forEach(b=>b.classList.toggle("play",+b.dataset.i===i));
     try{ speechSynthesis.cancel(); const u=utter(DLG()[i].zh,.85);
@@ -2606,6 +2609,7 @@ function rDialog(el){
       speechSynthesis.speak(u); }catch(e){} };
   el.querySelectorAll(".bub").forEach(b=>b.onclick=e=>{ if(e.target.closest(".w")) return; playLine(+b.dataset.i,false); });
   $("#playAll").onclick=()=>playLine(0,true); $("#toSh").onclick=()=>go(5);
+  el.querySelectorAll(".dsec-img img").forEach(im=>im.onclick=()=>{ const m=modal(`<h3>🖼 Tranh minh họa<button class="x" data-close>×</button></h3><img class="tb-img-big" alt="">`,true); m.querySelector(".tb-img-big").src=im.src; });
   markDone(4);
 }
 
