@@ -1441,6 +1441,18 @@ const MOCK_BLOBS={};
 const mockAssets={ upload:async(b,o)=>{ const id=Math.random().toString(36).slice(2,18); MOCK_BLOBS[id]=URL.createObjectURL(b); return {id,url:MOCK_BLOBS[id],sizeBytes:b.size,contentType:(o&&o.type)||b.type}; }, delete:async id=>({deleted:true}), list:async()=>({assets:[],usage:{}}) };
 const blobUrl=id=>MOCK_BLOBS[id]||(SB?SB.storage.from("files").getPublicUrl(id).data.publicUrl:("/_blob/"+id));
 
+/* Bỏ qua các lần cập nhật dữ liệu giống hệt lần trước, tránh vẽ lại trang (giật về chỗ cũ khi đang cuộn) */
+function snapSig(sn){ try{ if(sn&&Array.isArray(sn.docs)) return JSON.stringify(sn.docs.map(d=>[d.id,d.data&&d.data()])); return JSON.stringify([sn&&sn.exists,sn&&sn.data&&sn.data()]); }catch(e){ return null; } }
+function dedupeRef(ref){
+  if(!ref||typeof ref.onSnapshot!=="function") return ref;
+  const orig=ref.onSnapshot.bind(ref);
+  const on=(next,err)=>{ let last; return orig(sn=>{ const g=snapSig(sn); if(g!==null&&g===last) return; last=g; next(sn); },err); };
+  return new Proxy(ref,{get:(t,k)=>k==="onSnapshot"?on:(typeof t[k]==="function"?t[k].bind(t):t[k])});
+}
+function dedupeDb(db){
+  const c=(...a)=>dedupeRef(db.collection(...a)), d=(...a)=>dedupeRef(db.doc(...a));
+  return new Proxy(db,{get:(t,k)=>k==="__dd"?true:k==="collection"?c:k==="doc"?d:(typeof t[k]==="function"?t[k].bind(t):t[k])});
+}
 async function initCaps(){
   const local = location.protocol==="file:" && !window.claude;
   if(local){ DB=makeMockDb(); ASSETS=mockAssets; IS_ADMIN=true; IS_OWNER=true; ME={name:"Chế độ thử",avatarUrl:"",isOwner:true}; UID="local"; }
@@ -1459,6 +1471,7 @@ async function initCaps(){
   const pf=myProfile(); if(pf&&pf.name) $("#accName").textContent=pf.name;
   $("#adminBtn").classList.add("hidden"); renderAdmNav();
   $("#upBtn").classList.toggle("hidden",!(ADM()&&ASSETS&&DB));
+  if(DB&&!DB.__dd) DB=dedupeDb(DB);
   if(!DB){ docsState="off"; lessonsState="off"; PROFILE_CHECKED=true; ACCESS_LOADED=true; renderAll(); return; }
   const timer=setTimeout(()=>{ if(docsState==="loading"){docsState="slow";} if(lessonsState==="loading"){lessonsState="slow";} renderAll(); },10000);
   DB.collection("docs").onSnapshot(s=>{ DOCS=s.docs.map(d=>Object.assign({id:d.id},d.data())).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)); docsState="ok"; renderAll(); }, e=>{ docsState="err"; renderAll(); });
@@ -1877,7 +1890,13 @@ function renderAdmNav(cnt){ if(cnt) ADM_CNT=cnt; const box=$("#admNav"), bn=$("#
   box.innerHTML=`<div class="sng" data-g="adm"><button class="sng-h" data-gt="adm"><span>${canManage()?"🛠 Quản trị":"🧑‍🏫 Giáo viên"}</span><em>▾</em></button><div class="sng-b">`+navFor().map(n=>{ const c=ADM_CNT[n[0]]; const badge=n[0]==="overview"&&pend?`<b class="sn-badge warn">⏳${pend}</b>`:(c!==undefined&&c!==""?`<b class="sn-badge">${esc(String(c))}</b>`:""); return `<button class="sn sn-adm" data-go="admin-${n[0]}" data-v="admin" data-at="${n[0]}"><i>${n[1]}</i><span>${esc(n[2])}</span>${badge}</button>`; }).join("")+`</div></div>`;
   applyNavState(); markAdmNav(); }
 function markAdmNav(){ const v=curView(); document.querySelectorAll("[data-at]").forEach(b=>b.classList.toggle("on",v==="admin"&&b.dataset.at===admTab)); const bn=$("#bnAdm"); if(bn) bn.classList.toggle("on",v==="admin"); }
-async function renderAdmin(){
+let ADM_RENDERING=0;
+async function renderAdmin(){ const y=window.scrollY, act=document.activeElement, aid=act&&act.id, ss=act&&act.selectionStart, inner=[...document.querySelectorAll("#v-admin .adm-side nav, #v-admin [data-keepscroll]")].map(e=>e.scrollTop);
+  ADM_RENDERING++; try{ await renderAdmin0(); } finally { ADM_RENDERING--; }
+  if(curView()==="admin"){ if(Math.abs(window.scrollY-y)>1) window.scrollTo(0,y); [...document.querySelectorAll("#v-admin .adm-side nav, #v-admin [data-keepscroll]")].forEach((e,i)=>{ if(inner[i]!=null) e.scrollTop=inner[i]; });
+    if(aid&&document.activeElement!==act){ const n=document.getElementById(aid); if(n&&/INPUT|TEXTAREA/.test(n.tagName)){ n.focus(); try{ if(ss!=null) n.setSelectionRange(ss,ss); }catch(e){} } } }
+}
+async function renderAdmin0(){
   if(curView()!=="admin") return;
   const box=$("#admBody");
   if(!canTeach()){ box.innerHTML=`<div class="adm-lockpage"><div class="card empty"><div class="ic">🔒</div><b>Trang quản trị</b><br>Trang này chỉ dành cho quản trị viên 舒如天上星.<br><button class="btn p sm" style="margin-top:12px" data-go="home">← Về trang học viên</button></div></div>`; return; }
