@@ -994,7 +994,7 @@ body.amb-rain .amb-cloud{background:rgba(150,162,182,.85)}
 @keyframes ambRainDrift{to{transform:translateX(4%)}}
 @media(prefers-reduced-motion:reduce){.amb-raincloud{animation:none}}
 .tb-other{color:#8a99ab;margin:0 2px}
-.gp-d{white-space:pre-line}.gdp{margin-top:10px;border:1px solid var(--line);border-radius:12px;background:#fbfdff}.gdp>summary{cursor:pointer;padding:8px 12px;font-weight:700;color:var(--p-dark);list-style:none}.gdp>summary::-webkit-details-marker{display:none}.gdp>summary:before{content:"▸ ";}.gdp[open]>summary:before{content:"▾ "}.gdp-b{padding:0 14px 12px;white-space:pre-line;line-height:1.7;font-size:14.5px}.gcmp-w{overflow-x:auto;padding:0 10px 10px}.gcmp{border-collapse:collapse;width:100%;font-size:14px;min-width:420px}.gcmp th{background:#eef5ff;color:#2a4a6e;text-align:left;padding:7px 9px;border:1px solid #dbe6f3}.gcmp td{padding:7px 9px;border:1px solid #e6edf5;vertical-align:top;line-height:1.5}.gcmp td.gk{font-weight:700;background:#fffaf0}.gcmp-n{padding:0 14px 12px;font-size:13.5px;color:#5a6b7d;white-space:pre-line}.gerr{padding:0 12px 12px;display:grid;gap:8px}.ge{background:#fff;border:1px solid #f1e2e2;border-radius:10px;padding:8px 10px;font-size:14.5px;line-height:1.6}.ge-x{color:#c0392b;font-weight:800}.ge-v{color:#1e8e4e;font-weight:800}.ge s{color:#a04a4a}.ge-w{color:#5a6b7d;font-size:13.5px}.gp .formula{white-space:pre-line}
+.gp-d{white-space:pre-line}.vc-list{display:grid;gap:6px}.vc-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.vc-l{min-width:150px;font-size:14px;font-weight:600}.vc-row select{flex:1;min-width:180px;max-width:100%;font-size:13px;padding:5px 8px;border-radius:10px;border:1.5px solid var(--line)}.gdp{margin-top:10px;border:1px solid var(--line);border-radius:12px;background:#fbfdff}.gdp>summary{cursor:pointer;padding:8px 12px;font-weight:700;color:var(--p-dark);list-style:none}.gdp>summary::-webkit-details-marker{display:none}.gdp>summary:before{content:"▸ ";}.gdp[open]>summary:before{content:"▾ "}.gdp-b{padding:0 14px 12px;white-space:pre-line;line-height:1.7;font-size:14.5px}.gcmp-w{overflow-x:auto;padding:0 10px 10px}.gcmp{border-collapse:collapse;width:100%;font-size:14px;min-width:420px}.gcmp th{background:#eef5ff;color:#2a4a6e;text-align:left;padding:7px 9px;border:1px solid #dbe6f3}.gcmp td{padding:7px 9px;border:1px solid #e6edf5;vertical-align:top;line-height:1.5}.gcmp td.gk{font-weight:700;background:#fffaf0}.gcmp-n{padding:0 14px 12px;font-size:13.5px;color:#5a6b7d;white-space:pre-line}.gerr{padding:0 12px 12px;display:grid;gap:8px}.ge{background:#fff;border:1px solid #f1e2e2;border-radius:10px;padding:8px 10px;font-size:14.5px;line-height:1.6}.ge-x{color:#c0392b;font-weight:800}.ge-v{color:#1e8e4e;font-weight:800}.ge s{color:#a04a4a}.ge-w{color:#5a6b7d;font-size:13.5px}.gp .formula{white-space:pre-line}
 /* ===== Game du lịch Trung Quốc ===== */
 .tp-hero{background:linear-gradient(135deg,#fff7ea,#eaf4ff);border:1px solid var(--line);border-radius:20px;padding:20px 22px;margin:6px 0 14px;position:relative;overflow:hidden}
 .tp-hero:after{content:"🗺️";position:absolute;right:-6px;bottom:-18px;font-size:110px;opacity:.12;transform:rotate(-12deg)}
@@ -1379,10 +1379,23 @@ const lvName=id=>{ const l=LEVELS.find(x=>x.id===id); return l?l.full:id; };
 
 /* Giọng đọc theo ngôn ngữ của bài */
 let CUR_LANG="zh";
-const VOICE_PREF=/Google|Natural|Xiaoxiao|Ting|Kyoko|Samantha|Anna|Monica|Milena|Thomas|Yuna|Neural/i;
-function voiceFor(lang){ try{ const code=LANGS[lang].tts, base=code.split("-")[0]; const vs=speechSynthesis.getVoices();
-  return vs.find(v=>v.lang.replace("_","-").toLowerCase()===code.toLowerCase()&&VOICE_PREF.test(v.name))||vs.find(v=>v.lang.replace("_","-").toLowerCase()===code.toLowerCase())||vs.find(v=>v.lang.toLowerCase().startsWith(base))||null; }catch(e){ return null; } }
-function utter(text, rate){ const u=new SpeechSynthesisUtterance(text); u.lang=LANGS[CUR_LANG].tts; u.rate=rate||0.9; const v=voiceFor(CUR_LANG); if(v) u.voice=v; return u; }
+const VOICE_GOOD={zh:/Xiaoxiao|Yunxi|Xiaoyi|Yunjian|Yunyang|Xiaohan|Tingting|Ting-Ting|Lili|Yu-?shu|Lilian/i,ja:/Nanami|Keita|Aoi|Daichi|Mayu|Shiori|Kyoko|Otoya|O-ren|Hattori/i,es:/Elvira|Alvaro|Álvaro|Ximena|Abril|Monica|Mónica|Jorge|Marisol|Lucia|Lucía/i,
+ fr:/Denise|Henri|Eloise|Vivienne|Remy|Rémy|Thomas|Audrey|Aurélie|Marie/i,de:/Katja|Conrad|Amala|Killian|Seraphina|Florian|Anna|Petra|Markus|Helena|Yannick/i,ru:/Svetlana|Dmitry|Dariya|Milena|Yuri|Katya/i,
+ ko:/SunHi|Sun-Hi|InJoon|Hyunsu|Yuna|Sora|Minsu|Jian/i,en:/Aria|Jenny|Guy|Ava|Andrew|Emma|Brian|Samantha|Allison|Evan|Nathan|Zoe/i};
+const VOICE_BAD=/eSpeak|Compact|Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Deranged|Good News|Hysterical|Jester|Junior|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Fred|Ralph|Kathy|Grandma|Grandpa|Eddy|Flo|Reed|Rocko|Sandy|Shelley|Novelty/i;
+function voiceScore(v,lang){ const code=LANGS[lang].tts.toLowerCase(), base=code.split("-")[0], vl=String(v.lang||"").replace("_","-").toLowerCase(), n=v.name||"";
+  if(!vl.startsWith(base)) return -1e9; let s=0;
+  if(vl===code) s+=100; else if(base==="zh"&&/tw|hk|mo|yue|hant/.test(vl+" "+n.toLowerCase())) s-=120; else if(base==="zh"&&/cantonese|taiwan|hong kong|粤|臺|台/i.test(n)) s-=120; else s+=30;
+  if(/Natural|Neural/i.test(n)) s+=70; if(/Online/i.test(n)) s+=15; if(/Premium|Enhanced|Siri|Cao cấp|Nâng cao/i.test(n)) s+=55; if(/Google/i.test(n)) s+=35;
+  if(VOICE_GOOD[lang]&&VOICE_GOOD[lang].test(n)) s+=25; if(/Multilingual/i.test(n)) s-=20; if(VOICE_BAD.test(n)) s-=300; if(v.localService===false) s+=3; return s; }
+let VOICE_CACHE={};
+if("speechSynthesis" in window){ try{ speechSynthesis.addEventListener("voiceschanged",()=>{ VOICE_CACHE={}; }); }catch(e){} }
+function voicesFor(lang){ if(VOICE_CACHE[lang]) return VOICE_CACHE[lang]; try{ const vs=speechSynthesis.getVoices(); if(!vs.length) return [];
+  const r=vs.map(v=>[v,voiceScore(v,lang)]).filter(x=>x[1]>-1e8).sort((a,b)=>b[1]-a[1]).map(x=>x[0]); VOICE_CACHE[lang]=r; return r; }catch(e){ return []; } }
+function voiceFor(lang){ try{ const list=voicesFor(lang); if(!list.length) return null; let pick=null; try{ pick=localStorage.getItem("srt_voice_"+lang); }catch(e){}
+  return (pick&&list.find(v=>v.voiceURI===pick||v.name===pick))||list[0]; }catch(e){ return null; } }
+function ttsRate(){ try{ const r=+localStorage.getItem("srt_tts_rate"); return r>0?r:1; }catch(e){ return 1; } }
+function utter(text, rate){ const u=new SpeechSynthesisUtterance(text); u.lang=LANGS[CUR_LANG].tts; u.rate=Math.min(1.6,(rate||0.9)*ttsRate()); const v=voiceFor(CUR_LANG); if(v){ try{ u.voice=v; u.lang=v.lang; }catch(e){} } return u; }
 if("speechSynthesis" in window){ try{ speechSynthesis.getVoices(); }catch(e){} }
 /* Giọng đọc trực tuyến dự phòng khi máy chưa cài giọng của ngôn ngữ đó */
 let NET_AU=null, NET_GEN=0;
@@ -3248,6 +3261,10 @@ function openSettings(){
     <div class="set-sec"><h4>Kiểu chữ Hán <button class="linkbtn" id="setFontAll" style="font-size:13px;margin-left:6px">Kiểu chữ các nước khác ›</button></h4><div class="seg" id="setFont">${[["kai","Chữ Khải 楷"],["modern","Hiện đại"],["song","Tống thể"]].map(o=>`<button data-v="${o[0]}" class="${f===o[0]?"on":""}">${o[1]}</button>`).join("")}</div>
       <div class="zh" id="fontPrev" style="font-size:30px;margin-top:8px">认识你很高兴</div></div>
     <div class="set-sec"><details class="py-det" ${store.get("srt_py_open",false)?"open":""}><summary><h4 style="margin:0;display:inline">Phiên âm trên chữ</h4> <span class="muted py-sum">${Object.keys(PY_OPTS).map(l=>LANGS[l].flag+" "+((PY_OPTS[l].find(o=>o[0]===pyMode(l))||[,""])[1])).join(" · ")}</span><i class="kn-chev">▾</i></summary><p class="muted" style="font-size:12px;margin:6px 0 8px">Chọn riêng cho từng ngôn ngữ.</p><div class="py-set">${Object.keys(PY_OPTS).map(l=>`<div class="py-row"><span>${LANGS[l].flag} ${esc(LANGS[l].name)}</span><div class="seg sm" data-pyl="${l}">${PY_OPTS[l].map(o=>`<button data-pv="${o[0]}" class="${pyMode(l)===o[0]?"on":""}">${esc(o[1])}</button>`).join("")}</div></div>`).join("")}</div></details></div>
+    <div class="set-sec"><h4>🔊 Giọng đọc</h4><div class="muted" style="font-size:12px;margin:2px 0 8px">Web tự chọn giọng chuẩn của từng nước (Phổ thông Bắc Kinh, Tokyo, Madrid, Paris, Moskva, Seoul…), ưu tiên giọng tự nhiên (⭐). Bạn có thể tự đổi giọng và bấm ▶ để nghe thử.</div>
+      <div class="vc-list" id="setVoices"></div>
+      <div class="muted" style="font-size:12px;margin:10px 0 4px">Tốc độ đọc</div><div class="seg" id="setRate">${[[0.85,"Chậm"],[1,"Vừa"],[1.15,"Tự nhiên"]].map(o=>`<button data-v="${o[0]}" class="${Math.abs(ttsRate()-o[0])<.01?"on":""}">${o[1]}</button>`).join("")}</div>
+      <details style="margin-top:8px"><summary class="muted" style="font-size:12.5px;cursor:pointer">Giọng vẫn nghe giống máy?</summary><div class="muted" style="font-size:12.5px;line-height:1.6;margin-top:6px">• Trên máy tính: mở web bằng <b>Microsoft Edge</b> – có sẵn giọng «Natural» rất giống người thật cho mọi ngôn ngữ.<br>• iPhone / iPad / Mac: Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → chọn ngôn ngữ → tải giọng <b>Nâng cao</b> hoặc <b>Cao cấp</b>, rồi tải lại trang.<br>• Android: Cài đặt → Hệ thống → Ngôn ngữ → Đầu ra chuyển văn bản thành giọng nói → Công cụ của Google → cài dữ liệu giọng nói cho ngôn ngữ cần học.</div></details></div>
     <div class="set-sec"><h4>Cỡ chữ trong bài học & bài đọc</h4><div class="seg" id="setSize"><button data-d="-1">A−</button><button disabled id="sizeV" style="min-width:64px">${Math.round(SET.size*100)}%</button><button data-d="1">A+</button></div></div>
     <div style="text-align:right"><button class="btn p" data-close>Xong</button></div>`);
   drawThemeBtns();
@@ -3257,9 +3274,21 @@ function openSettings(){
   m.querySelectorAll("#setFont button").forEach(b=>b.onclick=()=>{ setFont(b.dataset.v); const fs=$("#fontSel"); if(fs) fs.value=b.dataset.v; m.querySelectorAll("#setFont button").forEach(x=>x.classList.toggle("on",x===b)); });
   { const pd=m.querySelector(".py-det"); if(pd) pd.addEventListener("toggle",()=>store.set("srt_py_open",pd.open)); }
   m.querySelectorAll("[data-pyl]").forEach(g=>g.querySelectorAll("[data-pv]").forEach(b=>b.onclick=()=>{ setPyMode(g.dataset.pyl,b.dataset.pv); g.querySelectorAll("[data-pv]").forEach(x=>x.classList.toggle("on",x===b)); const su=m.querySelector(".py-sum"); if(su) su.textContent=Object.keys(PY_OPTS).map(l=>LANGS[l].flag+" "+((PY_OPTS[l].find(o=>o[0]===pyMode(l))||[,""])[1])).join(" · "); }));
+  renderVoiceSet(m);
+  m.querySelectorAll("#setRate button").forEach(b=>b.onclick=()=>{ try{ localStorage.setItem("srt_tts_rate",b.dataset.v); }catch(e){} m.querySelectorAll("#setRate button").forEach(x=>x.classList.toggle("on",x===b)); });
   m.querySelectorAll("#setSize [data-d]").forEach(b=>b.onclick=()=>{ SET.size=Math.max(.8,Math.min(1.6,Math.round((SET.size+(+b.dataset.d)*.1)*10)/10)); saveSet(); $("#sizeV").textContent=Math.round(SET.size*100)+"%"; });
 }
 $("#gearBtn").onclick=openSettings;
+const VOICE_SAMPLE={zh:"你好，很高兴认识你。",ja:"こんにちは。はじめまして。",en:"Hello, nice to meet you.",de:"Hallo, freut mich, dich kennenzulernen.",es:"Hola, encantado de conocerte.",ru:"Здравствуйте, очень приятно.",fr:"Bonjour, enchanté de faire votre connaissance.",ko:"안녕하세요, 만나서 반갑습니다."};
+function renderVoiceSet(m){ const box=m.querySelector("#setVoices"); if(!box) return;
+  if(!("speechSynthesis" in window)){ box.innerHTML=`<div class="muted" style="font-size:13px">Trình duyệt này không hỗ trợ giọng đọc; web sẽ dùng giọng đọc trực tuyến.</div>`; return; }
+  const draw=()=>{ VOICE_CACHE={};
+    box.innerHTML=Object.keys(LANGS).map(l=>{ const list=voicesFor(l), cur=voiceFor(l); let saved=""; try{ saved=localStorage.getItem("srt_voice_"+l)||""; }catch(e){}
+      const star=v=>/Natural|Neural|Premium|Enhanced|Siri|Google/i.test(v.name)?"⭐ ":"";
+      return `<div class="vc-row"><span class="vc-l">${LANGS[l].flag} ${esc(LANGS[l].name)}</span>${list.length?`<select data-vl="${l}"><option value="">Tự động${cur?" – "+esc(star(cur)+cur.name):""}</option>${list.map(v=>`<option value="${esc(v.voiceURI)}" ${saved===v.voiceURI?"selected":""}>${esc(star(v)+v.name)} (${esc(v.lang)})</option>`).join("")}</select>`:`<span class="muted" style="font-size:12.5px;flex:1">Máy chưa có giọng này – dùng giọng trực tuyến</span>`}<button class="btn sm" data-vt="${l}">▶</button></div>`; }).join("");
+    box.querySelectorAll("select[data-vl]").forEach(sel=>sel.onchange=()=>{ try{ sel.value?localStorage.setItem("srt_voice_"+sel.dataset.vl,sel.value):localStorage.removeItem("srt_voice_"+sel.dataset.vl); }catch(e){} });
+    box.querySelectorAll("[data-vt]").forEach(b=>b.onclick=()=>{ const o=CUR_LANG; CUR_LANG=b.dataset.vt; say(VOICE_SAMPLE[b.dataset.vt]||"",0.95); CUR_LANG=o; }); };
+  draw(); if(!speechSynthesis.getVoices().length){ const h=()=>{ speechSynthesis.removeEventListener("voiceschanged",h); if(box.isConnected) draw(); }; speechSynthesis.addEventListener("voiceschanged",h); } }
 function sizeButtons(){ return `<div class="seg"><button data-zs="-1">A−</button><button data-zs="1">A+</button></div>`; }
 function bindSize(root){ root.querySelectorAll("[data-zs]").forEach(b=>b.onclick=()=>{ SET.size=Math.max(.8,Math.min(1.6,Math.round((SET.size+(+b.dataset.zs)*.1)*10)/10)); saveSet(); toast("Cỡ chữ "+Math.round(SET.size*100)+"%"); }); }
 
