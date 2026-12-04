@@ -994,7 +994,53 @@ body.amb-rain .amb-cloud{background:rgba(150,162,182,.85)}
 @keyframes ambRainDrift{to{transform:translateX(4%)}}
 @media(prefers-reduced-motion:reduce){.amb-raincloud{animation:none}}
 .tb-other{color:#8a99ab;margin:0 2px}
-.gp-d{white-space:pre-line}.vc-list{display:grid;gap:6px}.vc-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.vc-l{min-width:150px;font-size:14px;font-weight:600}.vc-row select{flex:1;min-width:180px;max-width:100%;font-size:13px;padding:5px 8px;border-radius:10px;border:1.5px solid var(--line)}.gdp{margin-top:10px;border:1px solid var(--line);border-radius:12px;background:#fbfdff}.gdp>summary{cursor:pointer;padding:8px 12px;font-weight:700;color:var(--p-dark);list-style:none}.gdp>summary::-webkit-details-marker{display:none}.gdp>summary:before{content:"▸ ";}.gdp[open]>summary:before{content:"▾ "}.gdp-b{padding:0 14px 12px;white-space:pre-line;line-height:1.7;font-size:14.5px}.gcmp-w{overflow-x:auto;padding:0 10px 10px}.gcmp{border-collapse:collapse;width:100%;font-size:14px;min-width:420px}.gcmp th{background:#eef5ff;color:#2a4a6e;text-align:left;padding:7px 9px;border:1px solid #dbe6f3}.gcmp td{padding:7px 9px;border:1px solid #e6edf5;vertical-align:top;line-height:1.5}.gcmp td.gk{font-weight:700;background:#fffaf0}.gcmp-n{padding:0 14px 12px;font-size:13.5px;color:#5a6b7d;white-space:pre-line}.gerr{padding:0 12px 12px;display:grid;gap:8px}.ge{background:#fff;border:1px solid #f1e2e2;border-radius:10px;padding:8px 10px;font-size:14.5px;line-height:1.6}.ge-x{color:#c0392b;font-weight:800}.ge-v{color:#1e8e4e;font-weight:800}.ge s{color:#a04a4a}.ge-w{color:#5a6b7d;font-size:13.5px}.gp .formula{white-space:pre-line}
+.gp-d{white-space:pre-line}.ww-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px;padding:10px 12px;background:#fff;border:1.5px solid var(--line);border-radius:16px;box-shadow:0 4px 14px rgba(30,60,110,.06)}
+.ww-kk{display:inline-flex}.ww-kk button{display:flex;flex-direction:column;align-items:center;line-height:1.1;padding:5px 12px}.ww-kk button b{font-size:15px}.ww-kk button small{font-size:10.5px;opacity:.75}.ww-kk.sm button{padding:4px 10px}
+.ww-card{margin-bottom:14px;padding:14px 16px;border:1.5px solid var(--line)}
+.ww-head{display:flex;align-items:center;gap:14px;justify-content:center;position:relative;padding:4px 0 8px}
+.ww-say{position:absolute;left:0;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:0;background:var(--p);color:#fff;font-size:16px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.ww-word{text-align:center}.ww-w{font-size:40px;font-weight:700;line-height:1.15}.ww-r{font-size:18px;color:#5a6b7d;margin-top:2px}.ww-rom{font-weight:800;color:var(--p-dark);font-size:17px}.ww-vi{color:#3d4b5c;font-size:15px}
+.ww-tools{display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:center;margin:6px 0 10px;padding:6px;background:#f5f8fc;border-radius:14px}
+.ww-t{border:0;background:transparent;padding:6px 10px;border-radius:10px;font:600 13px inherit;cursor:pointer;color:#34465a}.ww-t:hover{background:#e8eef7}.ww-t.on{background:var(--p-soft);color:var(--p-dark)}.ww-t.red{color:#d9534f}.ww-t.rec{background:#ffe3e0;color:#c0392b}.ww-sep{width:1px;height:20px;background:#d5deea;margin:0 4px}
+.ww-cells{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.ww-cell,.ww-img{position:relative;border:2px solid #c9d6e6;border-radius:12px;background:#fff;overflow:hidden;flex:none}
+.ww-cell{background-image:linear-gradient(#dfe7f1,#dfe7f1),linear-gradient(#dfe7f1,#dfe7f1);background-size:100% 1.5px,1.5px 100%;background-position:center,center;background-repeat:no-repeat}
+.ww-cells[lang=zh] .ww-cell,.ww-cells[lang=ja] .ww-cell{background-image:repeating-linear-gradient(90deg,#d6e0ec 0 6px,transparent 6px 11px),repeating-linear-gradient(0deg,#d6e0ec 0 6px,transparent 6px 11px);background-size:100% 1.5px,1.5px 100%}
+.ww-cells.ruled .ww-cell{background-image:linear-gradient(#dfe7f1,#dfe7f1),linear-gradient(#e8a5a5,#e8a5a5),linear-gradient(#dfe7f1,#dfe7f1);background-size:100% 1.5px,100% 1.5px,100% 1.5px;background-position:0 28%,0 72%,0 50%}
+.ww-img img{width:100%;height:100%;object-fit:cover}
+.ww-cell canvas{position:absolute;inset:0}.ww-i{touch-action:none;cursor:crosshair}
+.ww-cells.hideg .ww-g{opacity:0}
+.ww-play{position:absolute;left:4px;top:4px;z-index:3;width:24px;height:24px;border-radius:7px;border:0;background:var(--p);color:#fff;font-size:11px;cursor:pointer;opacity:.9}
+.ww-sub{position:absolute;right:6px;bottom:3px;font-size:12px;color:#7b8a9c;z-index:2;pointer-events:none}
+.ww-badge{position:absolute;right:4px;top:3px;font-size:11px;z-index:3;pointer-events:none}
+.ww-cell.ok{border-color:#2e9b5d}.ww-cell.mid{border-color:#e0a91b}.ww-cell.bad{border-color:#d9534f}
+.ww-anim{position:absolute;inset:0;z-index:2;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;transition:opacity .45s}.ww-anim.fade{opacity:0}
+.ww-svgt{fill:transparent;stroke:var(--p);stroke-width:1.6;stroke-dasharray:1400;stroke-dashoffset:1400;animation:wwDraw 1.7s ease forwards}@keyframes wwDraw{70%{fill:transparent}to{stroke-dashoffset:0;fill:var(--p)}}
+.ww-jamo{position:absolute;left:0;right:0;bottom:2px;text-align:center;font-size:11px;color:var(--p-dark);font-weight:700}
+.ww-foot{display:flex;align-items:center;gap:10px;margin-top:10px;min-height:44px}.ww-msg{flex:1;font-size:13.5px}
+.ww-chk{width:auto;padding:0 16px;height:44px;border-radius:22px;border:0;background:var(--p);color:#fff;font:700 15px inherit;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.wt-card{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:16px;max-width:640px;width:100%;box-sizing:border-box;min-width:0;margin:0 auto;overflow:hidden}
+.wt-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between;margin-bottom:12px}
+.wt-prog{display:flex;align-items:center;gap:6px;background:#f2f6fb;border-radius:20px;padding:4px 12px 4px 4px}.wt-prog svg{width:30px;height:30px;transform:rotate(-90deg)}.wt-prog circle{fill:none;stroke-width:4}.wt-prog .bg{stroke:#dbe4ef}.wt-prog .fg{stroke:var(--p);stroke-linecap:round}
+.wt-main{display:flex;align-items:center;gap:18px;justify-content:center;margin:6px 0 14px}
+.wt-pic{position:relative;width:120px;height:120px;border-radius:50%;overflow:visible;flex:none;border:0;background:radial-gradient(circle at 35% 30%,#e9f3ff,#cfe2f8);font-size:44px;cursor:pointer}.wt-pic img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.wt-sp{position:absolute;right:-4px;bottom:-4px;width:40px;height:40px;border-radius:50%;border:0;background:var(--p);color:#fff;cursor:pointer}
+.wt-info{min-width:0}.wt-vi{font-size:24px;font-weight:800;color:#24364a}.wt-ans{font-size:38px;font-weight:700;line-height:1.2}.wt-sub{color:var(--p-dark);font-weight:700}
+.wt-slots{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0 12px;padding-bottom:10px;border-bottom:2px dashed #cfdbe9}
+.wt-slot{position:relative;min-width:50px;height:58px;padding:0 6px;border-radius:12px;border:2px solid #c9d6e6;background:#f8fbff;display:flex;align-items:flex-end;justify-content:center;font-size:28px;font-weight:700;padding-bottom:4px}
+.wt-slot small{position:absolute;top:2px;left:0;right:0;text-align:center;font-size:12px;color:#8a99ab;font-weight:600}
+.wt-slot.cur{border-color:var(--p);box-shadow:0 0 0 3px var(--p-soft)}.wt-slot.fill{background:#fff}.wt-slot.extra{border-color:#e8a5a5}
+.wt-slot.big{min-width:220px;font-size:24px;height:auto;min-height:58px;padding:16px 14px 8px}
+.wt-slots.good .wt-slot{border-color:#2e9b5d;background:#eafaf1}
+.wt-slots.shake{animation:wtShake .4s}@keyframes wtShake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.wt-in{display:flex;gap:8px}.wt-in input{flex:1;font-size:20px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);min-width:0}.wt-in .btn{min-width:56px;font-size:20px}
+.wt-fb{min-height:24px;margin:8px 2px;font-size:14.5px}.okc{color:#2e9b5d}.noc{color:#d9534f}
+.wt-row2{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px}
+.wt-kb{margin-top:10px;background:#eef2f7;border-radius:16px;padding:8px;user-select:none}
+.wt-kb button{flex:1 1 0!important;border:0;background:#fff;border-radius:9px;box-shadow:0 1px 0 #c3ccd8;font-size:19px;padding:9px 0;cursor:pointer;flex:1;min-width:0}.wt-kb button:active{background:var(--p-soft)}.wt-kb button.fn{background:#dde4ee;font-size:15px}.wt-kb button.fn.on{background:var(--p);color:#fff}.wt-kb button.wide{flex:2}.wt-kb button.wide2{flex:6}
+.kb-row{display:flex;gap:5px;margin:5px 0}.kb-ja{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;direction:rtl}.kb-col{display:grid;gap:4px;direction:ltr}.kb-col button,.kb-col span{font-size:17px;padding:7px 0}
+.wt-pickh{text-align:center;margin:6px 0 10px;font-size:15px}.wt-pick{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.wt-pick button{font-size:36px;padding:14px;border-radius:16px;border:2px solid var(--line);background:#fff;cursor:pointer}.wt-pick button.ok{border-color:#2e9b5d;background:#eafaf1}.wt-pick button.no{border-color:#d9534f;background:#fdeceb}
+@media(max-width:600px){.ww-w{font-size:32px}.ww-say{width:36px;height:36px}.ww-top{padding:8px}.ww-t{padding:5px 7px;font-size:12.5px}.ww-card{padding:12px 10px}.wt-main{gap:12px}.wt-pic{width:86px;height:86px;font-size:32px}.wt-vi{font-size:20px}.wt-ans{font-size:30px}.wt-slot{min-width:40px;height:52px;font-size:24px}.wt-kb button{font-size:17px;padding:10px 0}}#lwrap>*,.lwrap>*{min-width:0}.stk-svg{width:100%;height:100%;display:block}.stk-bg{fill:none;stroke:#e6ecf3;stroke-linecap:round;stroke-linejoin:round}.stk-fg{fill:none;stroke-linecap:round;stroke-linejoin:round}.stk-n{font:800 9px "Be Vietnam Pro",sans-serif;fill:#d9534f}.stk-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:6px}.stk-box{width:150px;height:150px;border:2px solid #c9d6e6;border-radius:14px;background:#fff linear-gradient(#e3eaf3,#e3eaf3) center/100% 1.5px no-repeat;padding:6px;box-sizing:border-box}@media(max-width:600px){.stk-box{width:120px;height:120px}}.vc-list{display:grid;gap:6px}.vc-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.vc-l{min-width:150px;font-size:14px;font-weight:600}.vc-row select{flex:1;min-width:180px;max-width:100%;font-size:13px;padding:5px 8px;border-radius:10px;border:1.5px solid var(--line)}.gdp{margin-top:10px;border:1px solid var(--line);border-radius:12px;background:#fbfdff}.gdp>summary{cursor:pointer;padding:8px 12px;font-weight:700;color:var(--p-dark);list-style:none}.gdp>summary::-webkit-details-marker{display:none}.gdp>summary:before{content:"▸ ";}.gdp[open]>summary:before{content:"▾ "}.gdp-b{padding:0 14px 12px;white-space:pre-line;line-height:1.7;font-size:14.5px}.gcmp-w{overflow-x:auto;padding:0 10px 10px}.gcmp{border-collapse:collapse;width:100%;font-size:14px;min-width:420px}.gcmp th{background:#eef5ff;color:#2a4a6e;text-align:left;padding:7px 9px;border:1px solid #dbe6f3}.gcmp td{padding:7px 9px;border:1px solid #e6edf5;vertical-align:top;line-height:1.5}.gcmp td.gk{font-weight:700;background:#fffaf0}.gcmp-n{padding:0 14px 12px;font-size:13.5px;color:#5a6b7d;white-space:pre-line}.gerr{padding:0 12px 12px;display:grid;gap:8px}.ge{background:#fff;border:1px solid #f1e2e2;border-radius:10px;padding:8px 10px;font-size:14.5px;line-height:1.6}.ge-x{color:#c0392b;font-weight:800}.ge-v{color:#1e8e4e;font-weight:800}.ge s{color:#a04a4a}.ge-w{color:#5a6b7d;font-size:13.5px}.gp .formula{white-space:pre-line}
 /* ===== Game du lịch Trung Quốc ===== */
 .tp-hero{background:linear-gradient(135deg,#fff7ea,#eaf4ff);border:1px solid var(--line);border-radius:20px;padding:20px 22px;margin:6px 0 14px;position:relative;overflow:hidden}
 .tp-hero:after{content:"🗺️";position:absolute;right:-6px;bottom:-18px;font-size:110px;opacity:.12;transform:rotate(-12deg)}
@@ -2467,9 +2513,11 @@ const STEPS=[
   {vi:"Điền từ",zh:"填空",ic:"✏️",r:rFill},{vi:"Sắp xếp",zh:"排序",ic:"🧩",r:rOrder},{vi:"Nối câu",zh:"连线",ic:"🔗",r:rMatch},
   {vi:"Trắc nghiệm",zh:"测验",ic:"☑️",r:rQuiz},{vi:"Luyện nói",zh:"口语",ic:"🎤",r:rSpeak},{vi:"Có thể bạn chưa biết",zh:"文化",ic:"🏮",r:rCulture},{vi:"Kiểm tra",zh:"考试",ic:"🏆",r:rTest},
   {vi:"Học sâu từng chữ",zh:"写字",ic:"✍️",r:rDeep,isNew:true},
-  {vi:"Luyện dịch",zh:"翻译",ic:"🌐",r:rTrans,isNew:true}
+  {vi:"Luyện dịch",zh:"翻译",ic:"🌐",r:rTrans,isNew:true},
+  {vi:"Luyện viết từ",zh:"写词",ic:"🖌️",r:rWriteW,isNew:true},
+  {vi:"Gõ từ",zh:"打字",ic:"⌨️",r:rTypeW,isNew:true}
 ];
-function ORDER(lang){ return [0,1,2,3,4,5,6,7,9,10,14,11,12]; }
+function ORDER(lang){ const l=lang||CUR_LANG; return ["zh","ja","ko","ru"].includes(l)?[0,1,2,15,16,3,4,5,6,7,9,10,14,11,12]:[0,1,2,3,4,5,6,7,9,10,14,11,12]; }
 function stepCount(l){ return ORDER(langOf(l.level)).length; }
 function fixSticky(){}
 window.addEventListener("resize",fixSticky);
@@ -2494,6 +2542,343 @@ function go(i){
   $("#nextB").onclick=()=>{ if(next!=null) go(next); else location.hash=LS.preview?"admin":"course-"+LS.level; };
   window.scrollTo({top:0});
 }
+/* =====================================================================
+   LUYỆN VIẾT TỪ + GÕ TỪ (Trung · Nhật · Hàn · Nga)
+   ===================================================================== */
+const WW_LANGS=["zh","ja","ko","ru"];
+const wwStore={ get:(k,d)=>{ try{ const v=localStorage.getItem("srt_ww_"+k); return v==null?d:JSON.parse(v); }catch(e){ return d; } }, set:(k,v)=>{ try{ localStorage.setItem("srt_ww_"+k,JSON.stringify(v)); }catch(e){} } };
+const RU_STRESS=/́/g;
+function ruPlain(s){ return String(s||"").normalize("NFD").replace(RU_STRESS,"").normalize("NFC"); }
+function kata2hira(s){ return String(s||"").replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60)); }
+function hira2kata(s){ return String(s||"").replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60)); }
+const isKanaS=s=>/^[぀-ヿー]+$/.test(s);
+/* ---------- romaji → kana ---------- */
+const R2K=(()=>{ const t={a:"あ",i:"い",u:"う",e:"え",o:"お"}; const rows={k:"かきくけこ",s:"さしすせそ",t:"たちつてと",n:"なにぬねの",h:"はひふへほ",m:"まみむめも",r:"らりるれろ",g:"がぎぐげご",z:"ざじずぜぞ",d:"だぢづでど",b:"ばびぶべぼ",p:"ぱぴぷぺぽ"};
+  for(const c in rows) "aiueo".split("").forEach((v,i)=>t[c+v]=rows[c][i]);
+  Object.assign(t,{ya:"や",yu:"ゆ",yo:"よ",wa:"わ",wo:"を",we:"うぇ",wi:"うぃ",shi:"し",si:"し",chi:"ち",ti:"ち",tsu:"つ",tu:"つ",fu:"ふ",hu:"ふ",ji:"じ",zi:"じ",di:"ぢ",du:"づ",
+    fa:"ふぁ",fi:"ふぃ",fe:"ふぇ",fo:"ふぉ",va:"ゔぁ",vi:"ゔぃ",vu:"ゔ",ve:"ゔぇ",vo:"ゔぉ",je:"じぇ",che:"ちぇ",she:"しぇ",ti_:"",tsa:"つぁ",
+    xa:"ぁ",xi:"ぃ",xu:"ぅ",xe:"ぇ",xo:"ぉ",la:"ぁ",li:"ぃ",lu:"ぅ",le:"ぇ",lo:"ぉ",xya:"ゃ",xyu:"ゅ",xyo:"ょ",lya:"ゃ",lyu:"ゅ",lyo:"ょ",xtu:"っ",ltu:"っ",xtsu:"っ",xwa:"ゎ","-":"ー"});
+  const yo={ky:"き",gy:"ぎ",ny:"に",hy:"ひ",my:"み",ry:"り",by:"び",py:"ぴ",dy:"ぢ"}; for(const c in yo){ t[c+"a"]=yo[c]+"ゃ"; t[c+"u"]=yo[c]+"ゅ"; t[c+"o"]=yo[c]+"ょ"; }
+  [["sh","し"],["ch","ち"],["j","じ"],["cy","ち"],["zy","じ"],["sy","し"],["ty","ち"],["jy","じ"]].forEach(([c,k])=>{ t[c+"a"]=k+"ゃ"; t[c+"u"]=k+"ゅ"; t[c+"o"]=k+"ょ"; });
+  delete t.ti_; return t; })();
+function rom2kana(src){ const s=String(src||"").toLowerCase().replace(/[āâ]/g,"aa").replace(/[īî]/g,"ii").replace(/[ūû]/g,"uu").replace(/[ēê]/g,"ee").replace(/[ōô]/g,"ou"); let out="", i=0; const V="aiueo";
+  while(i<s.length){ const c=s[i], n1=s[i+1];
+    if(c===" "||c==="'"){ i++; continue; }
+    if(c==="n"){ if(n1==="n"){ out+="ん"; i+=(s[i+2]&&(V.includes(s[i+2])||s[i+2]==="y"))?1:2; continue; } if(n1===undefined){ out+="n"; i++; continue; } if(!V.includes(n1)&&n1!=="y"){ out+="ん"; i++; continue; } }
+    if(n1&&c===n1&&!V.includes(c)&&c!=="n"&&/[a-z]/.test(c)){ out+="っ"; i++; continue; }
+    if(c==="t"&&n1==="c"&&s[i+2]==="h"){ out+="っ"; i++; continue; }
+    let m=null; for(const L of [4,3,2,1]){ const p=s.substr(i,L); if(R2K[p]){ m=p; break; } }
+    if(m){ out+=R2K[m]; i+=m.length; } else { out+=c; i++; } }
+  return out; }
+/* chuẩn hóa kana để so sánh: ー → nguyên âm trước đó */
+const K2V=(()=>{ const m={}; const set=(s,v)=>[...s].forEach(c=>m[c]=v); set("あかさたなはまやらわがざだばぱぁゃゎ","あ"); set("いきしちにひみりぎじぢびぴぃ","い"); set("うくすつぬふむゆるぐずづぶぷぅゅゔ","う"); set("えけせてねへめれげぜでべぺぇ","え"); set("おこそとのほもよろをごぞどぼぽぉょ","お"); return m; })();
+function jaLoose(k){ const h=[...kata2hira(String(k||"").replace(/[\s・、。]/g,""))]; let out=""; h.forEach(c=>{ if(c==="ー"){ const p=out[out.length-1]; out+=K2V[p]||""; } else out+=c; }); return out; }
+/* ---------- Latinh → Kirin ---------- */
+function lat2cyr(src){ const s=String(src||""); const T=[["shch","щ"],["sch","щ"],["yo","ё"],["jo","ё"],["yu","ю"],["ju","ю"],["ya","я"],["ja","я"],["ye","е"],["zh","ж"],["kh","х"],["ts","ц"],["ch","ч"],["sh","ш"],["e'","э"],["''","ъ"],["a","а"],["b","б"],["v","в"],["g","г"],["d","д"],["e","е"],["z","з"],["i","и"],["j","й"],["k","к"],["l","л"],["m","м"],["n","н"],["o","о"],["p","п"],["r","р"],["s","с"],["t","т"],["u","у"],["f","ф"],["h","х"],["x","х"],["c","ц"],["w","в"],["y","ы"],["'","ь"],["q","я"]];
+  let out="", i=0; while(i<s.length){ const low=s.slice(i).toLowerCase(); const m=T.find(([a])=>low.startsWith(a)); if(m){ const up=s[i]!==s[i].toLowerCase(); out+=up?m[1].toUpperCase():m[1]; i+=m[0].length; } else { out+=s[i]; i++; } } return out; }
+const ruLoose=s=>ruPlain(s).toLowerCase().replace(/ё/g,"е").replace(/[^а-яa-z]/g,"");
+/* ---------- Hangul ---------- */
+const HG={CHO:"ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ",JUNG:"ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ",JONG:["","ㄱ","ㄲ","ㄳ","ㄴ","ㄵ","ㄶ","ㄷ","ㄹ","ㄺ","ㄻ","ㄼ","ㄽ","ㄾ","ㄿ","ㅀ","ㅁ","ㅂ","ㅄ","ㅅ","ㅆ","ㅇ","ㅈ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"],
+  CV:{"ㅗㅏ":"ㅘ","ㅗㅐ":"ㅙ","ㅗㅣ":"ㅚ","ㅜㅓ":"ㅝ","ㅜㅔ":"ㅞ","ㅜㅣ":"ㅟ","ㅡㅣ":"ㅢ"},CF:{"ㄱㅅ":"ㄳ","ㄴㅈ":"ㄵ","ㄴㅎ":"ㄶ","ㄹㄱ":"ㄺ","ㄹㅁ":"ㄻ","ㄹㅂ":"ㄼ","ㄹㅅ":"ㄽ","ㄹㅌ":"ㄾ","ㄹㅍ":"ㄿ","ㄹㅎ":"ㅀ","ㅂㅅ":"ㅄ"}};
+const hgV=c=>HG.JUNG.includes(c), hgC=c=>HG.CHO.includes(c)||HG.JONG.includes(c)&&c!=="";
+function hgSyl(c,v,f){ return String.fromCharCode(0xAC00+(HG.CHO.indexOf(c)*21+HG.JUNG.indexOf(v))*28+HG.JONG.indexOf(f||"")); }
+function hgCompose(q){ let out="", i=0; const n=q.length;
+  while(i<n){ const c=q[i];
+    if(hgV(c)){ let v=c; if(i+1<n&&HG.CV[v+q[i+1]]){ v=HG.CV[v+q[i+1]]; i++; } out+=v; i++; continue; }
+    if(HG.CHO.includes(c)&&i+1<n&&hgV(q[i+1])){ let v=q[i+1], j=i+2; if(j<n&&HG.CV[v+q[j]]){ v=HG.CV[v+q[j]]; j++; }
+      let f=""; if(j<n&&HG.JONG.includes(q[j])&&q[j]&&!(j+1<n&&hgV(q[j+1]))){ f=q[j]; j++; if(j<n&&HG.CF[f+q[j]]&&!(j+1<n&&hgV(q[j+1]))){ f=HG.CF[f+q[j]]; j++; } }
+      out+=hgSyl(c,v,f); i=j; continue; }
+    out+=c; i++; }
+  return out; }
+function hgDecompose(s){ const SPLITV={}; for(const k in HG.CV) SPLITV[HG.CV[k]]=[...k]; const SPLITF={}; for(const k in HG.CF) SPLITF[HG.CF[k]]=[...k]; const out=[];
+  for(const ch of String(s||"")){ const code=ch.charCodeAt(0)-0xAC00; if(code>=0&&code<11172){ const c=Math.floor(code/588), v=Math.floor(code%588/28), f=code%28; out.push(HG.CHO[c]); const vv=HG.JUNG[v]; (SPLITV[vv]||[vv]).forEach(x=>out.push(x)); const ff=HG.JONG[f]; if(ff) (SPLITF[ff]||[ff]).forEach(x=>out.push(x)); } else out.push(ch); }
+  return out; }
+function hgJamoText(ch){ const q=hgDecompose(ch); return q.join(" → "); }
+/* ---------- dạng chữ của một từ ---------- */
+function wwClean(s,lang){ let t=String(s||"").split(/[（(／/;；]/)[0].replace(/[～〜~…\[\]［］「」『』]/g,"").trim();
+  if(lang==="ja"||lang==="zh") t=t.replace(/[\s　、。・，！？!?.,]/g,""); else t=t.replace(/[!?.,;:«»"]/g,"").trim(); return t; }
+function wwForm(v,lang){ const w=wwClean(v.w,lang), py=String(v.py||"").trim(), f={lang,v,vi:v.vi||"",img:v.img||""};
+  if(lang==="ja"){ const pyK=wwClean(py,"ja"); let kana=isKanaS(w)?w:(isKanaS(pyK)?pyK:(typeof jaKanaTok==="function"?(()=>{ const o=CUR_LANG; CUR_LANG="ja"; try{ return jaKanaTok(w); }finally{ CUR_LANG=o; } })():"")); if(!kana&&py&&!/[^\x00-\x7f]/.test(py)) kana=rom2kana(py);
+    let kanji=hasHan(w)?w:""; if(!kanji){ const m=String(v.hv||"").match(/[（(]([㐀-鿿々぀-ヿ]+)[)）]/)||String(v.note||"").match(/Chữ Hán là ([㐀-鿿々぀-ヿ]+)/); if(m&&hasHan(m[1])) kanji=m[1]; }
+    f.kana=kana||w; f.kanji=kanji; f.rom=py&&!/[^\x00-\x7f~]/.test(py)?py.replace(/~/g,""):(f.kana?kana2rom(f.kana):""); return f; }
+  if(lang==="zh"){ f.text=w; const hz=[...w].filter(c=>hasHan(c)); const syl=py.split(/[\s']+/).filter(Boolean); f.py=py; f.charPy=hz.map((c,i)=>syl.length===hz.length?syl[i]:(()=>{ const o=CUR_LANG; CUR_LANG="zh"; try{ return pyOf(c); }finally{ CUR_LANG=o; } })()); return f; }
+  if(lang==="ko"){ f.text=w; f.rom=py&&/^[\x00-\x7f\s'’-]+$/.test(py)?py:tRomKo(w); return f; }
+  if(lang==="ru"){ f.text=w; f.plain=ruPlain(w); f.rom=tRomRu(f.plain); return f; }
+  return f; }
+function wwChars(f,form){ const s=f.lang==="ja"?(form==="kanji"&&f.kanji?f.kanji:f.kana):f.lang==="ru"?f.plain:f.text;
+  const ok=f.lang==="zh"?c=>hasHan(c):f.lang==="ja"?c=>/[぀-ヿ㐀-鿿ー々]/.test(c):f.lang==="ko"?c=>/[가-힣ㄱ-ㆎ]/.test(c):c=>/[А-Яа-яЁё]/.test(c);
+  return [...String(s||"")].filter(ok); }
+function wwVocab(){ return V().map(v=>wwForm(v,CUR_LANG)).filter(f=>wwChars(f,"kanji").length||wwChars(f,"kana").length); }
+const WW_FONT={zh:['"KaiTi","STKaiti","Kaiti SC","Kaiti TC","Noto Serif SC","Songti SC",serif',null],ja:['"Klee One","Noto Sans JP","Hiragino Sans",sans-serif',"Klee One:wght@600"],ko:['"Gowun Dodum","Noto Sans KR","Malgun Gothic",sans-serif',"Gowun Dodum"],ru:['"Noto Sans","Segoe UI",Arial,sans-serif',null],rucur:['"Marck Script",cursive',"Marck Script"]};
+function wwFontKey(){ return CUR_LANG==="ru"&&wwStore.get("rucur",false)?"rucur":CUR_LANG; }
+function wwFontReady(){ const k=wwFontKey(), o=WW_FONT[k]; if(o[1]&&typeof fontLoad==="function") fontLoad(o[1]); try{ return document.fonts?document.fonts.load("600 64px "+o[0].split(",")[0]).catch(()=>{}):Promise.resolve(); }catch(e){ return Promise.resolve(); } }
+function wwAccent(){ try{ return getComputedStyle(document.body).getPropertyValue("--p").trim()||"#ff8a3d"; }catch(e){ return "#ff8a3d"; } }
+
+/* ---------- ô viết ---------- */
+function wwCell(box,ch,sub,size){ const dpr=Math.min(2,window.devicePixelRatio||1);
+  box.innerHTML=`<canvas class="ww-g"></canvas><canvas class="ww-i"></canvas><button class="ww-play" title="Xem cách viết">▶</button>${sub?`<span class="ww-sub">${esc(sub)}</span>`:""}<span class="ww-badge"></span>`;
+  box.style.width=box.style.height=size+"px"; const g=box.querySelector(".ww-g"), ink=box.querySelector(".ww-i");
+  [g,ink].forEach(c=>{ c.width=c.height=Math.round(size*dpr); c.style.width=c.style.height=size+"px"; });
+  const cell={box,ch,size,dpr,strokes:[],g,ink};
+  cell.drawGhost=()=>{ const x=g.getContext("2d"); x.setTransform(dpr,0,0,dpr,0,0); x.clearRect(0,0,size,size); x.fillStyle="rgba(150,160,180,.32)"; wwGlyph(x,ch,size); };
+  cell.redraw=()=>{ const x=ink.getContext("2d"); x.setTransform(dpr,0,0,dpr,0,0); x.clearRect(0,0,size,size); x.lineCap=x.lineJoin="round"; x.strokeStyle=wwAccent(); x.lineWidth=Math.max(4,size*0.055);
+    cell.strokes.forEach(s=>{ x.beginPath(); s.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])); if(s.length===1) x.lineTo(s[0][0]+.1,s[0][1]+.1); x.stroke(); }); };
+  let cur=null; const pos=e=>{ const r=ink.getBoundingClientRect(); return [(e.clientX-r.left)*size/r.width,(e.clientY-r.top)*size/r.height]; };
+  ink.addEventListener("pointerdown",e=>{ e.preventDefault(); try{ ink.setPointerCapture(e.pointerId); }catch(_){} cur=[pos(e)]; cell.strokes.push(cur); cell.onStroke&&cell.onStroke(cell); box.classList.remove("ok","mid","bad"); box.querySelector(".ww-badge").textContent=""; cell.redraw(); });
+  ink.addEventListener("pointermove",e=>{ if(!cur) return; e.preventDefault(); const ev=e.getCoalescedEvents?e.getCoalescedEvents():[e]; ev.forEach(z=>cur.push(pos(z))); cell.redraw(); });
+  const end=()=>{ cur=null; }; ink.addEventListener("pointerup",end); ink.addEventListener("pointercancel",end); ink.addEventListener("pointerleave",end);
+  box.querySelector(".ww-play").onclick=()=>wwAnimate(cell);
+  cell.drawGhost(); return cell; }
+function wwGlyph(x,ch,size){ x.font=`600 ${Math.round(size*0.78)}px ${WW_FONT[wwFontKey()][0]}`; x.textAlign="center"; x.textBaseline="middle"; const m=x.measureText(ch);
+  const asc=m.actualBoundingBoxAscent||size*0.38, desc=m.actualBoundingBoxDescent||size*0.38; x.fillText(ch,size/2,size/2+(asc-desc)/2); }
+/* chấm điểm: so nét viết với hình chữ mẫu */
+function wwScore(cell){ if(!cell.strokes.length) return null; const N=40, S=cell.size;
+  const grab=draw=>{ const c=document.createElement("canvas"); c.width=c.height=N; const x=c.getContext("2d"); x.scale(N/S,N/S); draw(x); const d=x.getImageData(0,0,N,N).data; const a=new Uint8Array(N*N); for(let i=0;i<N*N;i++) a[i]=d[i*4+3]>60?1:0; return a; };
+  const G=grab(x=>{ x.fillStyle="#000"; wwGlyph(x,cell.ch,S); });
+  const I=grab(x=>{ x.strokeStyle="#000"; x.lineCap=x.lineJoin="round"; x.lineWidth=Math.max(4,S*0.07); cell.strokes.forEach(s=>{ x.beginPath(); s.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])); x.stroke(); }); });
+  const dil=(a,r)=>{ const o=new Uint8Array(N*N); for(let y=0;y<N;y++) for(let xx=0;xx<N;xx++){ if(!a[y*N+xx]) continue; for(let dy=-r;dy<=r;dy++) for(let dx=-r;dx<=r;dx++){ const yy=y+dy, x2=xx+dx; if(yy>=0&&yy<N&&x2>=0&&x2<N) o[yy*N+x2]=1; } } return o; };
+  const Gd=dil(G,2), Id=dil(I,2); let g=0,gh=0,i=0,ih=0; for(let k=0;k<N*N;k++){ if(G[k]){ g++; if(Id[k]) gh++; } if(I[k]){ i++; if(Gd[k]) ih++; } }
+  if(!g||!i) return 0; const R=gh/g, P=ih/i; return Math.round(200*R*P/(R+P||1)); }
+function wwMark(cell){ const s=wwScore(cell), b=cell.box.querySelector(".ww-badge"); cell.box.classList.remove("ok","mid","bad");
+  if(s==null){ b.textContent=""; return null; } const cls=s>=68?"ok":s>=45?"mid":"bad"; cell.box.classList.add(cls); b.textContent=s>=68?"⭐⭐⭐":s>=55?"⭐⭐":s>=45?"⭐":"✗"; return s; }
+/* hoạt ảnh cách viết */
+function wwAnimate(cell){ return new Promise(res=>{ const box=cell.box; box.querySelectorAll(".ww-anim").forEach(x=>x.remove()); const S=cell.size, d=document.createElement("div"); d.className="ww-anim"; box.appendChild(d);
+  const fin=()=>{ setTimeout(()=>{ d.classList.add("fade"); setTimeout(()=>{ d.remove(); res(); },500); },700); };
+  const svgFallback=()=>{ const F=WW_FONT[wwFontKey()][0].replace(/"/g,"'"); d.innerHTML=`<svg viewBox="0 0 ${S} ${S}" width="${S}" height="${S}"><text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" font-size="${Math.round(S*0.78)}" font-weight="600" style="font-family:${F}" class="ww-svgt">${esc(cell.ch)}</text></svg>`;
+    if(CUR_LANG==="ko"){ const cap=document.createElement("div"); cap.className="ww-jamo"; cap.textContent=hgJamoText(cell.ch); d.appendChild(cap); } setTimeout(fin,1900); };
+  const han=CUR_LANG==="zh"||CUR_LANG==="ja";
+  if(!han){ const st=wwFontKey()!=="rucur"&&stkFor(cell.ch,CUR_LANG); if(!st){ svgFallback(); return; }
+    stkAnimate(d,st,{width:CUR_LANG==="ru"?8:7}).then(()=>{ d.classList.add("fade"); setTimeout(()=>{ d.remove(); res(); },450); });
+    if(CUR_LANG==="ko"){ const cap=document.createElement("div"); cap.className="ww-jamo"; cap.textContent=hgJamoText(cell.ch); d.appendChild(cap); } return; }
+  loadHanziWriter().then(ok=>{ if(!ok||!window.HanziWriter){ svgFallback(); return; } let failed=false;
+    try{ const w=HanziWriter.create(d,cell.ch,{width:S,height:S,padding:Math.round(S*0.07),showOutline:false,showCharacter:false,strokeColor:wwAccent(),strokeAnimationSpeed:1.2,delayBetweenStrokes:180,
+        charDataLoader:CUR_LANG==="ja"?hwLoaderJa:hwLoader,onLoadCharDataError:()=>{ failed=true; d.innerHTML=""; svgFallback(); }});
+      w.animateCharacter({onComplete:()=>{ if(!failed) fin(); }}); }catch(e){ svgFallback(); } }); }); }
+
+/* ---------- bước: Luyện viết từ ---------- */
+let WW={};
+function rWriteW(el){ const list=wwVocab(); const L=CUR_LANG;
+  if(!list.length){ el.innerHTML='<div class="empty">Bài này chưa có từ để luyện viết.</div>'; markDone(15); return; }
+  WW={list,hide:wwStore.get("hide",false),form:wwStore.get("form","kanji"),cells:{},forms:{}};
+  const lname={zh:"chữ Hán",ja:"Kana và Kanji",ko:"Hangul",ru:"chữ Kirin"}[L];
+  el.innerHTML=guide(`Viết từng ${lname} vào ô bằng ngón tay, bút cảm ứng hoặc chuột. Bấm <b>▶</b> ở góc ô để xem cách viết, <b>✓ Chấm</b> để chấm điểm. ${L==="ja"?"Đổi <b>漢字 / かな</b> để luyện viết dạng Kanji hoặc Kana.":L==="zh"?"Dưới mỗi ô có pinyin của chữ đó.":L==="ko"?"Bấm ▶ để xem thứ tự ghép các nét (phụ âm → nguyên âm → phụ âm cuối).":"Đổi <b>Chữ in / Viết tay</b> để luyện cả kiểu chữ viết tay của người Nga."}`)+
+  `<div class="ww-top"><button class="btn sm" id="wwClr">🗑 Xóa tất cả</button>
+    ${L==="ja"?`<div class="seg ww-kk" id="wwFormAll"><button data-f="kanji" class="${WW.form==="kanji"?"on":""}"><b>漢字</b><small>Kanji</small></button><button data-f="kana" class="${WW.form==="kana"?"on":""}"><b>かな</b><small>Kana</small></button></div>`:""}
+    ${L==="ru"?`<div class="seg ww-kk" id="wwRuF"><button data-f="0" class="${wwStore.get("rucur",false)?"":"on"}"><b>Аа</b><small>Chữ in</small></button><button data-f="1" class="${wwStore.get("rucur",false)?"on":""}"><b style="font-family:'Marck Script',cursive">Аа</b><small>Viết tay</small></button></div>`:""}
+    <button class="btn sm ${WW.hide?"p":""}" id="wwHideAll">${WW.hide?"👁 Hiện chữ mẫu":"🙈 Ẩn tất cả chữ mẫu"}</button>
+    <button class="btn sm p" id="wwDone" style="margin-left:auto">✅ Hoàn thành</button></div><div id="wwList"></div>`;
+  wwFontReady().then(()=>{ if(el.isConnected) wwDrawList(el); });
+  wwDrawList(el);
+  el.querySelector("#wwClr").onclick=()=>{ Object.values(WW.cells).flat().forEach(c=>{ c.strokes=[]; c.redraw(); c.box.classList.remove("ok","mid","bad"); c.box.querySelector(".ww-badge").textContent=""; }); };
+  el.querySelector("#wwHideAll").onclick=e=>{ WW.hide=!WW.hide; wwStore.set("hide",WW.hide); e.target.classList.toggle("p",WW.hide); e.target.textContent=WW.hide?"👁 Hiện chữ mẫu":"🙈 Ẩn tất cả chữ mẫu"; el.querySelectorAll(".ww-cells").forEach(c=>c.classList.toggle("hideg",WW.hide)); el.querySelectorAll("[data-wwh]").forEach(b=>b.textContent=WW.hide?"👁 Hiện mẫu":"🙈 Ẩn mẫu"); };
+  const fa=el.querySelector("#wwFormAll"); if(fa) fa.querySelectorAll("button").forEach(b=>b.onclick=()=>{ WW.form=b.dataset.f; wwStore.set("form",WW.form); WW.forms={}; fa.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b)); wwDrawList(el); });
+  const rf=el.querySelector("#wwRuF"); if(rf) rf.querySelectorAll("button").forEach(b=>b.onclick=()=>{ wwStore.set("rucur",b.dataset.f==="1"); rf.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b)); wwFontReady().then(()=>wwDrawList(el)); wwDrawList(el); });
+  el.querySelector("#wwDone").onclick=()=>{ markDone(15); const all=Object.values(WW.cells).flat(); const sc=all.map(c=>wwScore(c)).filter(x=>x!=null); toast(sc.length?`✅ Đã viết ${sc.length}/${all.length} chữ · điểm trung bình ${Math.round(sc.reduce((a,b)=>a+b,0)/sc.length)}`:"✅ Đã đánh dấu hoàn thành"); };
+}
+function wwCellSize(n){ const w=Math.min(window.innerWidth,1100); if(w<560){ const per=Math.min(Math.max(n||1,1),w<400?3:4); return Math.max(76,Math.min(140,Math.floor((w-64-(per-1)*8)/per))); } return w<800?108:124; }
+function wwDrawList(el){ const box=el.querySelector("#wwList"); if(!box) return; const L=CUR_LANG, size=wwCellSize(1); WW.cells={};
+  box.innerHTML=WW.list.map((f,i)=>{ const form=L==="ja"?(WW.forms[i]||(WW.form==="kanji"&&f.kanji?"kanji":"kana")):""; const shown=L==="ja"?(form==="kanji"?f.kanji:f.kana):L==="ru"?f.text:f.text;
+    const sub=L==="ja"?(form==="kanji"?f.kana:(f.kanji||"")):L==="zh"?f.py:"";
+    const rom=L==="ja"?f.rom:L==="zh"?"":f.rom;
+    return `<div class="card ww-card" data-i="${i}"><div class="ww-head"><button class="ww-say" data-say="${i}">▶</button><div class="ww-word"><div class="ww-w ${L==="ru"?"":"zh"}" lang="${L}">${esc(shown)}</div>${sub?`<div class="ww-r">${esc(sub)}</div>`:""}${rom?`<div class="ww-rom">${esc(rom)}</div>`:""}<div class="ww-vi">${esc(f.vi)}</div></div></div>
+      <div class="ww-tools">${L==="ja"&&f.kanji&&f.kanji!==f.kana?`<div class="seg ww-kk sm"><button data-wf="kanji" class="${form==="kanji"?"on":""}"><b>漢字</b></button><button data-wf="kana" class="${form==="kana"?"on":""}"><b>かな</b></button></div>`:""}
+        <button class="ww-t" data-wwh>${WW.hide?"👁 Hiện mẫu":"🙈 Ẩn mẫu"}</button><button class="ww-t" data-wwr>🔁 Xem lại</button><button class="ww-t" data-wwu>↶ Hoàn tác</button><button class="ww-t red" data-wwc>🗑 Xóa</button>
+        <span class="ww-sep"></span><button class="ww-t" data-wws>🎤 Nói</button><button class="ww-t" data-wwk>⌨️ Gõ</button></div>
+      <div class="ww-cells ${WW.hide?"hideg":""} ${L==="ru"?"ruled":""}" lang="${L}">${f.img?`<div class="ww-img" style="width:${size}px;height:${size}px"><img src="${esc(f.img)}" alt=""></div>`:""}</div>
+      <div class="ww-foot"><span class="ww-msg muted"></span><button class="ww-chk" data-wwchk title="Chấm điểm">✓ Chấm</button></div></div>`; }).join("");
+  box.querySelectorAll(".ww-card").forEach(card=>{ const i=+card.dataset.i, f=WW.list[i]; const form=L==="ja"?(WW.forms[i]||(WW.form==="kanji"&&f.kanji?"kanji":"kana")):"";
+    const chars=wwChars(f,form), wrap=card.querySelector(".ww-cells"), hist=[]; const size=wwCellSize(chars.length+(f.img?1:0)); const im=wrap.querySelector(".ww-img"); if(im){ im.style.width=im.style.height=size+"px"; }
+    const cells=chars.map((ch,k)=>{ const b=document.createElement("div"); b.className="ww-cell"; wrap.appendChild(b); const sub=L==="zh"?(f.charPy[k]||""):L==="ko"?tRomKo(ch):""; const c=wwCell(b,ch,sub,size); c.onStroke=cc=>hist.push(cc); return c; });
+    WW.cells[i]=cells;
+    const sayW=()=>{ say(L==="ja"?(f.kanji||f.kana):L==="ru"?f.plain:f.text,.8); };
+    card.querySelector("[data-say]").onclick=sayW;
+    card.querySelectorAll("[data-wf]").forEach(b=>b.onclick=()=>{ WW.forms[i]=b.dataset.wf; wwDrawList(el); setTimeout(()=>{ const c=el.querySelector(`.ww-card[data-i="${i}"]`); if(c) c.scrollIntoView({block:"nearest"}); },30); });
+    card.querySelector("[data-wwh]").onclick=e=>{ const h=wrap.classList.toggle("hideg"); e.target.textContent=h?"👁 Hiện mẫu":"🙈 Ẩn mẫu"; };
+    card.querySelector("[data-wwr]").onclick=async()=>{ for(const c of cells){ if(!card.isConnected) return; await wwAnimate(c); } };
+    card.querySelector("[data-wwu]").onclick=()=>{ const c=hist.pop(); if(c){ c.strokes.pop(); c.redraw(); } };
+    card.querySelector("[data-wwc]").onclick=()=>{ cells.forEach(c=>{ c.strokes=[]; c.redraw(); c.box.classList.remove("ok","mid","bad"); c.box.querySelector(".ww-badge").textContent=""; }); hist.length=0; card.querySelector(".ww-msg").textContent=""; };
+    card.querySelector("[data-wwchk]").onclick=()=>{ const sc=cells.map(wwMark); const done=sc.filter(x=>x!=null); const msg=card.querySelector(".ww-msg");
+      if(!done.length){ msg.textContent="✍️ Hãy viết vào các ô trước khi chấm."; return; } const avg=Math.round(done.reduce((a,b)=>a+b,0)/done.length);
+      msg.innerHTML=done.length<cells.length?`Còn ${cells.length-done.length} ô chưa viết.`:avg>=68?`🎉 Đẹp lắm! Điểm ${avg}/100`:avg>=45?`👍 Khá tốt (${avg}/100). Ô màu vàng/đỏ cần viết lại cho sát mẫu.`:`💪 ${avg}/100 – bấm ▶ xem lại cách viết rồi thử lần nữa.`;
+      if(done.length===cells.length&&avg>=45){ sayW(); } };
+    card.querySelector("[data-wws]").onclick=e=>wwSpeak(f,e.target,card.querySelector(".ww-msg"));
+    card.querySelector("[data-wwk]").onclick=()=>wwTypeModal(f);
+  }); }
+/* nói thử từ */
+function wwSpeak(f,btn,msg){ const SR=window.SpeechRecognition||window.webkitSpeechRecognition; if(!SR){ toast("Trình duyệt này chưa nhận được giọng nói. Hãy dùng Chrome hoặc Edge."); return; }
+  const L=CUR_LANG; const r=new SR(); r.lang=LANGS[L].tts; r.interimResults=false; r.maxAlternatives=5; btn.classList.add("rec"); btn.textContent="🎙 Đang nghe…"; msg.textContent="Hãy đọc to từ này…";
+  const norm=s=>L==="ru"?ruLoose(s):L==="ja"?jaLoose(String(s).replace(/[\s。、！？]/g,"")):String(s).replace(/[\s.,!?。，！？、]/g,"").toLowerCase();
+  const targets=(L==="ja"?[f.kanji,f.kana]:L==="ru"?[f.plain]:[f.text]).filter(Boolean).map(norm);
+  r.onresult=ev=>{ const alts=[...ev.results[0]].map(a=>a.transcript); const ok=alts.some(a=>{ const n=norm(a); return targets.some(t=>n.includes(t)||t.includes(n)&&n.length>=Math.max(1,t.length-1)); });
+    msg.innerHTML=(ok?"✅ Phát âm đúng! ":"🔁 Chưa khớp. ")+`Máy nghe được: <b>${esc(alts[0]||"")}</b>`; };
+  r.onerror=e=>{ msg.textContent=e.error==="not-allowed"?"🔒 Hãy cho phép dùng micro.":"Không nghe rõ, thử lại nhé."; };
+  r.onend=()=>{ btn.classList.remove("rec"); btn.textContent="🎤 Nói"; };
+  try{ r.start(); }catch(e){ btn.classList.remove("rec"); btn.textContent="🎤 Nói"; } }
+
+/* ---------- bước: Gõ từ ---------- */
+const WT_MODES={ja:[["rom","Romaji","Gõ chữ Latinh, tự đổi sang Kana"],["kana","Kana","Gõ Kana bằng bàn phím Nhật hoặc bàn phím trên màn hình"]],
+  zh:[["py","Pinyin","Gõ pinyin (không cần dấu thanh) rồi chọn chữ Hán"],["han","Chữ Hán","Gõ chữ Hán bằng bộ gõ tiếng Trung"]],
+  ko:[["hg","한글","Gõ Hangul bằng bàn phím trên màn hình hoặc bàn phím Hàn"],["rom","Romaja","Gõ phiên âm Latinh"]],
+  ru:[["cyr","Кириллица","Gõ chữ Kirin bằng bàn phím trên màn hình"],["lat","Latinh","Gõ Latinh, tự đổi sang Kirin (sh→ш, ch→ч, ya→я…)"]]};
+let WT=null;
+function rTypeW(el){ const list=shuffle(wwVocab().filter(f=>CUR_LANG!=="ja"||isKanaS(f.kana.replace(/\s/g,"")))).slice(0,10); if(!list.length){ el.innerHTML='<div class="empty">Bài này chưa có từ để luyện gõ.</div>'; markDone(16); return; }
+  WT={el,list,i:0,right:0,wrong:[],mode:wwStore.get("tm_"+CUR_LANG,WT_MODES[CUR_LANG][0][0]),kb:wwStore.get("kb",true),hint:wwStore.get("hint",false),onDone:()=>markDone(16)}; wtRender(); }
+function wwTypeModal(f){ const m=modal(`<h3><span>⌨️ Gõ từ</span><button class="x" data-close>×</button></h3><div class="wt-box"></div>`,true); m.classList.add("wcard-wide");
+  WT={el:m.querySelector(".wt-box"),list:[f],i:0,right:0,wrong:[],mode:wwStore.get("tm_"+CUR_LANG,WT_MODES[CUR_LANG][0][0]),kb:wwStore.get("kb",true),hint:false,single:true}; wtRender(); }
+function wtTarget(f){ const L=CUR_LANG, m=WT.mode;
+  if(L==="ja") return {units:[...f.kana.replace(/\s/g,"")],cmp:jaLoose(f.kana),kata:/[ァ-ヺ]/.test(f.kana)};
+  if(L==="zh") return m==="py"?{units:f.charPy,cmp:wtPyNorm(f.py),py:true}:{units:[...f.text].filter(c=>hasHan(c)),cmp:[...f.text].filter(c=>hasHan(c)).join("")};
+  if(L==="ko") return m==="rom"?{units:[f.rom],cmp:wtRomNorm(f.rom),alt:wtRomNorm(tRomKo(f.text)),rom:true}:{units:[...f.text.replace(/\s/g,"")],cmp:f.text.replace(/\s/g,"")};
+  return {units:[...f.plain.replace(/\s/g,"")],cmp:ruLoose(f.plain)}; }
+const wtPyNorm=s=>String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/u:|ü/g,"v").replace(/[^a-z]/g,"");
+const wtRomNorm=s=>String(s||"").toLowerCase().replace(/[^a-z]/g,"");
+function wtConv(raw,fin){ const L=CUR_LANG, m=WT.mode; if(L==="ja"){ let k=m==="rom"?rom2kana(fin?String(raw).replace(/n$/i,"nn"):raw):raw; return k; } if(L==="ru"&&m==="lat") return lat2cyr(raw); return raw; }
+function wtRender(){ const W=WT, el=W.el, L=CUR_LANG; if(!el||!el.isConnected) return;
+  if(W.i>=W.list.length){ const n=W.list.length; if(W.onDone) W.onDone();
+    el.innerHTML=`<div class="wt-card"><div class="empty"><div class="ic">${W.right===n?"🎉":W.right>=n/2?"👍":"💪"}</div><h3>Đúng ${W.right}/${n} từ</h3>${W.wrong.length?`<p class="muted">Cần ôn lại:</p><div class="chips">${W.wrong.map(f=>`<span class="chip"><div class="h zh">${esc(L==="ja"?(f.kanji||f.kana):L==="ru"?f.text:f.text)}</div><div class="py">${esc(f.vi)}</div></span>`).join("")}</div>`:"<p>Không sai từ nào. Xuất sắc!</p>"}
+      ${W.single?"":`<button class="btn p" id="wtAgain">🔀 Làm lại</button>`}</div></div>`; const a=el.querySelector("#wtAgain"); if(a) a.onclick=()=>rTypeW(el); return; }
+  const f=W.list[W.i], T=wtTarget(f); W.phase=W.phase||"type";
+  const modes=WT_MODES[L], showKb=W.kb&&((L==="ja"&&W.mode==="kana")||(L==="ko"&&W.mode==="hg")||(L==="ru"&&W.mode==="cyr"));
+  const pct=Math.round(W.i/W.list.length*100);
+  el.innerHTML=`<div class="wt-card">
+    <div class="wt-top">${W.single?"":`<div class="wt-prog"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" class="bg"/><circle cx="18" cy="18" r="15" class="fg" style="stroke-dasharray:${pct*0.94} 100"/></svg><b>${W.i+1} / ${W.list.length}</b></div>`}
+      <div class="seg wt-modes">${modes.map(m=>`<button data-tm="${m[0]}" class="${W.mode===m[0]?"on":""}" title="${esc(m[2])}">${esc(m[1])}</button>`).join("")}</div>
+      <button class="ww-t ${W.hint?"on":""}" id="wtHint">💡 Gợi ý</button></div>
+    <div class="wt-main">${f.img?`<div class="wt-pic"><img src="${esc(f.img)}" alt=""><button class="wt-sp" id="wtSay">🔊</button></div>`:`<button class="wt-pic emo" id="wtSay">🔊</button>`}
+      <div class="wt-info"><div class="wt-vi">${esc(f.vi)}</div>${W.phase!=="type"||W.reveal?`<div class="wt-ans zh" lang="${L}">${esc(L==="ja"?(f.kanji||f.kana):L==="ru"?f.text:f.text)}</div><div class="wt-sub">${esc(L==="ja"?(f.kanji?f.kana+" · ":"")+f.rom:L==="zh"?f.py:f.rom)}</div>`:`<div class="muted" style="font-size:13px">${esc(modes.find(m=>m[0]===W.mode)[2])}</div>`}</div></div>
+    ${W.phase==="pick"?wtPickHTML(f):`<div class="wt-slots ${T.py||T.rom?"wide":""}" lang="${L}" id="wtSlots"></div>
+    <div class="wt-in"><input id="wtIn" autocomplete="off" autocapitalize="off" spellcheck="false" lang="${L}" placeholder="${esc(L==="ja"?(W.mode==="rom"?"VD: sakana":"VD: さかな"):L==="zh"?(W.mode==="py"?"VD: ni hao / nihao":"VD: 你好"):L==="ko"?(W.mode==="rom"?"VD: annyeonghaseyo":"VD: 안녕하세요"):(W.mode==="lat"?"VD: privet":"VD: привет"))}"><button class="btn p" id="wtOk">✓</button></div>
+    <div class="wt-fb" id="wtFb"></div>
+    <div class="wt-row2"><button class="linkbtn" id="wtShow">👁 Xem đáp án</button>${(L==="ja"&&W.mode==="kana")||(L==="ko"&&W.mode==="hg")||(L==="ru"&&W.mode==="cyr")?`<button class="linkbtn" id="wtKbT">${W.kb?"⌨️ Ẩn bàn phím trên màn hình":"⌨️ Hiện bàn phím trên màn hình"}</button>`:""}</div>
+    ${showKb?`<div class="wt-kb" id="wtKb">${wtKbHTML(T)}</div>`:""}`}</div>`;
+  el.querySelectorAll("[data-tm]").forEach(b=>b.onclick=()=>{ W.mode=b.dataset.tm; wwStore.set("tm_"+L,W.mode); W.phase="type"; W.reveal=false; wtRender(); });
+  el.querySelector("#wtHint").onclick=()=>{ W.hint=!W.hint; wwStore.set("hint",W.hint); wtRender(); };
+  const sayF=()=>say(L==="ja"?(f.kanji||f.kana):L==="ru"?f.plain:f.text,.85); el.querySelector("#wtSay").onclick=sayF;
+  if(W.phase==="pick"){ wtBindPick(f); return; }
+  const inp=el.querySelector("#wtIn"), slots=el.querySelector("#wtSlots"), fb=el.querySelector("#wtFb");
+  let jamo=[];
+  const paint=()=>{ const val=wtConv(inp.value); let got=T.py||T.rom?[val]:[...val.replace(/\s/g,"")]; if(L==="ja"&&T.kata) got=got.map(hira2kata);
+    if(T.py||T.rom){ slots.innerHTML=`<div class="wt-slot big ${val?"fill":"cur"}">${val?esc(val):"&nbsp;"}${W.hint?`<small>${esc(T.units.join(" "))}</small>`:""}</div>`; return; }
+    const n=Math.max(T.units.length,got.length); let h=""; for(let k=0;k<n;k++){ const g=got[k]||"", u=T.units[k]||""; h+=`<div class="wt-slot ${g?"fill":""} ${k===got.length?"cur":""} ${k>=T.units.length?"extra":""}">${W.hint&&u?`<small>${esc(u)}</small>`:""}<span>${esc(g)}</span></div>`; }
+    slots.innerHTML=h; };
+  inp.addEventListener("input",()=>{ if(L==="ko") jamo=hgDecompose(inp.value); fb.textContent=""; paint(); });
+  const check=()=>{ const val=wtConv(inp.value.trim(),true); let ok=false;
+    if(L==="ja") ok=jaLoose(val)===T.cmp&&!!val; else if(L==="zh") ok=T.py?(wtPyNorm(val)===T.cmp||val.replace(/\s/g,"")===f.text):val.replace(/\s/g,"")===T.cmp;
+    else if(L==="ko") ok=T.rom?[T.cmp,T.alt].includes(wtRomNorm(val)):val.replace(/\s/g,"")===T.cmp; else ok=ruLoose(val)===T.cmp;
+    if(ok){ if(!W.tried) W.right++; sayF(); fb.innerHTML=`<b class="okc">✅ Chính xác!</b>`; slots.classList.add("good");
+      const needPick=(L==="ja"&&f.kanji&&f.kanji!==f.kana)||(L==="zh"&&T.py); setTimeout(()=>{ if(needPick&&wtPickOpts(f).length>1){ W.phase="pick"; } else { wtNext(); return; } wtRender(); },needPick?650:900); }
+    else { if(!W.tried){ W.tried=true; W.wrong.push(f); } fb.innerHTML=`<b class="noc">Chưa đúng.</b> Kiểm tra lại hoặc bấm 💡 Gợi ý.`; slots.classList.remove("shake"); void slots.offsetWidth; slots.classList.add("shake"); } };
+  el.querySelector("#wtOk").onclick=check; inp.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); check(); } });
+  el.querySelector("#wtShow").onclick=()=>{ if(!W.tried){ W.tried=true; W.wrong.push(f); } W.reveal=true; const keep=inp.value; wtRender(); const ni=el.querySelector("#wtIn"); if(ni){ ni.value=keep; ni.dispatchEvent(new Event("input")); } };
+  const kt=el.querySelector("#wtKbT"); if(kt) kt.onclick=()=>{ W.kb=!W.kb; wwStore.set("kb",W.kb); const keep=inp.value; wtRender(); const ni=el.querySelector("#wtIn"); if(ni){ ni.value=keep; ni.dispatchEvent(new Event("input")); } };
+  const kb=el.querySelector("#wtKb"); if(kb){ kb.addEventListener("pointerdown",e=>e.preventDefault()); kb.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{ const k=b.dataset.k;
+      if(k==="⌫"){ if(L==="ko"){ jamo=hgDecompose(inp.value); jamo.pop(); inp.value=hgCompose(jamo); } else inp.value=[...inp.value].slice(0,-1).join(""); }
+      else if(k==="␣") inp.value+=" ";
+      else if(k==="゛"||k==="゜"||k==="小"){ const a=[...inp.value]; const last=a.pop()||""; a.push(wtKanaMod(last,k)); inp.value=a.join(""); }
+      else if(k==="⇧"){ W.shift=!W.shift; wtRenderKeep(); return; }
+      else if(L==="ko"){ jamo=hgDecompose(inp.value); jamo.push(k); inp.value=hgCompose(jamo); if(W.shift){ W.shift=false; wtRenderKeep(); return; } }
+      else if(L==="ru"){ inp.value+=k; if(W.shift){ W.shift=false; wtRenderKeep(); return; } }
+      else inp.value+=k;
+      fb.textContent=""; paint(); });
+  }
+  paint(); if(!showKb||!("ontouchstart" in window)) setTimeout(()=>{ try{ inp.focus({preventScroll:true}); }catch(e){} },60);
+  W.tried=W.tried||false; }
+function wtRenderKeep(){ const inp=WT.el.querySelector("#wtIn"); const keep=inp?inp.value:""; wtRender(); const ni=WT.el.querySelector("#wtIn"); if(ni){ ni.value=keep; ni.dispatchEvent(new Event("input")); } }
+function wtNext(){ WT.i++; WT.phase="type"; WT.reveal=false; WT.tried=false; WT.shift=false; wtRender(); }
+function wtKanaMod(c,k){ const D="かがきぎくぐけげこごさざしじすずせぜそぞただちぢつづてでとどはばひびふぶへべほぼカガキギクグケゲコゴサザシジスズセゼソゾタダチヂツヅテデトドハバヒビフブヘベホボウヴ", P="はぱひぴふぷへぺほぽハパヒピフプヘペホポ", S="あぁいぃうぅえぇおぉやゃゆゅよょつっわゎアァイィウゥエェオォヤャユュヨョツッワヮ";
+  const sw=(str,ch)=>{ const i=str.indexOf(ch); if(i<0) return null; return i%2===0?str[i+1]:str[i-1]; };
+  if(k==="゛"){ const b=kata2hira(c), r=sw(D,c); if(r) return r; const p=P.indexOf(c); if(p>=0&&p%2) return sw(D,P[p-1])||c; return c; }
+  if(k==="゜"){ let r=sw(P,c); if(r) return r; const d=D.indexOf(c); if(d>=0&&d%2){ r=sw(P,D[d-1]); if(r) return r; } return c; }
+  return sw(S,c)||c; }
+function wtKbHTML(T){ const L=CUR_LANG, sh=WT.shift, key=(k,cls)=>`<button class="${cls||""}" data-k="${esc(k)}">${esc(k==="␣"?"␣ cách":k)}</button>`;
+  if(L==="ja"){ const kata=T&&T.kata; const rows=["あいうえお","かきくけこ","さしすせそ","たちつてと","なにぬねの","はひふへほ","まみむめも","や ゆ よ","らりるれろ","わ を ん"]; const cv=s=>kata?hira2kata(s):s;
+    return `<div class="kb-ja">${rows.map(r=>`<div class="kb-col">${[...r].map(c=>c===" "?"<span></span>":key(cv(c))).join("")}</div>`).join("")}</div><div class="kb-row">${key("゛","fn")}${key("゜","fn")}${key("小","fn")}${key("ー")}${key("⌫","fn wide")}</div>`; }
+  if(L==="ko"){ const R=sh?["ㅃㅉㄸㄲㅆㅛㅕㅑㅒㅖ","ㅁㄴㅇㄹㅎㅗㅓㅏㅣ","ㅋㅌㅊㅍㅠㅜㅡ"]:["ㅂㅈㄷㄱㅅㅛㅕㅑㅐㅔ","ㅁㄴㅇㄹㅎㅗㅓㅏㅣ","ㅋㅌㅊㅍㅠㅜㅡ"];
+    return R.map((r,i)=>`<div class="kb-row">${i===2?key("⇧","fn "+(sh?"on":"")):""}${[...r].map(c=>key(c)).join("")}${i===2?key("⌫","fn"):""}</div>`).join("")+`<div class="kb-row">${key("␣","fn wide2")}</div>`; }
+  const R=["йцукенгшщзхъ","фывапролджэ","ячсмитьбюё"].map(r=>sh?r.toUpperCase():r);
+  return R.map((r,i)=>`<div class="kb-row">${i===2?key("⇧","fn "+(sh?"on":"")):""}${[...r].map(c=>key(c)).join("")}${i===2?key("⌫","fn"):""}</div>`).join("")+`<div class="kb-row">${key("␣","fn wide2")}${key("-")}</div>`; }
+function wtPickOpts(f){ const L=CUR_LANG; const key=x=>L==="ja"?x.kanji:x.text; const right=key(f); if(!right) return [];
+  const len=[...right].length; let pool=wwVocab().map(key).filter(k=>k&&k!==right&&hasHan(k)); pool=[...new Set(pool)].sort((a,b)=>Math.abs([...a].length-len)-Math.abs([...b].length-len)+Math.random()-.5);
+  return shuffle([right,...pool.slice(0,3)]); }
+function wtPickHTML(f){ const opts=WT.pickOpts=WT.pickOpts&&WT.pickOpts.f===f?WT.pickOpts:Object.assign(wtPickOpts(f),{f});
+  return `<div class="wt-pickh">${CUR_LANG==="ja"?`✅ <b>${esc(f.kana)}</b> – giờ hãy chọn đúng chữ Kanji:`:`✅ <b>${esc(f.py)}</b> – giờ hãy chọn đúng chữ Hán:`}</div><div class="wt-pick">${opts.map(o=>`<button class="zh" lang="${CUR_LANG}" data-pk="${esc(o)}">${esc(o)}</button>`).join("")}</div><div class="wt-fb" id="wtFb"></div>`; }
+function wtBindPick(f){ const el=WT.el, right=CUR_LANG==="ja"?f.kanji:f.text; let wrongOnce=false;
+  el.querySelectorAll("[data-pk]").forEach(b=>b.onclick=()=>{ if(b.dataset.pk===right){ b.classList.add("ok"); el.querySelectorAll("[data-pk]").forEach(x=>x.disabled=true); if(wrongOnce&&!WT.wrong.includes(f)){ WT.wrong.push(f); WT.right=Math.max(0,WT.right-1); } setTimeout(()=>{ WT.pickOpts=null; wtNext(); },800); }
+    else { b.classList.add("no"); wrongOnce=true; el.querySelector("#wtFb").innerHTML=`<b class="noc">Chưa đúng, chọn lại nhé.</b>`; } }); }
+
+/* =====================================================================
+   THỨ TỰ NÉT: HANGUL (ghép từ jamo) + CHỮ KIRIN IN (hoa & thường)
+   Mỗi nét là chuỗi điểm trong khung 100×100; "e:cx,cy,rx,ry,bắt đầu,quét" là cung elip (độ, dương = ngược chiều kim đồng hồ); "|" nối liền trong cùng một nét
+   ===================================================================== */
+const KO_JAMO={
+ "ㄱ":["15,20 82,20 82,88"],"ㄴ":["20,12 20,82 88,82"],"ㄷ":["18,18 84,18","18,18 18,84 86,84"],"ㄹ":["15,14 82,14 82,50","18,50 82,50","18,50 18,86 86,86"],
+ "ㅁ":["18,15 18,85","18,15 82,15 82,85","18,85 82,85"],"ㅂ":["22,12 22,88","78,12 78,88","22,46 78,46","22,88 78,88"],
+ "ㅅ":["52,12 44,48 12,88","46,46 66,70 90,88"],"ㅇ":["e:50,50,34,36,90,360"],"ㅈ":["14,18 84,18","62,18 46,54 12,88","48,52 66,72 90,88"],
+ "ㅊ":["50,2 50,16","14,28 86,28","62,28 46,62 12,94","48,60 66,80 90,94"],"ㅋ":["15,18 82,18 82,88","15,52 82,52"],"ㅌ":["18,14 84,14","18,48 84,48","18,14 18,86 86,86"],
+ "ㅍ":["12,15 88,15","35,15 35,84","65,15 65,84","10,84 90,84"],"ㅎ":["50,2 50,15","16,26 84,26","e:50,64,24,24,90,360"],
+ "ㅏ":["40,4 40,96","40,50 76,50"],"ㅑ":["40,4 40,96","40,36 76,36","40,64 76,64"],"ㅓ":["22,50 60,50","60,4 60,96"],"ㅕ":["22,36 60,36","22,64 60,64","60,4 60,96"],"ㅣ":["50,4 50,96"],
+ "ㅐ":["30,4 30,96","30,50 56,50","72,4 72,96"],"ㅒ":["30,4 30,96","30,36 56,36","30,64 56,64","72,4 72,96"],"ㅔ":["12,50 40,50","40,4 40,96","72,4 72,96"],"ㅖ":["12,36 40,36","12,64 40,64","40,4 40,96","72,4 72,96"],
+ "ㅗ":["50,22 50,62","4,62 96,62"],"ㅛ":["34,22 34,62","66,22 66,62","4,62 96,62"],"ㅜ":["4,38 96,38","50,38 50,86"],"ㅠ":["4,38 96,38","34,38 34,86","66,38 66,86"],"ㅡ":["4,50 96,50"]};
+const KO_DBL={"ㄲ":"ㄱ","ㄸ":"ㄷ","ㅃ":"ㅂ","ㅆ":"ㅅ","ㅉ":"ㅈ"};
+const KO_CVSPLIT={"ㅘ":["ㅗ","ㅏ"],"ㅙ":["ㅗ","ㅐ"],"ㅚ":["ㅗ","ㅣ"],"ㅝ":["ㅜ","ㅓ"],"ㅞ":["ㅜ","ㅔ"],"ㅟ":["ㅜ","ㅣ"],"ㅢ":["ㅡ","ㅣ"]};
+const KO_CFSPLIT={"ㄳ":["ㄱ","ㅅ"],"ㄵ":["ㄴ","ㅈ"],"ㄶ":["ㄴ","ㅎ"],"ㄺ":["ㄹ","ㄱ"],"ㄻ":["ㄹ","ㅁ"],"ㄼ":["ㄹ","ㅂ"],"ㄽ":["ㄹ","ㅅ"],"ㄾ":["ㄹ","ㅌ"],"ㄿ":["ㄹ","ㅍ"],"ㅀ":["ㄹ","ㅎ"],"ㅄ":["ㅂ","ㅅ"]};
+const RU_STK={
+ "а":["e:48,63,19,25,60,300","68,38 68,88"],"б":["72,16 46,18 36,30 32,62","e:50,68,18,20,160,360"],"в":["32,38 32,88","32,38 56,38 64,45 64,55 56,62 32,62","32,62 60,62 68,70 68,80 60,88 32,88"],
+ "г":["32,38 32,88","32,38 68,38"],"д":["38,38 34,70 26,88","38,38 68,38 68,88","20,100 20,88 78,88 78,100"],"е":["30,63 70,63|e:50,63,20,25,0,300"],"ё":["30,63 70,63|e:50,63,20,25,0,300","40,24 40,28","60,24 60,28"],
+ "ж":["28,38 50,62 26,88","50,38 50,88","72,38 50,62 74,88"],"з":["e:48,50,17,12,150,-240|e:48,74,19,14,90,-250"],"и":["32,38 32,88","32,88 68,38","68,38 68,88"],"й":["32,38 32,88","32,88 68,38","68,38 68,88","38,22 44,28 50,30 56,28 62,22"],
+ "к":["32,38 32,88","68,38 34,64","42,59 70,88"],"л":["36,38 34,70 24,88","36,38 68,38 68,88"],"м":["34,38 30,88","34,38 50,72 66,38","66,38 70,88"],"н":["32,38 32,88","68,38 68,88","32,63 68,63"],
+ "о":["e:50,63,20,25,90,360"],"п":["32,38 32,88","32,38 68,38 68,88"],"р":["32,38 32,108","32,40 56,38 66,46 66,58 56,66 32,66"],"с":["e:50,63,20,25,40,280"],"т":["24,38 76,38","50,38 50,88"],
+ "у":["28,38 50,82","72,38 50,82 40,104 26,106"],"ф":["50,22 50,106","e:50,63,24,19,90,360"],"х":["28,38 72,88","72,38 28,88"],"ц":["32,38 32,88 76,88 76,102","68,38 68,88"],
+ "ч":["32,38 32,56 40,65 68,63","68,38 68,88"],"ш":["26,38 26,88 74,88","50,38 50,88","74,38 74,88"],"щ":["24,38 24,88 80,88 80,102","48,38 48,88","72,38 72,88"],
+ "ъ":["20,38 36,38 36,88","36,62 60,62 68,68 68,82 60,88 36,88"],"ы":["26,38 26,88","26,62 46,62 54,68 54,82 46,88 26,88","74,38 74,88"],"ь":["34,38 34,88","34,62 58,62 66,68 66,82 58,88 34,88"],
+ "э":["e:50,63,20,25,140,-280","38,63 70,63"],"ю":["26,38 26,88","26,63 42,63","e:59,63,16,25,90,360"],"я":["68,38 68,88","68,38 44,38 34,45 34,56 44,63 68,63","52,63 30,88"],
+ "А":["50,12 22,88","50,12 78,88","34,60 66,60"],"Б":["30,12 72,12","30,12 30,88","30,48 58,48 72,56 72,80 58,88 30,88"],"В":["30,12 30,88","30,12 58,12 68,20 68,40 58,48 30,48","30,48 60,48 72,56 72,80 60,88 30,88"],
+ "Г":["30,12 30,88","30,12 72,12"],"Д":["38,12 34,60 22,88","38,12 70,12 70,88","14,100 14,88 82,88 82,100"],"Е":["30,12 30,88","30,12 72,12","30,50 66,50","30,88 72,88"],"Ё":["30,12 30,88","30,12 72,12","30,50 66,50","30,88 72,88","42,1 42,5","58,1 58,5"],
+ "Ж":["22,12 50,50 20,88","50,12 50,88","78,12 50,50 80,88"],"З":["e:48,30,22,18,150,-240|e:48,68,25,20,90,-250"],"И":["30,12 30,88","30,88 70,12","70,12 70,88"],"Й":["30,12 30,88","30,88 70,12","70,12 70,88","38,0 44,5 50,7 56,5 62,0"],
+ "К":["30,12 30,88","72,12 32,54","44,44 74,88"],"Л":["38,12 34,62 22,88","38,12 72,12 72,88"],"М":["28,12 24,88","28,12 50,64 72,12","72,12 76,88"],"Н":["30,12 30,88","70,12 70,88","30,50 70,50"],
+ "О":["e:50,50,26,38,90,360"],"П":["30,12 30,88","30,12 70,12 70,88"],"Р":["30,12 30,88","30,12 60,12 72,22 72,44 60,54 30,54"],"С":["e:52,50,26,38,45,270"],"Т":["20,12 80,12","50,12 50,88"],
+ "У":["24,12 50,62","76,12 50,62 40,82 26,88"],"Ф":["50,6 50,94","e:50,48,28,22,90,360"],"Х":["24,12 76,88","76,12 24,88"],"Ц":["28,12 28,88 78,88 78,100","70,12 70,88"],
+ "Ч":["30,12 30,40 40,52 70,50","70,12 70,88"],"Ш":["22,12 22,88 78,88","50,12 50,88","78,12 78,88"],"Щ":["20,12 20,88 82,88 82,100","48,12 48,88","74,12 74,88"],
+ "Ъ":["16,12 34,12 34,88","34,48 62,48 74,56 74,80 62,88 34,88"],"Ы":["22,12 22,88","22,48 44,48 54,56 54,80 44,88 22,88","76,12 76,88"],"Ь":["32,12 32,88","32,48 60,48 72,56 72,80 60,88 32,88"],
+ "Э":["e:50,50,26,38,140,-280","38,50 76,50"],"Ю":["22,12 22,88","22,50 38,50","e:60,50,20,38,90,360"],"Я":["70,12 70,88","70,12 42,12 30,22 30,42 42,52 70,52","52,52 28,88"]};
+function stkParse(def){ const pts=[]; def.split("|").forEach(part=>{ part=part.trim();
+    if(part.startsWith("e:")){ const [cx,cy,rx,ry,st,sw]=part.slice(2).split(",").map(Number); const n=Math.max(12,Math.ceil(Math.abs(sw)/8)); for(let k=0;k<=n;k++){ const a=(st+sw*k/n)*Math.PI/180; pts.push([cx+rx*Math.cos(a),cy-ry*Math.sin(a)]); } }
+    else part.split(/\s+/).forEach(p=>{ const [x,y]=p.split(",").map(Number); if(!isNaN(x)) pts.push([x,y]); }); });
+  return pts; }
+const stkBox=(strokes,b)=>strokes.map(s=>s.map(([x,y])=>[b[0]+x*b[2]/100,b[1]+y*b[3]/100]));
+function koJamoStrokes(j,b){ if(KO_DBL[j]){ const one=(KO_JAMO[KO_DBL[j]]||[]).map(stkParse); return [...stkBox(one,[b[0],b[1],b[2]*0.5,b[3]]),...stkBox(one,[b[0]+b[2]*0.5,b[1],b[2]*0.5,b[3]])]; }
+  if(KO_CFSPLIT[j]){ const [a,c]=KO_CFSPLIT[j]; return [...koJamoStrokes(a,[b[0],b[1],b[2]*0.5,b[3]]),...koJamoStrokes(c,[b[0]+b[2]*0.5,b[1],b[2]*0.5,b[3]])]; }
+  return stkBox((KO_JAMO[j]||[]).map(stkParse),b); }
+function koSylStrokes(ch){ const code=ch.charCodeAt(0)-0xAC00;
+  if(code<0||code>=11172){ return KO_JAMO[ch]||KO_DBL[ch]||KO_CFSPLIT[ch]||KO_CVSPLIT[ch]?koJamoFull(ch):null; }
+  const c=HG.CHO[Math.floor(code/588)], v=HG.JUNG[Math.floor(code%588/28)], f=HG.JONG[code%28]; const VV="ㅏㅐㅑㅒㅓㅔㅕㅖㅣ", HH="ㅗㅛㅜㅠㅡ"; const out=[];
+  const t=VV.includes(v)?"V":HH.includes(v)?"H":"C";
+  const L=f?{V:{c:[8,8,50,46],v:[58,3,34,64],f:[20,62,60,34]},H:{c:[24,3,52,32],v:[12,34,76,28],f:[22,64,56,32]},C:{c:[10,3,44,32],h:[4,32,62,30],r:[66,1,30,64],f:[20,66,56,30]}}[t]
+           :{V:{c:[6,14,52,72],v:[58,6,34,88]},H:{c:[20,6,60,48],v:[8,52,84,40]},C:{c:[10,6,46,44],h:[4,48,64,40],r:[66,3,30,92]}}[t];
+  out.push(...koJamoStrokes(c,L.c));
+  if(t==="C"){ const [h,r]=KO_CVSPLIT[v]; out.push(...koJamoStrokes(h,L.h),...koJamoStrokes(r,L.r)); } else out.push(...koJamoStrokes(v,L.v));
+  if(f) out.push(...koJamoStrokes(f,L.f)); return out; }
+function koJamoFull(j){ if(KO_CVSPLIT[j]){ const [h,r]=KO_CVSPLIT[j]; return [...koJamoStrokes(h,[4,10,64,80]),...koJamoStrokes(r,[64,4,32,92])]; } return koJamoStrokes(j,[10,10,80,80]); }
+function ruStrokes(ch){ const d=RU_STK[ch]; return d?d.map(stkParse):null; }
+function stkFor(ch,lang){ return lang==="ko"?koSylStrokes(ch):lang==="ru"?ruStrokes(ch):null; }
+/* vẽ hoạt ảnh các nét lên một khung */
+function stkAnimate(host,strokes,opts){ opts=opts||{}; return new Promise(res=>{ const NS="http://www.w3.org/2000/svg", col=opts.color||wwAccent(), sw=opts.width||7;
+  const svg=document.createElementNS(NS,"svg"); svg.setAttribute("viewBox","-4 -6 108 116"); svg.setAttribute("class","stk-svg"); host.appendChild(svg);
+  const d=pts=>pts.map((p,i)=>(i?"L":"M")+p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ");
+  strokes.forEach(s=>{ const p=document.createElementNS(NS,"path"); p.setAttribute("d",d(s)); p.setAttribute("class","stk-bg"); p.setAttribute("stroke-width",sw); svg.appendChild(p); });
+  const paths=strokes.map((s,i)=>{ const p=document.createElementNS(NS,"path"); p.setAttribute("d",d(s)); p.setAttribute("class","stk-fg"); p.setAttribute("stroke",col); p.setAttribute("stroke-width",sw); svg.appendChild(p);
+    const L=p.getTotalLength?p.getTotalLength():200; p.style.strokeDasharray=L+" "+L; p.style.strokeDashoffset=L; return {p,L,s,i}; });
+  let k=0; const next=()=>{ if(!svg.isConnected) return res(); if(k>=paths.length){ setTimeout(res,opts.hold||600); return; } const o=paths[k++], dur=Math.round(280+o.L*7*(opts.speed||1));
+    if(opts.numbers!==false){ const t=document.createElementNS(NS,"text"); t.setAttribute("x",o.s[0][0]-6); t.setAttribute("y",o.s[0][1]-4); t.setAttribute("class","stk-n"); t.textContent=o.i+1; svg.appendChild(t); }
+    o.p.style.transition=`stroke-dashoffset ${dur}ms linear`; requestAnimationFrame(()=>{ o.p.style.strokeDashoffset="0"; }); setTimeout(next,dur+120); };
+  setTimeout(next,150); }); }
+function stkModal(text,lang){ const chars=[...String(text)].filter(c=>stkFor(c,lang)); if(!chars.length){ toast("Chưa có dữ liệu nét cho chữ này"); return; }
+  const m=modal(`<h3><span>✍️ Thứ tự nét · <span class="zh">${esc(text)}</span></span><button class="x" data-close>×</button></h3><div class="stk-row">${chars.map((c,i)=>`<div class="stk-box" data-i="${i}"></div>`).join("")}</div>
+    <div class="muted" style="font-size:13px;margin:8px 0 10px;text-align:center">${lang==="ko"?"Viết từ trên xuống dưới, từ trái sang phải: phụ âm đầu → nguyên âm → phụ âm cuối. Số nhỏ là thứ tự từng nét.":"Viết chữ in theo thứ tự các số. Nét dọc viết từ trên xuống, nét ngang từ trái sang phải."}${lang==="ko"?`<br>${chars.map(c=>esc(c)+" = "+esc(hgJamoText(c))).join(" · ")}`:""}</div>
+    <div style="text-align:center"><button class="btn p" id="stkAgain">🔁 Xem lại</button> <button class="btn" data-close>Đóng</button></div>`,true);
+  const run=async()=>{ for(const [i,c] of chars.entries()){ const b=m.querySelector(`.stk-box[data-i="${i}"]`); if(!b) return; b.innerHTML=""; } for(const [i,c] of chars.entries()){ const b=m.querySelector(`.stk-box[data-i="${i}"]`); if(!b||!b.isConnected) return; await stkAnimate(b,stkFor(c,lang),{hold:250}); } };
+  m.querySelector("#stkAgain").onclick=run; run(); }
+
 /* Học sâu từng chữ trong bài học */
 function rDeep(el){
   const ws=V().filter(v=>hasHan(v.w));
@@ -10221,7 +10606,7 @@ function inDetail(l){ const it=IN.sel&&inItems(l).find(o=>o.sec+"|"+o.x[0]===IN.
   return `<div class="kn-det"><div class="kn-big in-big">${esc(x[0])}</div><div style="flex:1;min-width:0"><div class="kn-rom" style="font-size:20px">${esc(x[1])} <span class="muted" style="font-size:15px;font-weight:600">· ${esc(x[2])}</span></div>
     <div style="margin:4px 0;font-size:14.5px">🗣 ${esc(x[3])}</div>
     <div class="kn-ex"><b>${esc(x[4])}</b>${l==="ko"?` <i>${esc(tRomKo(x[4]))}</i>`:l==="ru"?` <i>${esc(tRomRu(x[4]))}</i>`:""} – ${esc(x[5])}</div>
-    <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm p" data-insay="${esc(inSayText(l,x))}">🔊 Nghe chữ</button><button class="btn sm" data-insay="${esc(x[4])}">🔊 Nghe từ ví dụ</button></div></div></div>`; }
+    <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm p" data-insay="${esc(inSayText(l,x))}">🔊 Nghe chữ</button><button class="btn sm" data-insay="${esc(x[4])}">🔊 Nghe từ ví dụ</button>${(l==="ko"||l==="ru")&&[...x[0]].some(c=>stkFor(c,l))?`<button class="btn sm" data-stk="${esc(x[0])}">✍️ Thứ tự nét</button>`:""}</div></div></div>`; }
 function renderIntro(){ const root=$("#introBody"); if(!root) return; const l=inLang();
   if(!l){ root.innerHTML=inIndexHTML(); return; }
   if(!langApproved(l)) return inLocked(root,l);
@@ -10251,7 +10636,7 @@ function knInline(root,btn,html){ root.querySelectorAll(".kn-inl").forEach(x=>x.
   const d=document.createElement("div"); d.className="kn-inl"; d.innerHTML=html+`<button class="kn-inl-x" aria-label="Đóng">×</button>`; items[end].after(d);
   d.querySelector(".kn-inl-x").onclick=()=>{ d.remove(); btn.classList.remove("on"); };
   setTimeout(()=>{ try{ const r=d.getBoundingClientRect(); if(r.bottom>innerHeight-80||r.top<90) d.scrollIntoView({behavior:"smooth",block:"center"}); }catch(e){} },30); return true; }
-function bindInSay(root,l){ root.querySelectorAll("[data-insay]").forEach(b=>b.onclick=()=>inSay(l,b.dataset.insay)); }
+function bindInSay(root,l){ root.querySelectorAll("[data-insay]").forEach(b=>b.onclick=()=>inSay(l,b.dataset.insay)); root.querySelectorAll("[data-stk]").forEach(b=>b.onclick=()=>stkModal(b.dataset.stk,l)); }
 function inIndexHTML(){ const all=[["zh","phat-am","汉","Phát âm & Chữ viết","Pinyin, thanh điệu, nét chữ, bộ thủ"],["ja","bang-chu-nhat","あ","Hiragana · Katakana · Kanji","2 bảng chữ cái và 103 Kanji cơ bản"]].concat(IN_LANGS.map(k=>[k,"nhap-mon-"+k,LANGS[k].flag,IN_DATA[k].t,IN_DATA[k].sub]));
   return `<div class="kn-hero"><h1>🔤 Nhập môn ngoại ngữ</h1><p>Mỗi ngôn ngữ có một khóa nhập môn về bảng chữ cái và phát âm. Hãy học phần này trước khi vào cấp độ đầu tiên.</p></div>
   <div class="in-idx">${all.map(a=>{ const ok=langApproved(a[0]); return `<button class="tp-course kn-course ${ok?"":"lk"}" data-go="${a[1]}"><span class="e ${a[0]==="zh"||a[0]==="ja"?"zh":""}">${a[2]}</span><span><b>${esc(LANGS[a[0]].name)}: ${esc(a[3])}</b><br><span class="muted">${esc(a[4])}</span></span><em>${ok?"Học ▶":"🔒"}</em></button>`; }).join("")}</div>`; }
