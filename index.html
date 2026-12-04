@@ -994,7 +994,7 @@ body.amb-rain .amb-cloud{background:rgba(150,162,182,.85)}
 @keyframes ambRainDrift{to{transform:translateX(4%)}}
 @media(prefers-reduced-motion:reduce){.amb-raincloud{animation:none}}
 .tb-other{color:#8a99ab;margin:0 2px}
-.gp-d{white-space:pre-line}.gp .formula{white-space:pre-line}
+.gp-d{white-space:pre-line}.gdp{margin-top:10px;border:1px solid var(--line);border-radius:12px;background:#fbfdff}.gdp>summary{cursor:pointer;padding:8px 12px;font-weight:700;color:var(--p-dark);list-style:none}.gdp>summary::-webkit-details-marker{display:none}.gdp>summary:before{content:"▸ ";}.gdp[open]>summary:before{content:"▾ "}.gdp-b{padding:0 14px 12px;white-space:pre-line;line-height:1.7;font-size:14.5px}.gcmp-w{overflow-x:auto;padding:0 10px 10px}.gcmp{border-collapse:collapse;width:100%;font-size:14px;min-width:420px}.gcmp th{background:#eef5ff;color:#2a4a6e;text-align:left;padding:7px 9px;border:1px solid #dbe6f3}.gcmp td{padding:7px 9px;border:1px solid #e6edf5;vertical-align:top;line-height:1.5}.gcmp td.gk{font-weight:700;background:#fffaf0}.gcmp-n{padding:0 14px 12px;font-size:13.5px;color:#5a6b7d;white-space:pre-line}.gerr{padding:0 12px 12px;display:grid;gap:8px}.ge{background:#fff;border:1px solid #f1e2e2;border-radius:10px;padding:8px 10px;font-size:14.5px;line-height:1.6}.ge-x{color:#c0392b;font-weight:800}.ge-v{color:#1e8e4e;font-weight:800}.ge s{color:#a04a4a}.ge-w{color:#5a6b7d;font-size:13.5px}.gp .formula{white-space:pre-line}
 /* ===== Game du lịch Trung Quốc ===== */
 .tp-hero{background:linear-gradient(135deg,#fff7ea,#eaf4ff);border:1px solid var(--line);border-radius:20px;padding:20px 22px;margin:6px 0 14px;position:relative;overflow:hidden}
 .tp-hero:after{content:"🗺️";position:absolute;right:-6px;bottom:-18px;font-size:110px;opacity:.12;transform:rotate(-12deg)}
@@ -2271,7 +2271,7 @@ function openComposer(L){
     <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button class="btn" data-close>Hủy</button><button class="btn" id="cPrev">👁 Xem trước</button><button class="btn p" id="cSave">💾 Lưu bài</button></div>`, true);
   const read=()=>Object.assign({}, L.test?{test:L.test}:{}, L.book?{book:L.book}:{}, {level:m.querySelector("#cLv").value, order:Math.max(1,Math.min(99,parseInt(m.querySelector("#cOrd").value)||1)), zh:m.querySelector("#cZh").value.trim().slice(0,80), vi:m.querySelector("#cVi").value.trim().slice(0,120),
     status:m.querySelector("#cSt").value, speakers:{A:{name:m.querySelector("#cAn").value.trim().slice(0,40)||"A",av:m.querySelector("#cAa").value.trim().slice(0,4)||"🧑🏻"},B:{name:m.querySelector("#cBn").value.trim().slice(0,40)||"B",av:m.querySelector("#cBa").value.trim().slice(0,4)||"👧🏻"}},
-    vocab:keepVocExtra(parseVocab(m.querySelector("#cVoc").value, langOf(m.querySelector("#cLv").value)).slice(0,120),L.vocab), vocabExt:keepVocExtra(parseVocab(m.querySelector("#cVocX").value, langOf(m.querySelector("#cLv").value)).slice(0,120),L.vocabExt), dialogue:keepDlgExtra(parseDlg(m.querySelector("#cDlg").value).slice(0,200),L.dialogue), grammar:parseGram(m.querySelector("#cGra").value).slice(0,8).map(g=>{ const o=(L.grammar||[]).find(x=>x.t===g.t&&x.pr); if(o) g.pr=o.pr; return g; }), culture:parseCul(m.querySelector("#cCul").value).slice(0,8), updatedAt:Date.now()});
+    vocab:keepVocExtra(parseVocab(m.querySelector("#cVoc").value, langOf(m.querySelector("#cLv").value)).slice(0,120),L.vocab), vocabExt:keepVocExtra(parseVocab(m.querySelector("#cVocX").value, langOf(m.querySelector("#cLv").value)).slice(0,120),L.vocabExt), dialogue:keepDlgExtra(parseDlg(m.querySelector("#cDlg").value).slice(0,200),L.dialogue), grammar:parseGram(m.querySelector("#cGra").value).slice(0,8).map(g=>{ const o=(L.grammar||[]).find(x=>x.t===g.t&&x.pr); if(o) g.pr=o.pr; const q=(L.grammar||[]).find(x=>x.t===g.t); if(q) ["deep","cmp","err"].forEach(k=>{ if(q[k]!=null) g[k]=q[k]; }); return g; }), culture:parseCul(m.querySelector("#cCul").value).slice(0,8), updatedAt:Date.now()});
   { const drop=m.querySelector("#cDrop"), fin=m.querySelector("#cFile"), T=m.querySelector("#cDropT");
     const handle=async f=>{ T.textContent="⏳ Đang đọc "+f.name+"…"; err("");
       try{ const lv=m.querySelector("#cLv").value, lg=langOf(lv); const raw=await bookToText(f,lg,t=>{ T.textContent="⏳ "+t; }); const isOcr=fileToText.ocr;
@@ -2534,10 +2534,10 @@ function wordExamples(v){
   return out;
 }
 function wordCard(i,WLx){ const WL=WLx||V();
-  const v=WL[i]; if(!v) return; const zh=CUR_LANG==="zh"&&hasHan(v.w); const exs=wordExamples(v); const n=WL.length;
+  const v=WL[i]; if(!v) return; const zh=CUR_LANG==="zh"&&hasHan(v.w); const jaW=CUR_LANG==="ja"&&[...String(v.w)].some(isJaCh); const exs=wordExamples(v); const n=WL.length;
   const m=modal(`<div class="wc-head"><span class="wc-n">${i+1}</span><button class="wc-close" data-close>✕ Đóng</button>
       <div class="wc-word zh"></div>
-      <div class="wc-btns">${zh?`<button class="btn wc-o" id="wcDeepB">🔍 Học sâu</button><button class="btn wc-o" id="wcStroke">✍️ Nét viết</button>`:""}<button class="btn wc-f" id="wcSay">🔊 Đọc mẫu</button></div></div>
+      <div class="wc-btns">${zh?`<button class="btn wc-o" id="wcDeepB">🔍 Học sâu</button><button class="btn wc-o" id="wcStroke">✍️ Nét viết</button>`:jaW?`<button class="btn wc-o" id="wcStroke">✍️ Cách viết</button>`:""}<button class="btn wc-f" id="wcSay">🔊 Đọc mẫu</button></div></div>
     <div class="wc-body">
       <div class="wc-py"></div><div class="wc-vi"></div>${v.hv?`<div class="muted" style="font-size:14px">Âm Hán Việt: <span id="wcHv"></span></div>`:""}${v.tp?`<div class="muted" style="font-size:13px">${esc(v.tp)}</div>`:""}${v.note?`<div class="note" style="font-size:13px;margin:8px 0;text-align:left">💡 ${esc(v.note)}</div>`:""}
       <div id="wcStudy" class="hidden"></div><div id="wcDeep" class="hidden"></div>
@@ -2573,7 +2573,7 @@ function wordCard(i,WLx){ const WL=WLx||V();
   const st=m.querySelector("#wcStroke");
   if(st) st.onclick=()=>{ const d=m.querySelector("#wcDeep"); const open=d.classList.contains("hidden");
     d.classList.toggle("hidden",!open); m.classList.toggle("wcard-wide",open); st.classList.toggle("on",open);
-    if(open){ d.innerHTML=`<div class="wc-deep-in"></div>`; TV.text=v.w; TV.idx=0; renderWriting(d.querySelector(".wc-deep-in"),{embedded:true,words:[]}); } else d.innerHTML=""; };
+    if(open){ d.innerHTML=`<div class="wc-deep-in"></div>`; TV.lang=jaW?"ja":"zh"; TV.text=v.w; TV.idx=0; renderWriting(d.querySelector(".wc-deep-in"),{embedded:true,words:[]}); } else d.innerHTML=""; };
   setTimeout(()=>{ if(m.isConnected) say(v.w,.8); },150);
 }
 /* 3. Thẻ nhớ */
@@ -2643,10 +2643,15 @@ function gprCheck(g,gi,box){
     rows.push(`<div>${empty?"⬜":noAns?"✍️":good?"✅":"🟡"} <b>(${n})</b> ${empty?"Chưa điền.":noAns?"Đã điền. Bài này chưa có đáp án mẫu, hãy hỏi giáo viên hoặc đọc to cho bạn nghe.":good?"Khớp với gợi ý.":"Khác gợi ý, có thể vẫn đúng. Gợi ý: <span class='zh'>"+esc((Aw[n]||[])[0]||"")+"</span>"}</div>`); });
   box.querySelector(".gpr-res").innerHTML=`<div class="gpr-sum">${rows.join("")}<div class="muted" style="font-size:12.5px;margin-top:4px">Khớp ${ok}/${tot} câu. Đây là bài tự do nên nhiều cách trả lời đều đúng, hãy so với gợi ý.</div></div>`;
 }
+function gDeep(g){ let h="";
+  if(g.deep) h+=`<details class="gdp" open><summary>📘 Giải thích chi tiết</summary><div class="gdp-b">${esc(g.deep)}</div></details>`;
+  const c=g.cmp; if(c&&Array.isArray(c.rows)&&c.rows.length) h+=`<details class="gdp" open><summary>⚖️ ${esc(c.t||"So sánh")}</summary><div class="gcmp-w"><table class="gcmp">${Array.isArray(c.h)?`<tr>${c.h.map(x=>`<th>${esc(x)}</th>`).join("")}</tr>`:""}${c.rows.map(r=>`<tr>${(r||[]).map((x,j)=>`<td${j?"":` class="gk"`}>${esc(x)}</td>`).join("")}</tr>`).join("")}</table></div>${c.n?`<div class="gcmp-n">${esc(c.n)}</div>`:""}</details>`;
+  if(Array.isArray(g.err)&&g.err.length) h+=`<details class="gdp"><summary>⚠️ Lỗi thường gặp (${g.err.length})</summary><div class="gerr">${g.err.map(e=>`<div class="ge"><div><span class="ge-x">✗</span> <s>${esc(e[0])}</s></div><div><span class="ge-v">✓</span> <b>${esc(e[1])}</b></div>${e[2]?`<div class="ge-w">→ ${esc(e[2])}</div>`:""}</div>`).join("")}</div></details>`;
+  return h; }
 function rGram(el){
   const G=LS.grammar||[];
   if(!G.length){ el.innerHTML=`<div class="empty"><div class="ic">📐</div>Bài này chưa có phần ngữ pháp.</div>`; markDone(3); return; }
-  el.innerHTML=guide("Đọc giải thích, bấm 🔊 để nghe câu mẫu.")+G.map((g,i)=>`<div class="gp"><h3>${i+1}. ${esc(g.t)}</h3>${g.f?`<div class="formula zh">${esc(g.f)}</div>`:""}<div class="gp-d">${esc(g.d)}</div><div class="exs">${(g.ex||[]).map(e=>`<div><button class="btn sm" data-say="${esc(e[0])}">🔊</button><span class="zhs zh">${zhLine(tok(e[0]))}</span><span class="vi">${esc(e[1])}</span></div>`).join("")}</div>${g.pr&&g.pr.q?`<div class="gpr"><button class="gpr-h" data-gpr="${i}">✍️ Luyện tập <em>▸</em></button><div class="gpr-b hidden"><div class="gpr-q zh">${gprQ(g.pr.q,i)}</div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm p" data-gck="${i}">✔ Kiểm tra</button>${g.pr.a?`<button class="btn sm" data-gpa="${i}">💡 Xem gợi ý đáp án</button>`:""}</div><div class="gpr-res" id="gres${i}"></div>${g.pr.a?`<div class="gpr-a zh hidden">${esc(g.pr.a)}</div>`:""}</div></div>`:""}</div>`).join("");
+  el.innerHTML=guide("Đọc giải thích, bấm 🔊 để nghe câu mẫu.")+G.map((g,i)=>`<div class="gp"><h3>${i+1}. ${esc(g.t)}</h3>${g.f?`<div class="formula zh">${esc(g.f)}</div>`:""}<div class="gp-d">${esc(g.d)}</div>${gDeep(g)}<div class="exs">${(g.ex||[]).map(e=>`<div><button class="btn sm" data-say="${esc(e[0])}">🔊</button><span class="zhs zh">${zhLine(tok(e[0]))}</span><span class="vi">${esc(e[1])}</span></div>`).join("")}</div>${g.pr&&g.pr.q?`<div class="gpr"><button class="gpr-h" data-gpr="${i}">✍️ Luyện tập <em>▸</em></button><div class="gpr-b hidden"><div class="gpr-q zh">${gprQ(g.pr.q,i)}</div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm p" data-gck="${i}">✔ Kiểm tra</button>${g.pr.a?`<button class="btn sm" data-gpa="${i}">💡 Xem gợi ý đáp án</button>`:""}</div><div class="gpr-res" id="gres${i}"></div>${g.pr.a?`<div class="gpr-a zh hidden">${esc(g.pr.a)}</div>`:""}</div></div>`:""}</div>`).join("");
   el.querySelectorAll("[data-gpr]").forEach(b=>b.onclick=()=>{ const bd=b.nextElementSibling; const op=bd.classList.toggle("hidden"); b.querySelector("em").textContent=op?"▸":"▾"; });
   el.querySelectorAll("[data-gpa]").forEach(b=>b.onclick=()=>{ const a=b.closest(".gpr-b").querySelector(".gpr-a"); const sh=a.classList.toggle("hidden"); b.textContent=sh?"💡 Xem gợi ý đáp án":"🙈 Ẩn gợi ý"; });
   el.querySelectorAll("[data-gck]").forEach(b=>b.onclick=()=>gprCheck(G[+b.dataset.gck],+b.dataset.gck,b.closest(".gpr-b")));
@@ -4158,14 +4163,26 @@ function hwLoader(ch, onComplete, onError){
   fetch(url).then(r=>{ if(!r.ok) throw 0; return r.json(); }).then(done)
     .catch(()=>import(url+"/+esm").then(m=>done(m.default||m)).catch(e=>onError&&onError(e)));
 }
+const HW_JA_CACHE={};
+const isJaCh=c=>/[\u3041-\u3096\u30a1-\u30fa\u3400-\u9fff々]/.test(c);
+function hwLoaderJa(ch, onComplete, onError){
+  if(HW_JA_CACHE[ch]){ onComplete(HW_JA_CACHE[ch]); return; }
+  const done=d=>{ HW_JA_CACHE[ch]=d; onComplete(d); }, f=encodeURIComponent(ch)+".json";
+  const u="https://cdn.jsdelivr.net/npm/@k1low/hanzi-writer-data-jp@0.8.0/"+f;
+  fetch(u).then(r=>{ if(!r.ok) throw 0; return r.json(); }).then(done)
+    .catch(()=>import(u+"/+esm").then(m=>done(m.default||m))
+    .catch(()=>fetch("https://unpkg.com/@k1low/hanzi-writer-data-jp@0.8.0/"+f).then(r=>{ if(!r.ok) throw 0; return r.json(); }).then(done).catch(e=>onError&&onError(e))));
+}
+const twJa=()=>TV.lang==="ja";
+const twOk=c=>twJa()?isJaCh(c):hasHan(c);
 function hwColor(){ return getComputedStyle(document.documentElement).getPropertyValue("--p-dark").trim()||"#3f7fbf"; }
 function gridSvg(type){
   const mi=type==="mi"?'<line x1="0" y1="0" x2="100" y2="100"/><line x1="100" y1="0" x2="0" y2="100"/>':"";
   return `<svg class="grid-bg" viewBox="0 0 100 100" preserveAspectRatio="none"><g stroke="currentColor" stroke-width=".6" stroke-dasharray="3 3" fill="none"><line x1="50" y1="0" x2="50" y2="100"/><line x1="0" y1="50" x2="100" y2="50"/>${mi}</g></svg>`;
 }
-let TV={text:"",idx:0,grid:"tian",speed:1,mode:"quiz",writer:null,qw:null,ghost:true,root:null,opts:{}};
+let TV={lang:(()=>{ try{ return localStorage.getItem("srt_tv_lang")==="ja"?"ja":"zh"; }catch(e){ return "zh"; } })(),text:"",idx:0,grid:"tian",speed:1,mode:"quiz",writer:null,qw:null,ghost:true,root:null,opts:{}};
 const R=sel=>(TV.root||document).querySelector(sel);
-function openWriting(text){ TV.text=text||TV.text; TV.idx=0; if(location.hash!=="#tap-viet") location.hash="tap-viet"; else renderWriting($("#writeBody"),{}); }
+function openWriting(text,lang){ TV.lang=lang||"zh"; TV.text=text||TV.text; TV.idx=0; if(location.hash!=="#tap-viet") location.hash="tap-viet"; else renderWriting($("#writeBody"),{}); }
 const PY_INITIALS = [
   { group: 'Âm môi (song môi & răng-môi)', items: [
     ['b', 'giữ hơi, không bật hơi — như "p" tiếng Việt', 'ba, bo, bi, bu'],
@@ -10029,7 +10046,7 @@ function knDetail(k){ if(!k) return `<div class="kn-det muted">👆 Bấm vào m
   const o=knOrigin(k), other=/[ぁ-ゖ]/.test(k)?knKata(k):hira(k);
   return `<div class="kn-det"><div class="kn-big zh">${esc(k)}</div><div><div class="kn-rom">${esc(knRom(k))}</div>
     <div class="muted" style="font-size:14px;margin:4px 0">${/[ぁ-ゖ]/.test(k)?"Katakana tương ứng":"Hiragana tương ứng"}: <b class="zh" style="font-size:20px">${esc(other)}</b>${o?` · Bắt nguồn từ chữ Hán <b class="zh" style="font-size:20px">${esc(o)}</b>`:""}</div>
-    <button class="btn sm p" data-knsay="${esc(k)}">🔊 Nghe lại</button></div></div>`; }
+    <button class="btn sm p" data-knsay="${esc(k)}">🔊 Nghe lại</button> <button class="btn sm" data-knw="${esc(k)}">✍️ Cách viết</button></div></div>`; }
 const KN_TIPS={hira:[["Hiragana là gì?","Bảng chữ mềm, mỗi chữ là một âm tiết. Dùng để viết trợ từ, đuôi động từ/tính từ và các từ thuần Nhật. Trẻ em Nhật học Hiragana đầu tiên."],["Dấu ゛ và ゜","Thêm dấu ゛ (dakuten) thì âm thành đục: か ka → が ga, さ sa → ざ za. Thêm ゜ (handakuten) vào hàng は: は ha → ぱ pa."],["Âm ghép (yōon)","Chữ hàng い + や/ゆ/よ viết nhỏ: き + ゃ → きゃ kya, し + ょ → しょ sho."],["っ nhỏ (âm ngắt)","っ viết nhỏ làm phụ âm sau được gấp đôi: きって kitte (tem), がっこう gakkō (trường học)."],["Trường âm","Kéo dài nguyên âm: おかあさん okāsan, とうきょう tōkyō, せんせい sensei."],["Đọc khác khi là trợ từ","は đọc wa, へ đọc e, を đọc o khi làm trợ từ: わたしは wa, がっこうへ e, ほんを o."],["Chữ dễ nhầm","さ – ち, ぬ – め, ね – れ – わ, る – ろ, は – ほ, い – り."]],
  kata:[["Katakana là gì?","Bảng chữ cứng, nét thẳng, cùng âm với Hiragana. Dùng cho từ ngoại lai (コーヒー kōhī cà phê), tên nước ngoài (ベトナム Betonamu), tiếng kêu và từ muốn nhấn mạnh."],["Dấu ー kéo dài","Trường âm trong Katakana viết bằng dấu ー: コーヒー kōhī, ケーキ kēki, ノート nōto."],["Âm mở rộng","Ghép chữ nhỏ ァィゥェォ để ghi âm nước ngoài: ファ fa, ティ ti, ウィ wi, ヴ vu."],["Tên bạn bằng Katakana","Nguyễn → グエン Guen, Hà → ハー Hā, Linh → リン Rin, Anh → アイン Ain."],["Chữ dễ nhầm","シ shi – ツ tsu, ソ so – ン n (シ ン nét xiên từ dưới lên; ツ ソ từ trên xuống), ク ku – ケ ke – タ ta, ウ u – ワ wa, ヌ nu – ス su."]],
  kanji:[["Kanji là gì?","Chữ Hán dùng trong tiếng Nhật. Mỗi chữ có nghĩa riêng và thường có 2 cách đọc: âm On (âm Hán, viết bằng Katakana) và âm Kun (âm Nhật, viết bằng Hiragana)."],["Âm Hán Việt giúp học nhanh","Người Việt có lợi thế: 学生 HỌC SINH → がくせい gakusei, 電話 ĐIỆN THOẠI → でんわ denwa."],["Okurigana","Phần Hiragana đi sau chữ Hán để chia động từ, tính từ: 食べます tabemasu, 大きい ōkii. Trong bảng, phần này nằm trong ngoặc: た(べる)."],["Học theo từ","Nên học Kanji qua từ vựng trong bài (Từ mới N5) thay vì học từng chữ riêng lẻ."]]};
@@ -10051,7 +10068,7 @@ function renderKana(){ const root=$("#kanaBody"); if(!root) return;
   const det=KN.tab==="kanji"?knKanjiDetail():knDetail(KN.sel);
   root.innerHTML=`<div class="kn-hero"><h1>🔤 Bảng chữ cái tiếng Nhật <span class="zh">ひらがな・カタカナ・かんじ</span></h1>
     <p>Học trước khi vào N5: đọc thuộc 2 bảng chữ Hiragana, Katakana và làm quen Kanji cơ bản. Bấm vào chữ để nghe, rồi luyện tập để nhớ lâu.</p>
-    <button class="btn sm" data-go="course-n5">Đã thuộc? Vào học N5 ▶</button></div>
+    <button class="btn sm" data-go="course-n5">Đã thuộc? Vào học N5 ▶</button> <button class="btn sm" id="knToWrite">✍️ Tập viết chữ</button></div>
     <div class="seg kn-tabs">${tabs.map(t=>`<button data-kt="${t[0]}" class="${KN.tab===t[0]&&!KN.quiz?"on":""}">${t[1]}</button>`).join("")}<button data-kq="1" class="${KN.quiz?"on":""}">✏️ Luyện tập</button></div>
     ${KN.quiz?"":`<div class="kn-side">${det}</div>`}
     ${KN.quiz?"":knTipsHTML()}
@@ -10063,15 +10080,19 @@ function renderKana(){ const root=$("#kanaBody"); if(!root) return;
   root.querySelectorAll("details.kn-sec").forEach(d=>d.addEventListener("toggle",()=>{ KN.open[d.dataset.ksec]=d.open; try{ localStorage.setItem("srt_kn_open",JSON.stringify(KN.open)); }catch(e){} }));
   root.querySelectorAll("[data-knall]").forEach(b=>b.onclick=()=>{ const op=b.dataset.knall==="1"; root.querySelectorAll("details.kn-sec").forEach(d=>{ d.open=op; KN.open[d.dataset.ksec]=op; }); try{ localStorage.setItem("srt_kn_open",JSON.stringify(KN.open)); }catch(e){} });
   bindKnSay(root); if(KN.quiz) bindKnQuiz(root);
+  const tw=root.querySelector("#knToWrite"); if(tw) tw.onclick=()=>{ TV.lang="ja"; try{ localStorage.setItem("srt_tv_lang","ja"); }catch(e){} TV.text=KN.sel||(KN.tab==="kata"?"アイウエオ":KN.tab==="kanji"?"日本":"あいうえお"); TV.idx=0; location.hash="tap-viet"; };
 }
 function knToolBtns(){ return `<span class="kn-all"><button class="btn sm" data-knall="1">⊞ Mở tất cả</button><button class="btn sm" data-knall="0">⊟ Thu gọn tất cả</button></span>`; }
-function bindKnSay(root){ root.querySelectorAll("[data-knsay]").forEach(b=>b.onclick=()=>knSay(b.dataset.knsay)); }
+function bindKnSay(root){ root.querySelectorAll("[data-knsay]").forEach(b=>b.onclick=()=>knSay(b.dataset.knsay));
+  root.querySelectorAll("[data-knw]").forEach(b=>b.onclick=()=>knWrite(b.dataset.knw)); }
+function knWrite(k){ const m=modal(`<h3><span>✍️ Cách viết <span class="zh">${esc(k)}</span></span><button class="x" data-close>×</button></h3><div class="knw-body"></div>`,true);
+  m.classList.add("wcard-wide"); TV.lang="ja"; TV.text=k; TV.idx=0; renderWriting(m.querySelector(".knw-body"),{embedded:true,words:[]}); }
 function knKanjiFind(k){ for(const g of KN_KANJI) for(const x of g[1]) if(x[0]===k) return x; return null; }
 function knKanjiDetail(){ const x=KN.sel&&knKanjiFind(KN.sel); if(!x) return `<div class="kn-det muted">👆 Bấm vào một chữ Kanji để xem âm On, âm Kun và từ ví dụ.</div>`;
   return `<div class="kn-det"><div class="kn-big zh">${esc(x[0])}</div><div style="flex:1;min-width:0"><div class="kn-rom" style="font-size:18px">${esc(x[1])} · <span style="font-weight:600">${esc(x[2])}</span></div>
     <div class="kn-rd"><span>Âm On</span><b class="zh">${esc(x[3])}</b><small>${esc(x[3]==="—"?"":x[3].split("・").map(r=>knRom(hira(r))).join(" · "))}</small></div>
     <div class="kn-rd"><span>Âm Kun</span><b class="zh">${esc(x[4])}</b><small>${esc(x[4]==="—"?"":x[4].split("・").map(r=>kana2rom(r.replace(/[()]/g,""))).join(" · "))}</small></div>
-    <div class="kn-ex"><b class="zh">${esc(x[5])}</b> <span class="zh">（${esc(x[6])}）</span> <i>${esc(jaWordRom(x[6]).replace(/ /g,""))}</i> – ${esc(x[7])} <button class="btn sm" data-knsay="${esc(x[6])}">🔊</button></div></div></div>`; }
+    <div class="kn-ex"><b class="zh">${esc(x[5])}</b> <span class="zh">（${esc(x[6])}）</span> <i>${esc(jaWordRom(x[6]).replace(/ /g,""))}</i> – ${esc(x[7])} <button class="btn sm" data-knsay="${esc(x[6])}">🔊</button></div><button class="btn sm" data-knw="${esc(x[0])}" style="margin-top:8px">✍️ Cách viết chữ ${esc(x[0])}</button></div></div>`; }
 /* ---------- Luyện tập ---------- */
 function knPool(){ const q=KN.quiz; if(q.script==="kanji") return KN_KANJI.flatMap(g=>g[1]).map(x=>({k:x[0],a:q.mode==="read"?x[6]:x[2],ex:x}));
   const save=KN.tab; KN.tab=q.script==="kata"?"kata":"hira"; const S=knSets(); KN.tab=save;
@@ -10805,16 +10826,18 @@ function renderVanhoa(){
 }
 function renderWriting(root,opts){
   if(root){ TV.root=root; TV.opts=opts||{}; }
-  const EMB=!!TV.opts.embedded;
-  if(!EMB) CUR_LANG="zh"; if(!LEX||!Object.keys(LEX).length) LEX=Object.assign({},BASE_DICT);
-  const picks=EMB?TV.opts.words:[...new Set([...bookAll().filter(x=>x.lang==="zh"&&hasHan(x.w)).map(x=>x.w),...BUILTIN.vocab.map(v=>v.w),...(LS&&langOf(LS.level)==="zh"?V().map(v=>v.w):[])])].slice(0,40);
-  if(!TV.text) TV.text=picks[0]||"你好";
-  const chars=[...TV.text].filter(hasHan); if(TV.idx>=chars.length) TV.idx=0;
+  const EMB=!!TV.opts.embedded; const JA=twJa();
+  if(!EMB) CUR_LANG=JA?"ja":"zh"; if(!LEX||!Object.keys(LEX).length) LEX=Object.assign({},BASE_DICT);
+  const jaLs=()=>{ try{ return LESSONS_DB.filter(l=>langOf(l.level)==="ja").sort((a,b)=>String(a.level).localeCompare(String(b.level))||(+a.order||0)-(+b.order||0)).flatMap(l=>(l.vocab||[]).map(v=>v.w)); }catch(e){ return []; } };
+  const picks=EMB?TV.opts.words:JA?[...new Set(["あいうえお","かきくけこ","アイウエオ","カキクケコ",...(LS&&langOf(LS.level)==="ja"?V().map(v=>v.w):[]),...bookAll().filter(x=>x.lang==="ja").map(x=>x.w),...jaLs()].filter(w=>[...String(w)].some(isJaCh)))].slice(0,40)
+    :[...new Set([...bookAll().filter(x=>x.lang==="zh"&&hasHan(x.w)).map(x=>x.w),...BUILTIN.vocab.map(v=>v.w),...(LS&&langOf(LS.level)==="zh"?V().map(v=>v.w):[])])].slice(0,40);
+  if(!TV.text||![...TV.text].some(twOk)) TV.text=picks[0]||(JA?"あいうえお":"你好");
+  const chars=[...TV.text].filter(twOk); if(TV.idx>=chars.length) TV.idx=0;
   const box=TV.root;
-  box.innerHTML=(EMB?`<div style="display:flex;gap:6px;flex-wrap:wrap">${picks.map(w=>`<button class="btn sm zh ${w===TV.text?"on":""}" data-pick="${esc(w)}" style="font-size:16px">${esc(w)}</button>`).join("")}</div>`:`<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap"><div><h2 style="margin:0"><span class="zh">写</span> Tập viết chữ Hán</h2><div class="muted">Xem thứ tự nét, viết theo từng nét có chấm điểm, hoặc viết tự do theo chữ mờ.</div></div>
-      <a class="btn sm" style="text-decoration:none" target="_blank" rel="noopener noreferrer" href="https://hanzii.net/search/word/${encodeURIComponent(TV.text)}">Tra Hanzii ↗</a></div>
+  box.innerHTML=(EMB?`<div style="display:flex;gap:6px;flex-wrap:wrap">${picks.map(w=>`<button class="btn sm zh ${w===TV.text?"on":""}" data-pick="${esc(w)}" style="font-size:16px">${esc(w)}</button>`).join("")}</div>`:`<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap"><div><h2 style="margin:0"><span class="zh">${JA?"書":"写"}</span> ${JA?"Tập viết tiếng Nhật":"Tập viết chữ Hán"}</h2><div class="muted">${JA?"Hiragana, Katakana và Kanji: xem thứ tự nét, viết theo từng nét có chấm điểm, hoặc viết tự do theo chữ mờ.":"Xem thứ tự nét, viết theo từng nét có chấm điểm, hoặc viết tự do theo chữ mờ."}</div><div class="seg" style="margin-top:8px"><button data-tvl="zh" class="${JA?"":"on"}">🇨🇳 Tiếng Trung</button><button data-tvl="ja" class="${JA?"on":""}">🇯🇵 Tiếng Nhật</button></div></div>
+      <a class="btn sm" style="text-decoration:none" target="_blank" rel="noopener noreferrer" href="${JA?"https://mazii.net/vi-VN/search/word/javi/":"https://hanzii.net/search/word/"}${encodeURIComponent(TV.text)}">${JA?"Tra Mazii ↗":"Tra Hanzii ↗"}</a></div>
     <div class="card" style="margin-top:14px;padding:16px 18px">
-      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input type="text" id="tvIn" class="zh" maxlength="12" placeholder="Nhập chữ Hán cần tập, VD: 你好" style="flex:1;min-width:180px;border:2px solid var(--line);border-radius:12px;padding:9px 12px;font-size:18px"><button class="btn p" id="tvGo">Tập chữ này</button></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input type="text" id="tvIn" class="zh" maxlength="12" placeholder="${JA?"Nhập Kana hoặc Kanji, VD: ありがとう, 日本":"Nhập chữ Hán cần tập, VD: 你好"}" style="flex:1;min-width:180px;border:2px solid var(--line);border-radius:12px;padding:9px 12px;font-size:18px"><button class="btn p" id="tvGo">Tập chữ này</button></div>
       ${picks.length?`<div class="muted" style="font-size:12px;margin:10px 0 4px">Chọn nhanh từ bài học và sổ từ:</div><div style="display:flex;gap:6px;flex-wrap:wrap">${picks.map(w=>`<button class="btn sm zh ${w===TV.text?"on":""}" data-pick="${esc(w)}" style="font-size:16px">${esc(w)}</button>`).join("")}</div>`:""}
     </div>`)+`
     ${chars.length?`<div style="display:flex;align-items:center;gap:12px;margin:16px 0 6px;flex-wrap:wrap"><div class="chars" style="margin:0">${chars.map((c,i)=>`<button class="chb zh ${i===TV.idx?"on":""}" data-ci="${i}">${esc(c)}</button>`).join("")}</div>
@@ -10830,9 +10853,10 @@ function renderWriting(root,opts){
         <div class="tv-ctrl"><button class="btn sm p" id="tvRedo">↺ Viết lại</button><button class="btn sm" id="tvGhost">${TV.ghost?"🙈 Ẩn chữ mờ":"👁 Hiện chữ mờ"}</button>
           <div class="seg"><button data-gr="tian" class="${TV.grid==="tian"?"on":""}">田 Ô điền</button><button data-gr="mi" class="${TV.grid==="mi"?"on":""}">米 Ô mễ</button></div></div>
         <div id="tvMsg" class="muted" style="font-size:13px;margin-top:6px"></div></div>
-    </div>`:`<div class="card empty" style="margin-top:14px">Hãy nhập ít nhất một chữ Hán.</div>`}`;
+    </div>`:`<div class="card empty" style="margin-top:14px">${JA?"Hãy nhập ít nhất một chữ Kana hoặc Kanji.":"Hãy nhập ít nhất một chữ Hán."}</div>`}`;
   if(!EMB){ R("#tvIn").value=TV.text;
-  R("#tvGo").onclick=()=>{ const v=R("#tvIn").value.trim(); if(![...v].some(hasHan)){ toast("Hãy nhập chữ Hán"); return; } TV.text=v; TV.idx=0; renderWriting(); };
+  R("#tvGo").onclick=()=>{ const v=R("#tvIn").value.trim(); if(![...v].some(twOk)){ toast(JA?"Hãy nhập Hiragana, Katakana hoặc Kanji":"Hãy nhập chữ Hán"); return; } TV.text=v; TV.idx=0; renderWriting(); };
+  box.querySelectorAll("[data-tvl]").forEach(b=>b.onclick=()=>{ if(TV.lang===b.dataset.tvl) return; TV.lang=b.dataset.tvl; try{ localStorage.setItem("srt_tv_lang",TV.lang); }catch(e){} TV.text=""; TV.idx=0; renderWriting(); });
   R("#tvIn").onkeydown=e=>{ if(e.key==="Enter") R("#tvGo").click(); }; }
   box.querySelectorAll("[data-pick]").forEach(b=>b.onclick=()=>{ TV.text=b.dataset.pick; TV.idx=0; renderWriting(); });
   if(!chars.length) return;
@@ -10840,23 +10864,23 @@ function renderWriting(root,opts){
   box.querySelectorAll("[data-sp]").forEach(b=>b.onclick=()=>{ TV.speed=+b.dataset.sp; renderWriting(); });
   box.querySelectorAll("[data-md]").forEach(b=>b.onclick=()=>{ TV.mode=b.dataset.md; renderWriting(); });
   box.querySelectorAll("[data-gr]").forEach(b=>b.onclick=()=>{ TV.grid=b.dataset.gr; renderWriting(); });
-  const ch=chars[TV.idx]; const r=CHAR_RAD[ch], ri=r&&RAD[r];
+  const ch=chars[TV.idx]; const r=JA?null:CHAR_RAD[ch], ri=r&&RAD[r];
   R("#tvInfo").innerHTML=`<span class="zh" style="font-size:22px;font-weight:700"></span> <b style="color:var(--p-dark)" id="tvPy"></b> <span id="tvVi"></span> <button class="btn sm" id="tvSay">🔊</button>${ri?`<div class="muted" style="font-size:13px">Bộ thủ: <span class="zh" style="font-size:16px">${esc(r)}</span> ${esc(ri[0])}</div>`:""}`;
-  R("#tvInfo .zh").textContent=ch; R("#tvPy").textContent=pyOf(ch); R("#tvVi").textContent=meanOf(ch)?"· "+meanOf(ch):"";
-  R("#tvSay").onclick=()=>say(ch,.7);
+  R("#tvInfo .zh").textContent=ch; if(JA){ const kn=/[\u3040-\u30ff]/.test(ch); const kk=kn?null:(typeof knKanjiFind==="function"?knKanjiFind(ch):null); R("#tvPy").textContent=kn?kana2rom(hira(ch)):(kk?kk[3]+" / "+kk[4]:""); R("#tvVi").textContent=kn?(/[\u3040-\u309f]/.test(ch)?"· Hiragana":"· Katakana"):(kk?"· "+kk[1]+" – "+kk[2]:"· Kanji"); } else { R("#tvPy").textContent=pyOf(ch); R("#tvVi").textContent=meanOf(ch)?"· "+meanOf(ch):""; }
+  R("#tvSay").onclick=()=>{ if(JA){ const o=CUR_LANG; CUR_LANG="ja"; say(ch,.7); CUR_LANG=o; } else say(ch,.7); };
   setupWriting(ch);
 }
 function staticChar(el,ch,faded){ const s=document.createElement("div"); s.className="tv-static zh"+(faded?" faded":""); s.textContent=ch; el.appendChild(s); }
 function setupWriting(ch){
   const anim=R("#tvAnim"), wr=R("#tvWrite"), msg=R("#tvMsg"); const size=Math.min(260,anim.clientWidth||260);
   TV.writer=null; TV.qw=null; let stepN=0, nStrokes=0;
-  const noData=()=>{ if(!anim.querySelector(".tv-static")) staticChar(anim,ch,false); R("#tvStrokes").textContent="Chưa tải được dữ liệu nét chữ ở chế độ xem này. Bấm “Tra Hanzii” để xem hoạt ảnh nét."; ["tvPlay","tvLoop","tvStep"].forEach(id=>R("#"+id).disabled=true); if(TV.mode==="quiz"){ msg.innerHTML="Chế độ chấm điểm cần dữ liệu nét chữ nên đang chuyển sang <b>Viết tự do</b>."; startFree(); } };
+  const noData=()=>{ if(!anim.querySelector(".tv-static")) staticChar(anim,ch,false); R("#tvStrokes").textContent="Chưa tải được dữ liệu nét chữ ở chế độ xem này. "+(twJa()?"Bấm “Tra Mazii” để xem cách viết.":"Bấm “Tra Hanzii” để xem hoạt ảnh nét."); ["tvPlay","tvLoop","tvStep"].forEach(id=>R("#"+id).disabled=true); if(TV.mode==="quiz"){ msg.innerHTML="Chế độ chấm điểm cần dữ liệu nét chữ nên đang chuyển sang <b>Viết tự do</b>."; startFree(); } };
   const startFree=()=>{ wr.querySelectorAll("canvas,.tv-static,svg:not(.grid-bg),div:not(.tv-static)").forEach(n=>{ if(!n.classList.contains("grid-bg")) n.remove(); }); if(TV.ghost) staticChar(wr,ch,true); traceCanvas(wr); if(TV.mode==="free") msg.textContent="Dùng chuột hoặc ngón tay viết đè lên chữ mờ. Bấm “Viết lại” để xóa."; };
   loadHanziWriter().then(ok=>{
     if(!ok||!window.HanziWriter){ noData(); return; }
-    const opts={width:size,height:size,padding:12,showOutline:true,strokeColor:hwColor(),radicalColor:"#d4566a",outlineColor:"rgba(120,120,120,.18)",charDataLoader:hwLoader,strokeAnimationSpeed:TV.speed,delayBetweenStrokes:300/TV.speed};
+    const opts={width:size,height:size,padding:12,showOutline:true,strokeColor:hwColor(),radicalColor:"#d4566a",outlineColor:"rgba(120,120,120,.18)",charDataLoader:twJa()?hwLoaderJa:hwLoader,strokeAnimationSpeed:TV.speed,delayBetweenStrokes:300/TV.speed};
     try{
-      TV.writer=HanziWriter.create(anim,ch,Object.assign({},opts,{showCharacter:false,onLoadCharDataSuccess:d=>{ nStrokes=d.strokes.length; R("#tvStrokes").textContent=`Chữ ${ch} có ${nStrokes} nét. Nét màu đỏ là bộ thủ.`; TV.writer.animateCharacter(); },onLoadCharDataError:noData}));
+      TV.writer=HanziWriter.create(anim,ch,Object.assign({},opts,{showCharacter:false,onLoadCharDataSuccess:d=>{ nStrokes=d.strokes.length; R("#tvStrokes").textContent=twJa()?`Chữ ${ch}: ${nStrokes} nét hoạt ảnh.${/[\u3040-\u30ff]/.test(ch)?" (Một số nét Kana được tách nhỏ để vẽ mượt hơn, nên số nét có thể nhiều hơn số nét chuẩn.)":""}`:`Chữ ${ch} có ${nStrokes} nét. Nét màu đỏ là bộ thủ.`; TV.writer.animateCharacter(); },onLoadCharDataError:noData}));
     }catch(e){ noData(); return; }
     R("#tvPlay").onclick=()=>{ stepN=0; TV.writer.hideCharacter(); TV.writer.animateCharacter(); };
     R("#tvLoop").onclick=()=>{ TV.writer.loopCharacterAnimation(); toast("Đang lặp lại hoạt ảnh"); };
