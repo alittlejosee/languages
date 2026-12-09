@@ -2186,13 +2186,17 @@ function renderCompose(p){
       <div class="lacts"><button class="ib" title="Xem" data-go="lesson-${esc(l.id)}">👁</button>${l.builtin?"":`<button class="ib" title="Sửa" data-edit="${esc(l.id)}">✏️</button><button class="ib red" title="Xóa" data-dell="${esc(l.id)}">🗑</button>`}</div></div>`).join(""):`<div class="muted" style="padding:10px 4px">Chưa có bài học nào cho ${esc(lvName(lv))}.</div>`; };
   p.innerHTML=`<div class="lacc">${LEVELS.map((l,i)=>{ const n=lessonsOf(l.id,true).length; const ex=ADM_EXP===l.id; const g=l.g.split(" · ")[0];
     return `${i===0||LEVELS[i-1].g.split(" · ")[0]!==g?`<div class="lgroup">${esc(g)}</div>`:""}<div class="lacc-i ${ex?"on":""}"><button class="lacc-h" data-lv="${l.id}"><span class="arr">${ex?"▾":"▸"}</span><b>${esc(l.name)}</b><em class="${isOpen(l.id)?"":"soon"}">${isOpen(l.id)?"✓ Đã mở":"⏳ Sắp ra mắt"}</em><span class="muted" style="margin-left:auto">${n} bài</span></button>
-      ${ex?`<div class="lacc-b"><div class="lacc-tools"><button class="btn sm p" id="newL">＋ Soạn bài mới</button><label class="btn sm" title="Mỗi bài trong file (第一课, Bài 1, Lesson 1…) thành một bài nháp">📚 Tải giáo trình<input type="file" id="tbFiles" multiple hidden accept=".txt,.md,.docx,.pdf,.jpg,.jpeg,.png,.webp,.json"></label>
+      ${ex?`<div class="lacc-b"><div class="lacc-tools"><button class="btn sm p" id="newL">＋ Soạn bài mới</button><label class="btn sm" title="Mỗi bài trong file (第一课, Bài 1, Lesson 1…) thành một bài nháp">📚 Tải giáo trình<input type="file" id="tbFiles" multiple hidden accept=".txt,.md,.docx,.pdf,.jpg,.jpeg,.png,.webp,.json"></label>${lessonsOf(l.id,true).some(x=>!x.builtin)?`<button class="btn sm red" id="delAllL" title="Xóa toàn bộ bài học của cấp độ này">🗑 Xóa tất cả</button>`:""}
         <label class="tg" style="font-size:13px"><input type="checkbox" id="lvOpen" ${isOpen(l.id)?"checked":""}> Mở cho học viên</label></div>${rowsOf(l.id)}</div>`:""}</div>`; }).join("")}</div>`;
   p.querySelectorAll("[data-lv]").forEach(b=>b.onclick=()=>{ const lv=b.dataset.lv; if(ADM_EXP===lv){ ADM_EXP=""; } else { ADM_EXP=lv; admLevel=lv; } renderAdmin(); });
   if(!ADM_EXP){ return; }
   $("#newL").onclick=()=>openComposer(null);
   $("#tbFiles").onchange=e=>{ const fs=[...e.target.files]; e.target.value=""; if(fs.length) importTextbookAsk(fs,admLevel); };
   $("#lvOpen").onchange=async e=>{ try{ await DB.doc("levels/"+admLevel).set(Object.assign({},LVSTATE[admLevel]||{},{open:e.target.checked})); toast(e.target.checked?"Đã mở cấp độ cho học viên":"Đã chuyển sang “Sắp ra mắt”"); }catch(err){ toast("Không lưu được"); } };
+  if($("#delAllL")) $("#delAllL").onclick=()=>{ const lv=admLevel, list=lessonsOf(lv,true).filter(x=>!x.builtin); if(!list.length) return;
+    confirmBox("Xóa tất cả bài học?",`Toàn bộ <b>${list.length} bài</b> của <b>${esc(lvName(lv))}</b> sẽ bị xóa vĩnh viễn. Không thể hoàn tác.`,"Xóa tất cả",async()=>{ let ok=0,bad=0; toast(`Đang xóa ${list.length} bài…`);
+      for(const l of list){ try{ await DB.doc("lessons/"+l.id).delete(); ok++; }catch(e){ bad++; } }
+      toast(bad?`Đã xóa ${ok} bài, ${bad} bài không xóa được`:`Đã xóa ${ok} bài của ${lvName(lv)}`); renderAdmin(); }); };
   p.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>openComposer(LESSONS_DB.find(l=>l.id===b.dataset.edit)));
   p.querySelectorAll("[data-dell]").forEach(b=>b.onclick=()=>{ const l=LESSONS_DB.find(x=>x.id===b.dataset.dell); confirmBox("Xóa bài học?",`Bài <b class="zh">${esc(l.zh)}</b> sẽ bị xóa vĩnh viễn.`,"Xóa",async()=>{ try{ await DB.doc("lessons/"+l.id).delete(); toast("Đã xóa bài"); }catch(e){ toast("Không xóa được"); } }); });
 }
