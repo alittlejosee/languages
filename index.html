@@ -5272,7 +5272,7 @@ function fmDrum(c,out,t,kind){ const o=c.createOscillator(), g=c.createGain(); c
 function fmCym(c,out,t,a){ const len=.25, b=c.createBuffer(1,c.sampleRate*len,c.sampleRate), dd=b.getChannelData(0); for(let i=0;i<dd.length;i++) dd[i]=(Math.random()*2-1)*Math.pow(1-i/dd.length,2); const s=c.createBufferSource(); s.buffer=b; const hp=c.createBiquadFilter(); hp.type="highpass"; hp.frequency.value=5000; const g=c.createGain(); g.gain.value=a||.06; s.connect(hp); hp.connect(g); g.connect(out); s.start(t); }
 function xmBell(c,out,f,t,d){ [[1,.5,"sine"],[2,.18,"sine"],[3,.06,"triangle"],[4.2,.04,"sine"]].forEach(([h,a,ty])=>{ const o=c.createOscillator(), g=c.createGain(); o.type=ty; o.frequency.value=f*h; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(a,t+.01); g.gain.exponentialRampToValueAtTime(.0008,t+Math.max(.5,d*1.6)/h**.3); o.connect(g); g.connect(out); o.start(t); o.stop(t+Math.max(.6,d*1.8)); }); }
 function xmJingle(c,out,t){ const len=.08, b=c.createBuffer(1,c.sampleRate*len,c.sampleRate), dd=b.getChannelData(0); for(let i=0;i<dd.length;i++) dd[i]=(Math.random()*2-1)*Math.pow(1-i/dd.length,3); const s=c.createBufferSource(); s.buffer=b; const hp=c.createBiquadFilter(); hp.type="highpass"; hp.frequency.value=6500; const g=c.createGain(); g.gain.value=.12; s.connect(hp); hp.connect(g); g.connect(out); s.start(t); }
-function xmPlaySong(){ if(!XM.on) return; const k=festKey(), list=FEST_MUSIC[k]; if(!list){ return; } XM.key=k; const c=XM.ctx; const S=list[XM.song%list.length]; const beat=60/S.bpm; const tok=S.n.trim().split(/\s+/); let t=c.currentTime+.15; const t0=t;
+function xmPlaySong(){ if(!XM.on) return; const k=fmKey(), list=FEST_MUSIC[k]; if(!list){ return; } XM.key=k; const c=XM.ctx; const S=list[XM.song%list.length]; const beat=60/S.bpm; const tok=S.n.trim().split(/\s+/); let t=c.currentTime+.15; const t0=t;
   if(XM.gain){ try{ XM.gain.disconnect(); }catch(e){} } const g=c.createGain(); g.gain.value=.22; g.connect(XM.master); XM.gain=g;
   for(let i=0;i<tok.length;i+=2){ const d=+tok[i+1]*beat; fmTone(c,g,xmFreq(tok[i]),t,d,S.inst||"bell"); t+=d; }
   const P=S.perc; if(P){ let n=0; for(let x=t0;x<t-.01;x+=beat,n++){
@@ -5286,7 +5286,7 @@ function xmPlaySong(){ if(!XM.on) return; const k=festKey(), list=FEST_MUSIC[k];
 function fmPref(){ try{ return (localStorage.getItem("srt_fest_music")||"1")==="1"; }catch(e){ return true; } }
 function xmSet(on,keep){ XM.on=on; if(!keep){ try{ localStorage.setItem("srt_fest_music",on?"1":"0"); }catch(e){} }
   document.body.classList.toggle("xm-play",on);
-  if(on){ if(!FEST_MUSIC[festKey()]){ XM.on=false; document.body.classList.remove("xm-play"); return; }
+  if(on){ if(!FEST_MUSIC[fmKey()]){ XM.on=false; document.body.classList.remove("xm-play"); return; }
     try{ if(!XM.ctx){ XM.ctx=new (window.AudioContext||window.webkitAudioContext)(); XM.master=XM.ctx.createGain(); XM.master.connect(XM.ctx.destination); } XM.ctx.resume(); }catch(e){ return; } XM.song=0; xmPlaySong(); }
   else { clearTimeout(XM.t); if(XM.gain){ try{ XM.gain.gain.setTargetAtTime(0,XM.ctx.currentTime,.08); const gg=XM.gain; setTimeout(()=>{ try{ gg.disconnect(); }catch(e){} },400); }catch(e){} XM.gain=null; } document.querySelectorAll(".fb-song").forEach(l=>l.textContent=""); }
   document.querySelectorAll(".fb-mus").forEach(b=>b.textContent=on?"⏸ Tắt nhạc":"🎵 Bật nhạc lễ hội"); document.querySelectorAll(".fb-mtg").forEach(b=>{ b.textContent=on?"🎵":"🔇"; b.title=on?"Tắt nhạc":"Bật nhạc"; }); }
@@ -5294,8 +5294,8 @@ function xmToggle(){ xmSet(!XM.on); }
 /* nhạc nhỏ lại khi web đang đọc mẫu */
 function fmDuck(sec){ if(!XM.on||!XM.master||!XM.ctx) return; const t=XM.ctx.currentTime; try{ XM.master.gain.cancelScheduledValues(t); XM.master.gain.setTargetAtTime(.12,t,.05); XM.master.gain.setTargetAtTime(1,t+sec,.4); }catch(e){} }
 /* trình duyệt chỉ cho phát âm thanh sau khi người dùng chạm vào trang → tự phát ở lần chạm đầu */
-["pointerdown","keydown","touchstart"].forEach(ev=>document.addEventListener(ev,function fmAuto(e){ if(fmAuto.done) return; if(e.target&&e.target.closest&&e.target.closest(".fb-mus,.fb-mtg,.fd-tree")){ fmAuto.done=1; return; }
-  fmAuto.done=1; if(fmPref()&&FEST_MUSIC[festKey()]&&!XM.on) setTimeout(()=>xmSet(true,true),60); },true));
+["pointerdown","keydown","touchstart"].forEach(ev=>document.addEventListener(ev,function fmAuto(e){ if(fmAuto.done) return; if(e.target&&e.target.closest&&e.target.closest(".fb-mus,.fb-mtg,.fd-tree")){ fmAuto.done=1; window.FM_GESTURE=1; return; }
+  fmAuto.done=1; window.FM_GESTURE=1; if(fmPref()&&FEST_MUSIC[fmKey()]&&!XM.on) setTimeout(()=>xmSet(true,true),60); },true));
 document.addEventListener("visibilitychange",()=>{ if(!XM.ctx) return; try{ document.hidden?XM.ctx.suspend():(XM.on&&XM.ctx.resume()); }catch(e){} });
 function festBrandTree(on){ document.querySelectorAll(".brand-tree").forEach(x=>x.remove()); if(!on) return;
   document.querySelectorAll(".side-brand").forEach(br=>{ const h=br.querySelector("h1"); const w=document.createElement("div"); w.innerHTML=xmasTreeHTML(); const t=w.firstElementChild; t.classList.add("brand-tree");
@@ -5314,6 +5314,10 @@ function festDetect(d){ d=d||new Date(); const y=d.getFullYear(), m=d.getMonth()
   if(md>=1026&&md<=1031) return "halloween";
   if(md>=1118&&md<=1120) return "teacher";
   return ""; }
+function fxOn(){ const v=curView(); return v==="home"||v==="admin"; }
+function fmKey(){ return fxOn()?festKey():""; }
+function fmRoute(){ const k=fmKey(); if(!k||!FEST_MUSIC[k]){ if(XM.on) xmSet(false,true); return; } if(!XM.on&&window.FM_GESTURE&&fmPref()) setTimeout(()=>xmSet(true,true),60); }
+window.addEventListener("hashchange",()=>setTimeout(fmRoute,0));
 function festKey(){ const v=(typeof SET!=="undefined"&&SET.fest)||"auto"; if(v==="off") return ""; if(v==="auto") return festDetect(); return FESTS[v]?v:""; }
 const FX={raf:0,key:"",parts:[],fw:[],fwUntil:0,spr:{}};
 function festSprite(e){ if(FX.spr[e]) return FX.spr[e]; const c=document.createElement("canvas"); c.width=c.height=72; const x=c.getContext("2d"); x.font='56px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; x.textAlign="center"; x.textBaseline="middle"; x.fillText(e,36,40); return FX.spr[e]=c; }
@@ -5330,7 +5334,7 @@ function festApply(force){ const k=festKey(); const B=document.body; Object.keys
   festBrandTree(k==="xmas");
   if(k!=="xmas"&&F.corner) h+=`<div class="fd-corner">${F.corner}</div>`;
   deco.innerHTML=h; { const tr=deco.querySelector(".fd-tree"); if(tr) tr.onclick=xmToggle; }
-  if(XM.on&&XM.key!==k){ if(FEST_MUSIC[k]) { XM.song=0; xmPlaySong(); } else xmSet(false,true); }
+  if(XM.on&&XM.key!==k&&fxOn()){ if(FEST_MUSIC[k]) { XM.song=0; xmPlaySong(); } else xmSet(false,true); }
   festBanner(k);
   const r=Math.min(2,devicePixelRatio||1); cv.width=innerWidth*r; cv.height=innerHeight*r; const ct=$("#festTop"); ct.width=cv.width; ct.height=cv.height; const c2=ct.getContext("2d"); const W=cv.width,H=cv.height, R=Math.random;
   const inLesson=curView()==="lesson"; let n=reduce?0:Math.round(innerWidth*innerHeight/F.dens*(inLesson?.35:1)); n=Math.min(n,70);
