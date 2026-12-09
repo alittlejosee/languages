@@ -2179,6 +2179,8 @@ function renderAdmDocs(p){
 }
 
 /* ---------- Biên soạn bài học ---------- */
+async function deleteDocs(col,ids){ const paths=ids.map(id=>col+"/"+id); if(DB&&typeof DB.deleteMany==="function") return await DB.deleteMany(paths);
+  let n=0; for(let i=0;i<paths.length;i+=6){ const r=await Promise.allSettled(paths.slice(i,i+6).map(x=>DB.doc(x).delete())); n+=r.filter(x=>x.status==="fulfilled").length; } return n; }
 function renderCompose(p){
   if(ADM_EXP===undefined) ADM_EXP=admLevel;
   const ls=lessonsOf(admLevel,true);
@@ -2193,10 +2195,13 @@ function renderCompose(p){
   $("#newL").onclick=()=>openComposer(null);
   $("#tbFiles").onchange=e=>{ const fs=[...e.target.files]; e.target.value=""; if(fs.length) importTextbookAsk(fs,admLevel); };
   $("#lvOpen").onchange=async e=>{ try{ await DB.doc("levels/"+admLevel).set(Object.assign({},LVSTATE[admLevel]||{},{open:e.target.checked})); toast(e.target.checked?"Đã mở cấp độ cho học viên":"Đã chuyển sang “Sắp ra mắt”"); }catch(err){ toast("Không lưu được"); } };
-  if($("#delAllL")) $("#delAllL").onclick=()=>{ const lv=admLevel, list=lessonsOf(lv,true).filter(x=>!x.builtin); if(!list.length) return;
-    confirmBox("Xóa tất cả bài học?",`Toàn bộ <b>${list.length} bài</b> của <b>${esc(lvName(lv))}</b> sẽ bị xóa vĩnh viễn. Không thể hoàn tác.`,"Xóa tất cả",async()=>{ let ok=0,bad=0; toast(`Đang xóa ${list.length} bài…`);
-      for(const l of list){ try{ await DB.doc("lessons/"+l.id).delete(); ok++; }catch(e){ bad++; } }
-      toast(bad?`Đã xóa ${ok} bài, ${bad} bài không xóa được`:`Đã xóa ${ok} bài của ${lvName(lv)}`); renderAdmin(); }); };
+  if($("#delAllL")) $("#delAllL").onclick=()=>{ if(window.DELALL_BUSY){ toast("Đang xóa, vui lòng đợi…"); return; } const lv=admLevel, list=lessonsOf(lv,true).filter(x=>!x.builtin); if(!list.length) return;
+    confirmBox("Xóa tất cả bài học?",`Toàn bộ <b>${list.length} bài</b> của <b>${esc(lvName(lv))}</b> sẽ bị xóa vĩnh viễn. Không thể hoàn tác.`,"Xóa tất cả",async()=>{ window.DELALL_BUSY=true;
+      const ids=new Set(list.map(l=>l.id)); LESSONS_DB=LESSONS_DB.filter(l=>!ids.has(l.id)); renderAdmin(); toast(`Đang xóa ${list.length} bài…`);
+      let n=0, err=null; try{ n=await deleteDocs("lessons",[...ids]); }catch(e){ err=e; }
+      window.DELALL_BUSY=false;
+      if(err||n<list.length) toast(n?`Chỉ xóa được ${n}/${list.length} bài – tài khoản có thể chưa đủ quyền.`:`Không xóa được – ${err&&err.message?err.message:"tài khoản có thể chưa đủ quyền"}.`);
+      else toast(`✅ Đã xóa ${n} bài của ${lvName(lv)}`); }); };
   p.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>openComposer(LESSONS_DB.find(l=>l.id===b.dataset.edit)));
   p.querySelectorAll("[data-dell]").forEach(b=>b.onclick=()=>{ const l=LESSONS_DB.find(x=>x.id===b.dataset.dell); confirmBox("Xóa bài học?",`Bài <b class="zh">${esc(l.zh)}</b> sẽ bị xóa vĩnh viễn.`,"Xóa",async()=>{ try{ await DB.doc("lessons/"+l.id).delete(); toast("Đã xóa bài"); }catch(e){ toast("Không xóa được"); } }); });
 }
@@ -2396,17 +2401,21 @@ async function mergeIntoLesson(old, nw){
   if(!Object.keys(d).length) return false;
   d.updatedAt=Date.now(); const doc=Object.assign({},old,d); delete doc.id; delete doc.builtin; await DB.doc("lessons/"+old.id).set(doc); return true;
 }
+async function saveLessonDocs(W,name){ if(!W.length) return; toast(`⏳ Đang lưu ${W.length} bài từ ${name}…`);
+  if(DB&&typeof DB.setMany==="function"){ let last=0; await DB.setMany(W.map(x=>({path:"lessons/"+(x.id||DB.newId()),data:x.data})),(k,t)=>{ if(Date.now()-last>1200){ last=Date.now(); toast(`⏳ Đã lưu ${k}/${t} bài…`); } }); return; }
+  for(const x of W){ if(x.id) await DB.doc("lessons/"+x.id).set(x.data); else await DB.collection("lessons").add(x.data); } }
 async function importTextbook(files, level, opt){ opt=opt||{};
   if(!DB){ toast("Chưa kết nối được kho dữ liệu"); return; }
   const lang=langOf(level); let made=0; const merged=[]; const bad=[]; const jsonLv=new Set(); let order=lessonsOf(level,true).length+1; let lastT=0;
   for(const f of files){
-    if(extOf(f.name)==="json"){ try{ let arr=JSON.parse(await f.text()); if(!Array.isArray(arr)) arr=arr.lessons||[arr]; let n=0;
+    if(extOf(f.name)==="json"){ try{ let arr=JSON.parse(await f.text()); if(!Array.isArray(arr)) arr=arr.lessons||[arr]; let n=0; const W=[];
         for(const x of arr){ if(!x||!x.zh||!Array.isArray(x.vocab)||!Array.isArray(x.dialogue)) continue; const d=Object.assign({},x); const id=String(d.id||"").replace(/[^\w-]/g,"").slice(0,60); delete d.id; d.level=LEVELS.some(l=>l.id===d.level)?d.level:level; d.updatedAt=Date.now(); jsonLv.add(d.level);
           const rp=Array.isArray(d.replace)?d.replace.filter(k=>typeof k==="string"):null; delete d.replace; delete d.dialogueFallback; delete d.kaiwaVi;
           if(rp){ const old=lessonsOf(d.level,true).find(o=>!o.builtin&&+o.order===+d.order);
-            if(old){ const doc=Object.assign({},old); delete doc.id; delete doc.builtin; rp.forEach(k=>{ if(d[k]!==undefined) doc[k]=d[k]; }); doc.updatedAt=Date.now(); await DB.doc("lessons/"+old.id).set(doc); merged.push(+d.order); n++; made++; continue; } }
-          if(id) await DB.doc("lessons/"+id).set(d); else await DB.collection("lessons").add(d); n++; made++; }
+            if(old){ const doc=Object.assign({},old); delete doc.id; delete doc.builtin; rp.forEach(k=>{ if(d[k]!==undefined) doc[k]=d[k]; }); doc.updatedAt=Date.now(); W.push({id:old.id,data:doc}); merged.push(+d.order); n++; made++; continue; } }
+          W.push({id:id||null,data:d}); n++; made++; }
         if(!n) throw {msg:"File JSON không có bài học hợp lệ."};
+        await saveLessonDocs(W,f.name);
         for(const lv of new Set(arr.map(x=>x&&x.level).filter(v=>LEVELS.some(l=>l.id===v)))){ if(!isOpen(lv)){ try{ await DB.doc("levels/"+lv).set(Object.assign({},LVSTATE[lv]||{},{open:true})); }catch(e){} } } }catch(x){ bad.push([f.name,(x&&x.msg)||dbErrMsg(x)]); } continue; }
     try{ const raw=await bookToText(f,lang,t=>{ if(Date.now()-lastT>1500){ lastT=Date.now(); toast(`⏳ ${f.name}: ${t}`); } },opt);
       const parts=splitLessonsText(raw); if(!parts.length) throw {msg:"File trống."};
@@ -12036,20 +12045,41 @@ let SUPABASE_ANON_KEY = "sb_publishable_UmhjPkLDtFe8Rjg2HlYYlg_GrpHF5pT";   // �
 if(window.SRT_CONFIG){ SUPABASE_URL = SUPABASE_URL || SRT_CONFIG.url || ""; SUPABASE_ANON_KEY = SUPABASE_ANON_KEY || SRT_CONFIG.anonKey || ""; }
 const SB_ON = !!(SUPABASE_URL && SUPABASE_ANON_KEY) && !window.claude;
 let SB=null, SESSION=null;
+const SRT_IDB={ open(){ if(this.p) return this.p; this.p=new Promise(res=>{ try{ const r=indexedDB.open("srt_cache",1); r.onupgradeneeded=()=>{ try{ r.result.createObjectStore("cols"); }catch(e){} }; r.onsuccess=()=>res(r.result); r.onerror=()=>res(null); r.onblocked=()=>res(null); }catch(e){ res(null); } }); return this.p; },
+  async get(k){ const db=await this.open(); if(!db) return null; return new Promise(res=>{ try{ const q=db.transaction("cols").objectStore("cols").get(k); q.onsuccess=()=>res(q.result||null); q.onerror=()=>res(null); }catch(e){ res(null); } }); },
+  async put(k,v){ const db=await this.open(); if(!db) return; try{ db.transaction("cols","readwrite").objectStore("cols").put(v,k); }catch(e){} } };
 function makeSbDb(sb){
   const subs=new Map();
   const colOf=path=>path.split("/").slice(0,-1).join("/");
   const idOf=path=>path.split("/").pop();
   const snapFrom=rows=>{ const docs=rows.map(r=>({id:idOf(r.path),exists:true,data:()=>r.data,metadata:{fromCache:false}})); return {docs,size:docs.length,empty:!docs.length,metadata:{fromCache:false},docChanges:()=>[]}; };
   const fail=e=>({code:/row-level|permission|policy/i.test(e&&e.message||"")?"invalid_argument":"unavailable",message:e&&e.message||"lỗi"});
-  async function fetchCol(col){ const {data,error}=await sb.from("store").select("path,data").eq("col",col); if(error) throw fail(error); return data||[]; }
-  async function refresh(col){ const ls=subs.get(col); if(!ls||!ls.size) return; try{ const sn=snapFrom(await fetchCol(col)); ls.forEach(o=>o.next(sn)); }catch(e){ ls.forEach(o=>o.err&&o.err(e)); } }
-  setInterval(()=>{ if(!document.hidden) subs.forEach((v,k)=>refresh(k)); },25000);
+  /* Bộ nhớ đệm: chỉ tải lại những tài liệu đã thay đổi (so updated_at), nội dung công khai lưu thêm vào IndexedDB để mở web lần sau gần như tức thì */
+  const PERSIST=new Set(["lessons","stories","yedu","videos"]), mem=new Map(), loading=new Map(), emitted=new Set();
+  const tms=x=>x?(Date.parse(x)||0):0, ck=col=>"v1|"+col;
+  const rowsOf=m=>[...m].map(([path,v])=>({path,data:v.data}));
+  let saveT={}; const persist=col=>{ if(!PERSIST.has(col)) return; clearTimeout(saveT[col]); saveT[col]=setTimeout(()=>{ const m=mem.get(col); if(m) SRT_IDB.put(ck(col),[...m].map(([path,v])=>({path,data:v.data,u:v.u}))); },800); };
+  function loadMem(col){ if(mem.has(col)) return Promise.resolve(mem.get(col)); if(loading.has(col)) return loading.get(col);
+    const pr=(async()=>{ const m=new Map(); if(PERSIST.has(col)){ const v=await SRT_IDB.get(ck(col)); if(Array.isArray(v)) v.forEach(r=>r&&r.path&&m.set(r.path,{data:r.data,u:r.u})); } mem.set(col,m); loading.delete(col); return m; })(); loading.set(col,pr); return pr; }
+  async function listCol(col){ const out=[]; for(let from=0;;from+=1000){ const {data,error}=await sb.from("store").select("path,updated_at").eq("col",col).order("path").range(from,from+999); if(error) throw fail(error); out.push(...(data||[])); if(!data||data.length<1000) break; } return out; }
+  async function fetchCol(col){ const m=await loadMem(col); const list=await listCol(col);
+    const need=list.filter(r=>{ const c=m.get(r.path); return !c||tms(c.u)!==tms(r.updated_at); }).map(r=>r.path);
+    const CH=8, PAR=3; for(let i=0;i<need.length;i+=CH*PAR){ await Promise.all([0,1,2].slice(0,PAR).map(async k=>{ const ch=need.slice(i+k*CH,i+(k+1)*CH); if(!ch.length) return; const {data,error}=await sb.from("store").select("path,data,updated_at").in("path",ch); if(error) throw fail(error); (data||[]).forEach(r=>m.set(r.path,{data:r.data,u:r.updated_at})); })); }
+    const keep=new Set(list.map(r=>r.path)); let rm=0; [...m.keys()].forEach(p=>{ if(!keep.has(p)){ m.delete(p); rm++; } });
+    if(need.length||rm) persist(col); return rowsOf(m); }
+  const notify=col=>{ const ls=subs.get(col), m=mem.get(col); if(!ls||!ls.size||!m) return; const sn=snapFrom(rowsOf(m)); ls.forEach(o=>o.next(sn)); };
+  const rseq=new Map();
+  async function refresh(col){ const ls=subs.get(col); if(!ls||!ls.size) return; const q=(rseq.get(col)||0)+1; rseq.set(col,q);
+    if(!emitted.has(col)&&PERSIST.has(col)){ const m=await loadMem(col); if(m.size&&!emitted.has(col)){ emitted.add(col); notify(col); } }
+    try{ const rows=await fetchCol(col); emitted.add(col); if(rseq.get(col)!==q) return; const sn=snapFrom(rows); ls.forEach(o=>o.next(sn)); }catch(e){ if(rseq.get(col)===q&&!emitted.has(col)) ls.forEach(o=>o.err&&o.err(e)); } }
+  setInterval(()=>{ if(!document.hidden) subs.forEach((v,k)=>refresh(k)); },30000);
+  const localSet=(path,d,u)=>{ const col=colOf(path), m=mem.get(col); if(!m) return false; m.set(path,{data:d,u}); persist(col); return true; };
+  const localDel=path=>{ const col=colOf(path), m=mem.get(col); if(!m) return false; m.delete(path); persist(col); return true; };
   const docRef=path=>({ id:idOf(path), path,
     async get(){ const {data,error}=await sb.from("store").select("data").eq("path",path).maybeSingle(); if(error) throw fail(error); return {id:idOf(path),exists:!!data,data:()=>data?data.data:undefined,metadata:{fromCache:false}}; },
-    async set(d){ const {error}=await sb.from("store").upsert({path,col:colOf(path),data:d,updated_at:new Date().toISOString()}); if(error) throw fail(error); refresh(colOf(path)); },
+    async set(d){ const u=new Date().toISOString(); const {error}=await sb.from("store").upsert({path,col:colOf(path),data:d,updated_at:u}); if(error) throw fail(error); if(localSet(path,d,u)) notify(colOf(path)); else refresh(colOf(path)); },
     async update(d){ const cur=await this.get(); await this.set(Object.assign({},cur.data()||{},d)); },
-    async delete(){ const {error}=await sb.from("store").delete().eq("path",path); if(error) throw fail(error); refresh(colOf(path)); },
+    async delete(){ const {error}=await sb.from("store").delete().eq("path",path); if(error) throw fail(error); if(localDel(path)) notify(colOf(path)); else refresh(colOf(path)); },
     onSnapshot(next,err){ const col=colOf(path); const o={next:sn=>{ const r=sn.docs.find(x=>x.id===idOf(path)); next(r||{id:idOf(path),exists:false,data:()=>undefined}); },err}; if(!subs.has(col)) subs.set(col,new Set()); subs.get(col).add(o); refresh(col); return ()=>subs.get(col).delete(o); },
     collection:sub=>colRef(path+"/"+sub) });
   const newId=()=>(crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)+Date.now().toString(36)).replace(/-/g,"").slice(0,20);
@@ -12057,7 +12087,13 @@ function makeSbDb(sb){
     orderBy(){ return this; }, where(){ return this; }, limit(){ return this; },
     async get(){ return snapFrom(await fetchCol(col)); },
     onSnapshot(next,err){ if(!subs.has(col)) subs.set(col,new Set()); const o={next,err}; subs.get(col).add(o); refresh(col); return ()=>subs.get(col).delete(o); } });
-  return {doc:docRef,collection:colRef};
+  async function deleteMany(paths){ let n=0; const cols=new Set(paths.map(colOf));
+    try{ for(let i=0;i<paths.length;i+=50){ const {data,error}=await sb.from("store").delete().in("path",paths.slice(i,i+50)).select("path"); if(error) throw fail(error); (data||[]).forEach(r=>{ localDel(r.path); n++; }); } }
+    finally{ cols.forEach(c=>{ notify(c); refresh(c); }); } return n; }
+  async function setMany(items,onProg){ const u=new Date().toISOString(); const cols=new Set(); let n=0;
+    try{ for(let i=0;i<items.length;i+=6){ const ch=items.slice(i,i+6); const {error}=await sb.from("store").upsert(ch.map(x=>({path:x.path,col:colOf(x.path),data:x.data,updated_at:u}))); if(error) throw fail(error); ch.forEach(x=>{ localSet(x.path,x.data,u); cols.add(colOf(x.path)); n++; }); onProg&&onProg(n,items.length); } }
+    finally{ cols.forEach(c=>{ if(mem.has(c)) notify(c); else refresh(c); }); } return n; }
+  return {doc:docRef,collection:colRef,deleteMany,setMany,newId};
 }
 function makeSbAssets(sb){
   return {
