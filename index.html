@@ -11839,7 +11839,7 @@ function renderHome(){
   const last=getLesson(store.get("srt_last",""));
   const name=(pf&&pf.name)||(ME&&ME.name)||"";
   const hr=new Date().getHours(); const hi=hr<11?"Chào buổi sáng":hr<14?"Chào buổi trưa":hr<18?"Chào buổi chiều":"Chào buổi tối";
-  const langs=pf&&pf.courses&&pf.courses.length?pf.courses:Object.keys(LANGS);
+  const ALLL=Object.keys(LANGS); const myC=pf&&pf.courses&&pf.courses.length?pf.courses.filter(k=>LANGS[k]):[]; const langs=myC.length&&myC.length<8?myC:ALLL;
   $("#homeBody").innerHTML=`
    <div class="hero">
      <div class="hero-l"><div class="muted" style="font-weight:600">${new Date().toLocaleDateString("vi-VN",{weekday:"long",day:"numeric",month:"long"})}</div>
@@ -11855,9 +11855,9 @@ function renderHome(){
      <button class="qt" data-go="tap-viet"><i class="zh">写</i><b>Tập viết</b><span>Thứ tự nét · chấm điểm</span></button>
      <button class="qt" id="hqDocs"><i>📂</i><b>Tài liệu & Đề thi</b><span>${DOCS.length} tài liệu</span></button>
    </div>
-   <h3 class="sec-t">${pf&&pf.courses&&pf.courses.length?"Khóa học của bạn":"Chọn ngôn ngữ để bắt đầu"}</h3>
+   <h3 class="sec-t">${myC.length?"Khóa học của bạn":"Chọn ngôn ngữ để bắt đầu"}</h3>
    <div class="lcards">${langs.map(k=>{ const lv=LEVELS.filter(l=>l.lang===k); const n=lv.reduce((a,l)=>a+lessonsOf(l.id,false).length,0); const opened=lv.filter(l=>isOpen(l.id)).length; return `<button class="lcard" data-go="course-${lv[0].id}"><span class="lc-flag">${LANGS[k].flag}</span><b>${LANGS[k].name}</b><span class="muted" style="font-size:12px">${lv.map(l=>l.name).join(" · ")}</span><span class="lc-meta">${opened?`${n} bài học`:"Sắp ra mắt"}</span></button>`; }).join("")}</div>
-   ${pf&&pf.courses&&pf.courses.length<8?`<div style="text-align:center;margin-top:10px"><button class="btn sm" id="hAll">Xem tất cả 8 ngôn ngữ</button></div>`:""}`;
+   ${langs.length<ALLL.length?`<div style="text-align:center;margin-top:10px"><button class="btn sm" id="hAll">Xem tất cả ${ALLL.length} ngôn ngữ</button></div>`:""}`;
   const hn=$("#hName"); if(hn) hn.textContent=name; bindGarden($("#homeBody"));
   $("#hqDocs").onclick=()=>$("#docsBtn").click();
   const ha=$("#hAll"); if(ha) ha.onclick=()=>{ $(".lcards").innerHTML=Object.keys(LANGS).map(k=>{ const lv=LEVELS.filter(l=>l.lang===k); return `<button class="lcard" data-go="course-${lv[0].id}"><span class="lc-flag">${LANGS[k].flag}</span><b>${LANGS[k].name}</b><span class="muted" style="font-size:12px">${lv.map(l=>l.name).join(" · ")}</span></button>`; }).join(""); ha.remove(); };
