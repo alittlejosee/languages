@@ -1056,7 +1056,7 @@ body.amb-rain .amb-cloud{background:rgba(150,162,182,.85)}
 .ww-word{text-align:center}.ww-w{font-size:40px;font-weight:700;line-height:1.15}.ww-r{font-size:18px;color:#5a6b7d;margin-top:2px}.ww-rom{font-weight:800;color:var(--p-dark);font-size:17px}.ww-vi{color:#3d4b5c;font-size:15px}
 .ww-tools{display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:center;margin:6px 0 10px;padding:6px;background:#f5f8fc;border-radius:14px}
 .ww-t{border:0;background:transparent;padding:6px 10px;border-radius:10px;font:600 13px inherit;cursor:pointer;color:#34465a}.ww-t:hover{background:#e8eef7}.ww-t.on{background:var(--p-soft);color:var(--p-dark)}.ww-t.red{color:#d9534f}.ww-t.rec{background:#ffe3e0;color:#c0392b}.ww-sep{width:1px;height:20px;background:#d5deea;margin:0 4px}
-.ww-cells{display:flex;flex-direction:column;gap:8px;align-items:center}.ww-rowc{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;width:100%}.ww-cell.rep .ww-play{opacity:.55}
+.ww-cells{display:flex;flex-direction:column;gap:8px;align-items:center}.ww-rowc{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;width:100%}.ww-cell.rep .ww-play{opacity:.55}.ww-rowc.ww-chrow{flex-wrap:nowrap;overflow-x:auto;justify-content:safe center}
 .ww-cell,.ww-img{position:relative;border:2px solid #c9d6e6;border-radius:12px;background:#fff;overflow:hidden;flex:none}
 .ww-cell{background-image:linear-gradient(#dfe7f1,#dfe7f1),linear-gradient(#dfe7f1,#dfe7f1);background-size:100% 1.5px,1.5px 100%;background-position:center,center;background-repeat:no-repeat}
 .ww-cells[lang=zh] .ww-cell,.ww-cells[lang=ja] .ww-cell{background-image:repeating-linear-gradient(90deg,#d6e0ec 0 6px,transparent 6px 11px),repeating-linear-gradient(0deg,#d6e0ec 0 6px,transparent 6px 11px);background-size:100% 1.5px,1.5px 100%}
@@ -1401,12 +1401,12 @@ const LANGS = {
   zh:{name:"Tiếng Trung",flag:"🇨🇳",tts:"zh-CN",ph:"pinyin"}, ja:{name:"Tiếng Nhật",flag:"🇯🇵",tts:"ja-JP",ph:"furigana"},
   en:{name:"Tiếng Anh",flag:"🇬🇧",tts:"en-US",ph:"phiên âm"}, de:{name:"Tiếng Đức",flag:"🇩🇪",tts:"de-DE",ph:"phiên âm"},
   es:{name:"Tiếng Tây Ban Nha",flag:"🇪🇸",tts:"es-ES",ph:"phiên âm"}, ru:{name:"Tiếng Nga",flag:"🇷🇺",tts:"ru-RU",ph:"trọng âm"},
-  fr:{name:"Tiếng Pháp",flag:"🇫🇷",tts:"fr-FR",ph:"phiên âm"}, ko:{name:"Tiếng Hàn",flag:"🇰🇷",tts:"ko-KR",ph:"phiên âm"}
+  fr:{name:"Tiếng Pháp",flag:"🇫🇷",tts:"fr-FR",ph:"phiên âm"}, it:{name:"Tiếng Ý",flag:"🇮🇹",tts:"it-IT",ph:"phiên âm"}, ko:{name:"Tiếng Hàn",flag:"🇰🇷",tts:"ko-KR",ph:"phiên âm"}
 };
 const LEVELS = [];
 [["hsk1","HSK 1","Sơ cấp"],["hsk2","HSK 2","Sơ cấp"],["hsk3","HSK 3","Sơ cấp"],["hsk4","HSK 4","Trung–cao cấp"],["hsk5","HSK 5","Trung–cao cấp"],["hsk6","HSK 6","Trung–cao cấp"],["hsk79","HSK 7–9","Cao cấp"]].forEach(x=>LEVELS.push({id:x[0],name:x[1],lang:"zh",g:"🇨🇳 Tiếng Trung · "+x[2],full:x[1]}));
 ["N5","N4","N3","N2","N1"].forEach(n=>LEVELS.push({id:n.toLowerCase(),name:n,lang:"ja",g:"🇯🇵 Tiếng Nhật",full:"Tiếng Nhật "+n}));
-["en","de","es","ru","fr"].forEach(l=>["A1","A2","B1","B2","C1","C2"].forEach(c=>LEVELS.push({id:l+"-"+c.toLowerCase(),name:c,lang:l,g:LANGS[l].flag+" "+LANGS[l].name,full:LANGS[l].name+" "+c})));
+["en","de","es","ru","fr","it"].forEach(l=>["A1","A2","B1","B2","C1","C2"].forEach(c=>LEVELS.push({id:l+"-"+c.toLowerCase(),name:c,lang:l,g:LANGS[l].flag+" "+LANGS[l].name,full:LANGS[l].name+" "+c})));
 ["TOPIK 1","TOPIK 2","TOPIK 3","TOPIK 4","TOPIK 5","TOPIK 6"].forEach((n,i)=>LEVELS.push({id:"ko-t"+(i+1),name:n,lang:"ko",g:"🇰🇷 Tiếng Hàn",full:"Tiếng Hàn "+n}));
 const langOf=lv=>(LEVELS.find(l=>l.id===lv)||{lang:"zh"}).lang;
 const DEFAULT_OPEN = {hsk1:true};
@@ -1481,7 +1481,7 @@ const lvName=id=>{ const l=LEVELS.find(x=>x.id===id); return l?l.full:id; };
 let CUR_LANG="zh";
 const VOICE_GOOD={zh:/Xiaoxiao|Yunxi|Xiaoyi|Yunjian|Yunyang|Xiaohan|Tingting|Ting-Ting|Lili|Yu-?shu|Lilian/i,ja:/Nanami|Keita|Aoi|Daichi|Mayu|Shiori|Kyoko|Otoya|O-ren|Hattori/i,es:/Elvira|Alvaro|Álvaro|Ximena|Abril|Monica|Mónica|Jorge|Marisol|Lucia|Lucía/i,
  fr:/Denise|Henri|Eloise|Vivienne|Remy|Rémy|Thomas|Audrey|Aurélie|Marie/i,de:/Katja|Conrad|Amala|Killian|Seraphina|Florian|Anna|Petra|Markus|Helena|Yannick/i,ru:/Svetlana|Dmitry|Dariya|Milena|Yuri|Katya/i,
- ko:/SunHi|Sun-Hi|InJoon|Hyunsu|Yuna|Sora|Minsu|Jian/i,en:/Aria|Jenny|Guy|Ava|Andrew|Emma|Brian|Samantha|Allison|Evan|Nathan|Zoe/i};
+ ko:/SunHi|Sun-Hi|InJoon|Hyunsu|Yuna|Sora|Minsu|Jian/i,en:/Aria|Jenny|Guy|Ava|Andrew|Emma|Brian|Samantha|Allison|Evan|Nathan|Zoe/i,it:/Elsa|Isabella|Diego|Alice|Luca|Federica|Paola|Cosimo|Giuseppe|Benigno|Calogero|Gianni|Imelda|Irma|Lisandro|Palmira|Pierina|Rinaldo/i};
 const VOICE_BAD=/eSpeak|Compact|Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Deranged|Good News|Hysterical|Jester|Junior|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Fred|Ralph|Kathy|Grandma|Grandpa|Eddy|Flo|Reed|Rocko|Sandy|Shelley|Novelty/i;
 function voiceScore(v,lang){ const code=LANGS[lang].tts.toLowerCase(), base=code.split("-")[0], vl=String(v.lang||"").replace("_","-").toLowerCase(), n=v.name||"";
   if(!vl.startsWith(base)) return -1e9; let s=0;
@@ -2627,7 +2627,7 @@ function tok(text, lang){
   const chars=[...String(text)]; let i=0;
   while(i<chars.length){
     const c=chars[i];
-    if(lang==="ja"&&/[0-9０-９]/.test(c)){ const rest=chars.slice(i).join(""); JA_CTR_RE.lastIndex=0; const mm=rest.match(new RegExp("^"+JA_CTR_RE.source)); if(mm){ out.push(mm[0]); i+=[...mm[0]].length; continue; } }
+    if(lang==="ja"&&/[0-9０-９]/.test(c)){ let dh=null; for(let n=Math.min(10,chars.length-i);n>=2;n--){ const s=chars.slice(i,i+n).join(""); if(LEX[s]&&hasHan(s)){ dh=s; break; } } if(dh){ out.push(dh); i+=[...dh].length; continue; } const rest=chars.slice(i).join(""); JA_CTR_RE.lastIndex=0; const mm=rest.match(new RegExp("^"+JA_CTR_RE.source)); if(mm){ out.push(mm[0]); i+=[...mm[0]].length; continue; } }
     if(isPunct(c)){ out.push(c); i++; continue; }
     let hit=null; for(let n=Math.min(lang==="ja"?14:6,chars.length-i);n>=(lang==="ja"?1:2);n--){ if(n===1&&!hasHan(chars[i])) break; const s=chars.slice(i,i+n).join(""); if(LEX[s]){ hit=s; break; } }
     if(hit){ out.push(hit); i+=[...hit].length; continue; }
@@ -2838,7 +2838,7 @@ function wwDrawList(el){ const box=el.querySelector("#wwList"); if(!box) return;
       <div class="ww-cells ${WW.hide?"hideg":""} ${L==="ru"?"ruled":""}" lang="${L}">${f.img?`<div class="ww-img" style="width:${size}px;height:${size}px"><img src="${esc(f.img)}" alt=""></div>`:""}</div>
       <div class="ww-foot"><span class="ww-msg muted"></span><button class="ww-chk" data-wwchk title="Chấm điểm">✓ Chấm</button></div></div>`; }).join("");
   box.querySelectorAll(".ww-card").forEach(card=>{ const i=+card.dataset.i, f=WW.list[i]; const form=L==="ja"?(WW.forms[i]||(WW.form==="kanji"&&f.kanji?"kanji":"kana")):"";
-    const chars=wwChars(f,form), wrap=card.querySelector(".ww-cells"), hist=[]; const size=wwCellSize(Math.max(WW.reps||1,chars.length===1&&f.img?2:1)); const im=wrap.querySelector(".ww-img"); if(im){ im.style.width=im.style.height=size+"px"; }
+    const chars=wwChars(f,form), wrap=card.querySelector(".ww-cells"), hist=[]; let size=wwCellSize(Math.max(WW.reps||1,chars.length===1&&f.img?2:1)); { const Rn=WW.reps||1, av=(wrap.clientWidth||card.clientWidth||0)-4; if(Rn>1&&av>0) size=Math.max(40,Math.min(size,Math.floor((av-(Rn-1)*8)/Rn))); } const im=wrap.querySelector(".ww-img"); if(im){ im.style.width=im.style.height=size+"px"; }
     const R=WW.reps||1, GA=[.32,.18,.09]; const first=[], cells=[];
     const mkRow=()=>{ const r=document.createElement("div"); r.className="ww-rowc"; wrap.appendChild(r); return r; };
     if(im){ const r=mkRow(); r.appendChild(im); }
@@ -3840,7 +3840,7 @@ function openSettings(){
   m.querySelectorAll("#setSize [data-d]").forEach(b=>b.onclick=()=>{ SET.size=Math.max(.8,Math.min(1.6,Math.round((SET.size+(+b.dataset.d)*.1)*10)/10)); saveSet(); $("#sizeV").textContent=Math.round(SET.size*100)+"%"; });
 }
 $("#gearBtn").onclick=openSettings;
-const VOICE_SAMPLE={zh:"你好，很高兴认识你。",ja:"こんにちは。はじめまして。",en:"Hello, nice to meet you.",de:"Hallo, freut mich, dich kennenzulernen.",es:"Hola, encantado de conocerte.",ru:"Здравствуйте, очень приятно.",fr:"Bonjour, enchanté de faire votre connaissance.",ko:"안녕하세요, 만나서 반갑습니다."};
+const VOICE_SAMPLE={zh:"你好，很高兴认识你。",ja:"こんにちは。はじめまして。",en:"Hello, nice to meet you.",de:"Hallo, freut mich, dich kennenzulernen.",es:"Hola, encantado de conocerte.",it:"Ciao, piacere di conoscerti.",ru:"Здравствуйте, очень приятно.",fr:"Bonjour, enchanté de faire votre connaissance.",ko:"안녕하세요, 만나서 반갑습니다."};
 function renderVoiceSet(m){ const box=m.querySelector("#setVoices"); if(!box) return;
   if(!("speechSynthesis" in window)){ box.innerHTML=`<div class="muted" style="font-size:13px">Trình duyệt này không hỗ trợ giọng đọc; web sẽ dùng giọng đọc trực tuyến.</div>`; return; }
   const draw=()=>{ VOICE_CACHE={};
@@ -4629,7 +4629,7 @@ function renderAdmVideos(p){
 }
 
 /* ---------- Phụ đề tự động / chép lời YouTube / dời giờ ---------- */
-const WHISPER_LANG={zh:"chinese",ja:"japanese",ko:"korean",en:"english",de:"german",es:"spanish",fr:"french",ru:"russian"};
+const WHISPER_LANG={zh:"chinese",ja:"japanese",ko:"korean",en:"english",de:"german",es:"spanish",it:"italian",fr:"french",ru:"russian"};
 function srtStamp(t){ t=Math.max(0,t||0); const h=Math.floor(t/3600), m=Math.floor(t%3600/60), s=Math.floor(t%60), ms=Math.round((t-Math.floor(t))*1000); const p=(n,l)=>String(n).padStart(l,"0"); return `${p(h,2)}:${p(m,2)}:${p(s,2)},${p(Math.min(ms,999),3)}`; }
 function cuesToSrt(c){ return c.filter(x=>x.text&&x.text.trim()).map((x,i)=>`${i+1}\n${srtStamp(x.start)} --> ${srtStamp(Math.max(x.end,x.start+0.5))}\n${x.text.trim()}${x.vi?"\n"+x.vi:""}`).join("\n\n")+"\n"; }
 function shiftSrt(txt,d){ return String(txt).replace(/(\d{1,2}):(\d{2}):(\d{2})[,.](\d{1,3})/g,(m0,h,mi,se,ms)=>srtStamp((+h)*3600+(+mi)*60+(+se)+(+ms.padEnd(3,"0"))/1000+d)); }
@@ -10788,8 +10788,8 @@ if(!TS.done) TS.done={}; if(!TS.pc) TS.pc=[]; if(!TS.at) TS.at={}; if(!TS.ex) TS
 const TU={scr:"map",closed:null,R:null};
 function tSave(){ store.set(tT().store,TS); }
 function tToday(){ const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
-function tPy(s){ if(["en","fr","de","es"].includes(TU.tl)) return ""; if(TU.tl==="ru") return tRomRu(String(s).replace(/[\[\]]/g,"")); if(TU.tl==="ko") return tRomKo(String(s).replace(/[\[\]]/g,"")); if(TU.tl==="ja"){ const t=String(s).replace(/[\[\]]/g,""); return JR[t]||JRT[t]||""; } try{ if(window.pinyinPro) return pinyinPro.pinyin(String(s).replace(/[\[\]]/g,"")); }catch(e){} return ""; }
-function tPyN(s){ if(["en","fr","de","es"].includes(TU.tl)) return tNorm(s); if(TU.tl==="ru") return tNorm(tRomRu(s)); if(TU.tl==="ko") return tNorm(tRomKo(s)); if(TU.tl==="ja"){ const t=String(s); return tNorm(JRT[t]||JR[t]||""); } try{ if(window.pinyinPro) return pinyinPro.pinyin(String(s),{toneType:"none",type:"array"}).join("").toLowerCase().replace(/ü/g,"v"); }catch(e){} return ""; }
+function tPy(s){ if(["en","fr","de","es","it"].includes(TU.tl)) return ""; if(TU.tl==="ru") return tRomRu(String(s).replace(/[\[\]]/g,"")); if(TU.tl==="ko") return tRomKo(String(s).replace(/[\[\]]/g,"")); if(TU.tl==="ja"){ const t=String(s).replace(/[\[\]]/g,""); return JR[t]||JRT[t]||""; } try{ if(window.pinyinPro) return pinyinPro.pinyin(String(s).replace(/[\[\]]/g,"")); }catch(e){} return ""; }
+function tPyN(s){ if(["en","fr","de","es","it"].includes(TU.tl)) return tNorm(s); if(TU.tl==="ru") return tNorm(tRomRu(s)); if(TU.tl==="ko") return tNorm(tRomKo(s)); if(TU.tl==="ja"){ const t=String(s); return tNorm(JRT[t]||JR[t]||""); } try{ if(window.pinyinPro) return pinyinPro.pinyin(String(s),{toneType:"none",type:"array"}).join("").toLowerCase().replace(/ü/g,"v"); }catch(e){} return ""; }
 function tNorm(s){ let t0=String(s||"").toLowerCase().normalize("NFKC"); if(TU.tl&&!["zh","ja","ko"].includes(TU.tl)) t0=t0.replace(/ß/g,"ss").normalize("NFD").replace(/[\u0300-\u036f]/g,""); return tKana(t0).replace(/ü/g,"v").replace(/[^a-z0-9\u0400-\u04ff\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/g,""); }
 function tSay(t,r){ CUR_LANG=TU.tl||"zh"; say(String(t).replace(/[\[\]]/g,""),r||0.85); }
 function tLv(i){ return Math.min(4,1+Math.floor(i*4/TRIP.length)); }
@@ -11266,7 +11266,7 @@ function renderEnGram(){ const root=$("#engramBody"); if(!root) return; const l=
   root.querySelectorAll("[data-egu],[data-egd]").forEach(b=>b.onclick=()=>{ const G2=enGram(lv).slice(); const i=+(b.dataset.egu??b.dataset.egd), j=b.dataset.egu!=null?i-1:i+1; if(j<0||j>=G2.length) return; [G2[i],G2[j]]=[G2[j],G2[i]]; enGramSave(lv,G2); });
 }
 function enGramEdit(lv,idx){ const G=enGram(lv), g=idx>=0?G[idx]:{}, l=(LEVELS.find(x=>x.id===lv)||{}).lang||"en";
-  const ph={en:["Present Simple – Thì hiện tại đơn","S + V(s/es) + O","She works in a bank. | Cô ấy làm việc ở ngân hàng."],zh:["Câu chữ 把","S + 把 + O + V + thành phần khác","我把作业写完了。| Tôi đã làm xong bài tập."],ja:["～てください","V-て + ください","ここに名前を書いてください。| Hãy viết tên vào đây."],ko:["-아요/어요","V/A + 아요/어요","저는 학교에 가요. | Tôi đi học."],fr:["Le passé composé","avoir/être + participe passé","J'ai mangé une pomme. | Tôi đã ăn một quả táo."],de:["Das Perfekt","haben/sein + Partizip II","Ich habe Kaffee getrunken. | Tôi đã uống cà phê."],es:["El pretérito perfecto","haber + participio","He comido paella. | Tôi đã ăn paella."],ru:["Прошедшее время","глагол + -л/-ла/-ли","Я читал книгу. | Tôi đã đọc sách."]}[l]||["","",""];
+  const ph={en:["Present Simple – Thì hiện tại đơn","S + V(s/es) + O","She works in a bank. | Cô ấy làm việc ở ngân hàng."],zh:["Câu chữ 把","S + 把 + O + V + thành phần khác","我把作业写完了。| Tôi đã làm xong bài tập."],ja:["～てください","V-て + ください","ここに名前を書いてください。| Hãy viết tên vào đây."],ko:["-아요/어요","V/A + 아요/어요","저는 학교에 가요. | Tôi đi học."],fr:["Le passé composé","avoir/être + participe passé","J'ai mangé une pomme. | Tôi đã ăn một quả táo."],de:["Das Perfekt","haben/sein + Partizip II","Ich habe Kaffee getrunken. | Tôi đã uống cà phê."],es:["El pretérito perfecto","haber + participio","He comido paella. | Tôi đã ăn paella."],ru:["Прошедшее время","глагол + -л/-ла/-ли","Я читал книгу. | Tôi đã đọc sách."],it:["Il passato prossimo","avere/essere + participio","Ho mangiato la pizza. | Tôi đã ăn pizza."]}[l]||["","",""];
   const m=modal(`<h3>${idx>=0?"✏️ Sửa chủ điểm":"＋ Thêm chủ điểm"} – ${esc(lvName(lv))}<button class="x" data-close>×</button></h3><div id="egMsg"></div>
     <div class="fld"><label>Tên chủ điểm *</label><input type="text" id="egT" maxlength="120" placeholder="VD: ${esc(ph[0])}"></div>
     <div class="fld"><label>Công thức / cấu trúc</label><input type="text" id="egF" class="zh" maxlength="200" placeholder="VD: ${esc(ph[1])}"></div>
@@ -11868,7 +11868,7 @@ function renderHome(){
    ===================================================================== */
 const _scripts={};
 function loadScript(url){ if(_scripts[url]) return _scripts[url]; _scripts[url]=new Promise((res,rej)=>{ const s=document.createElement("script"); s.src=url; s.onload=()=>res(true); s.onerror=()=>{ delete _scripts[url]; rej(new Error("load")); }; document.head.appendChild(s); }); return _scripts[url]; }
-const OCR_LANG={zh:"chi_sim",ja:"jpn",ko:"kor",en:"eng",de:"deu",es:"spa",fr:"fra",ru:"rus"};
+const OCR_LANG={zh:"chi_sim",ja:"jpn",ko:"kor",en:"eng",de:"deu",es:"spa",it:"ita",fr:"fra",ru:"rus"};
 const IMG_EXT=["jpg","jpeg","png","webp","bmp"];
 function ocrClean(t,lang){
   let lines=String(t||"").replace(/\r/g,"").split("\n").map(l=>l.trim()).filter(Boolean);
@@ -12198,7 +12198,7 @@ async function initSupabase(){
 /* =====================================================================
    KHỞI ĐỘNG
    ===================================================================== */
-const PY_OPTS={zh:[["on","Pinyin"],["off","Ẩn"]],ja:[["romaji","Romaji"],["kana","Furigana (かな)"],["off","Ẩn"]],ko:[["on","Romaja (Latinh)"],["off","Ẩn"]],ru:[["on","Phiên âm Latinh"],["off","Ẩn"]],en:[["on","IPA"],["off","Ẩn"]],fr:[["on","IPA"],["off","Ẩn"]],de:[["on","IPA"],["off","Ẩn"]],es:[["on","IPA"],["off","Ẩn"]]};
+const PY_OPTS={zh:[["on","Pinyin"],["off","Ẩn"]],ja:[["romaji","Romaji"],["kana","Furigana (かな)"],["off","Ẩn"]],ko:[["on","Romaja (Latinh)"],["off","Ẩn"]],ru:[["on","Phiên âm Latinh"],["off","Ẩn"]],en:[["on","IPA"],["off","Ẩn"]],fr:[["on","IPA"],["off","Ẩn"]],de:[["on","IPA"],["off","Ẩn"]],es:[["on","IPA"],["off","Ẩn"]],it:[["on","IPA"],["off","Ẩn"]]};
 function pyMode(l){ const o=PY_OPTS[l]; if(!o) return "on"; const v=store.get("srt_pym_"+l,null); if(v&&o.some(x=>x[0]===v)) return v; return store.get("srt_py",true)===false?"off":o[0][0]; }
 function pyApply(){ const l=(typeof CUR_LANG!=="undefined"&&CUR_LANG)||"zh"; document.body.classList.toggle("nopy",pyMode(l)==="off"); document.body.classList.toggle("pykana",l==="ja"&&pyMode("ja")==="kana"); }
 function setPyMode(l,v){ const before=pyMode(l); store.set("srt_pym_"+l,v); pyApply(); if(l==="ja"&&before!==v&&(before==="kana"||v==="kana")) window.PY_DIRTY=true; }
@@ -12215,6 +12215,7 @@ const FONT_OPTS={
  fr:{n:"Tiếng Pháp",pv:"Enchanté ! Je m'appelle Camille.",o:LATIN_FONTS},
  de:{n:"Tiếng Đức",pv:"Freut mich! Ich heiße Lena. Grüße!",o:LATIN_FONTS},
  es:{n:"Tiếng Tây Ban Nha",pv:"¡Mucho gusto! Me llamo Lucía.",o:LATIN_FONTS},
+ it:{n:"Tiếng Ý",pv:"Piacere! Mi chiamo Giulia.",o:LATIN_FONTS},
  ru:{n:"Tiếng Nga",pv:"Очень приятно! Меня зовут Аня.",o:LATIN_FONTS.map(x=>x[0]==="modern"?[x[0],x[1],x[2],"Noto Sans:wght@400;500;700",'"Noto Sans","Segoe UI",Arial,sans-serif']:x)}};
 const FONT_LOADED=new Set();
 function fontLoad(fam){ if(!fam||FONT_LOADED.has(fam)) return; FONT_LOADED.add(fam); const l=document.createElement("link"); l.rel="stylesheet"; l.href="https://fonts.googleapis.com/css2?family="+fam.replace(/ /g,"+")+"&display=swap"; document.head.appendChild(l); }
