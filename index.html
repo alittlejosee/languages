@@ -1275,6 +1275,31 @@ body.side-mini .sn{justify-content:center;padding:10px 0}body.side-mini .sng-h{j
 .lt-wl{display:flex;flex-direction:column;gap:6px;margin:12px 0}.lt-wl button{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:14px;background:var(--p-softer);padding:7px 12px;text-align:left}
 .lt-mb{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 @media(max-width:560px){.lt{padding:10px}.lt-foot{flex-direction:column}.lt-tools{justify-content:center}.lt-tray{gap:4px}}
+.vx-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}.vx-tab{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font:inherit;font-size:13.5px;font-weight:600;color:var(--ink);cursor:pointer}.vx-tab.sug{border-color:#f3c46b;background:#fff9ea}.vx-tab em{font-style:normal;font-size:10.5px;font-weight:800;color:#b07a10;background:#ffe9b3;border-radius:6px;padding:0 5px;margin-left:2px}.vx-tab.on{background:var(--p);border-color:var(--p);color:#fff}.vx-tab.on em{background:#fff;color:var(--p-dark)}.vx-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px;font-size:16px}.vx-quiz{margin-top:16px;padding:16px;border:2px solid var(--line);border-radius:18px;background:var(--p-softer);text-align:center}.vx-quiz h4{margin:4px 0 10px}.vx-qw{font-size:30px;font-weight:800;margin:6px 0 2px;color:var(--p-dark)}.vx-qp{color:#2f8a5c;font-weight:600;margin-bottom:6px}.vx-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.vx-o{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:10px;font:inherit;font-weight:600;cursor:pointer;color:var(--ink)}.vx-o.ok{background:#e3f6ec;border-color:#4caf7d}.vx-o.no{background:#fde8ea;border-color:#e57b88}
+.gt-langs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}.gt-l{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:5px 12px;font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}.gt-l.on{background:var(--p);border-color:var(--p);color:#fff;font-weight:700}
+.gt-cats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.gt-cats button{border:2px solid var(--line);background:#fff;border-radius:14px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer;color:var(--ink)}.gt-cats button small{color:var(--muted);font-weight:600}.gt-cats button.on{border-color:var(--p);background:var(--p-softer);color:var(--p-dark)}
+.gt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.gt-card{position:relative;display:flex;flex-direction:column;gap:5px;text-align:left;border:2px solid var(--line);border-radius:20px;background:#fff;padding:14px 16px;font:inherit;color:var(--ink);cursor:pointer;transition:transform .12s,box-shadow .12s}
+.gt-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(63,127,191,.15);border-color:var(--sky)}
+.gt-ic{font-size:30px}.gt-card b{font-size:17px}.gt-first{color:var(--p-dark);font-size:15px;font-weight:600}.gt-first.zh{font-size:17px}.gt-card small{color:var(--muted);line-height:1.4}.gt-card em{font-style:normal;font-size:12px;color:var(--muted);margin-top:2px}
+.gt-tag{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:2px 10px;width:max-content}.gt-tag.d{background:#e9f6ee;color:#2f8a5c}.gt-tag.w{background:#fff1e3;color:#c26a1f}.gt-tag.s{background:#ebf1ff;color:#3d63c9}
+.gt-card .gt-tag{position:absolute;top:14px;right:14px}.gt-ok{position:absolute;top:40px;right:14px;font-size:11.5px;font-weight:700;color:#2f8a5c}
+.gt-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}.gt-head .gt-langs{margin:0 0 0 auto}
+.gt-title{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#f2f8ff,#eef6ff);border:2px solid var(--line);border-radius:20px;padding:14px 16px;margin-bottom:12px}.gt-title>span{font-size:42px}.gt-title h2{margin:0;color:var(--p-dark)}.gt-title p{margin:4px 0 0;color:var(--muted)}
+.gt-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}.gt-sw{display:flex;align-items:center;gap:5px;font-size:14px;font-weight:600;cursor:pointer}
+.gt-rp{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:14px;font-weight:700;margin-left:auto}.gt-rp button{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:5px 10px;font:inherit;font-size:13px;cursor:pointer;color:var(--ink)}.gt-rp button.on{background:#ffe9b3;border-color:#f3c46b}
+.gt-chat{display:flex;flex-direction:column;gap:12px;background:#fff;border:2px solid var(--line);border-radius:22px;padding:16px}
+.gt-row{display:flex;align-items:flex-end;gap:10px;max-width:86%}.gt-row.r{align-self:flex-end;flex-direction:row-reverse}
+.gt-av{width:42px;height:42px;flex:none;border-radius:50%;background:var(--p-softer);display:grid;place-items:center;font-size:22px;border:2px solid var(--line)}
+.gt-bub{background:#f3f8fe;border:1.5px solid #d6e6f6;border-radius:18px 18px 18px 6px;padding:10px 14px;transition:box-shadow .2s,background .2s}
+.gt-row.r .gt-bub{background:#fff7ec;border-color:#f3dcbd;border-radius:18px 18px 6px 18px}
+.gt-row.play .gt-bub{box-shadow:0 0 0 3px #ffd54a;background:#fffbe6}
+.gt-who{font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:3px}.gt-who em{font-style:normal;background:#ffe9b3;color:#8a5a00;border-radius:6px;padding:0 6px;margin-left:4px}
+.gt-t{font-size:19px;font-weight:600;line-height:1.45}.gt-t.zh{font-size:22px}.gt-p{color:#2f8a5c;font-size:14px;margin-top:2px}.gt-v{color:var(--muted);font-size:14px;margin-top:4px;border-top:1px dashed #d6e2ee;padding-top:4px}
+.gt-prompt{font-size:16px;font-weight:600}.gt-hint{font-size:12.5px;color:var(--muted);margin:4px 0 8px}
+.gt-spk{flex:none;border:none;background:var(--p-softer);width:36px;height:36px;border-radius:50%;font-size:17px;cursor:pointer;align-self:center}
+.gt-foot{display:flex;justify-content:space-between;gap:10px;margin-top:14px;flex-wrap:wrap}
+@media(max-width:560px){.gt-row{max-width:100%}.gt-rp{margin-left:0}.gt-av{width:34px;height:34px;font-size:18px}}
 /*WD*/.wd-panel{max-width:1060px;padding-top:44px}
 .wd-mapbox{position:relative;border:3px solid var(--ink);border-radius:18px;overflow:hidden;background:#7fc4e6}
 .wd-svg{display:block;width:100%;height:auto}
@@ -1859,6 +1884,7 @@ body.amb-rain .amb-cloud{background:rgba(150,162,182,.85)}
     <button class="sn" data-go="course" data-v="course"><i>📚</i><span>Khóa học</span></button>
     <button class="sn" data-go="truyen" data-v="stories"><i>📰</i><span>Bài đọc</span></button>
     <button class="sn" data-go="video" data-v="videos"><i>🎬</i><span>Video</span></button>
+    <button class="sn" data-go="giao-tiep" data-v="giaotiep"><i>💬</i><span>Giao tiếp</span></button>
     <button class="sn" id="bookBtn" data-go="so-tu" data-v="book"><i>📒</i><span>Sổ từ</span><b class="sn-badge" id="bookN">0</b></button>
     <button class="sn" id="docsBtn" data-v="docs"><i>📂</i><span>Tài liệu & Đề thi</span></button>
     <button class="sn" data-go="gioi-thieu" data-v="gv"><i>📕</i><span>Giới thiệu</span></button>
@@ -1915,6 +1941,7 @@ body.amb-rain .amb-cloud{background:rgba(150,162,182,.85)}
 <section id="v-comics" class="view hidden"><div class="wrap" style="max-width:1000px" id="cmBody"></div></section>
 <section id="v-shopgame" class="view hidden"><div class="wrap" style="max-width:1100px" id="shopBody"></div></section>
 <section id="v-cookgame" class="view hidden"><div class="wrap" style="max-width:1100px" id="cookBody"></div></section>
+<section id="v-giaotiep" class="view hidden"><div class="wrap" style="max-width:980px" id="gtBody"></div></section>
 <section id="v-triogame" class="view hidden"><div class="wrap" style="max-width:760px" id="trioBody"></div></section>
 <section id="v-worldgame" class="view hidden"><div class="wrap" style="max-width:1100px" id="worldBody"></div></section>
 <section id="v-games" class="view hidden"><div class="wrap" style="max-width:1100px" id="gamesBody"></div></section>
@@ -2291,10 +2318,10 @@ function syncLearner(now){
    ĐIỀU HƯỚNG
    ===================================================================== */
 let curLevel="hsk1", docCat="all", courseTab="lessons";
-const GATED=["envoc","engram","intro","kana","course","lesson","stories","story","write","book","videos","video","phatam","chuhan","yedu","vanhoa","chengyu","comics","shopgame","cookgame","housegame","worldgame","triogame","trip"];
+const GATED=["envoc","engram","intro","kana","course","lesson","stories","story","write","book","videos","video","phatam","chuhan","yedu","vanhoa","chengyu","comics","shopgame","cookgame","housegame","worldgame","triogame","giaotiep","trip"];
 let PROFILE_CHECKED=false, regNotice=false;
 function needReg(){ if(SB_ON&&!SESSION) return true; return !IS_ADMIN && !myProfile(); }
-function curView(){ const h=location.hash.slice(1); if(h==="video") return "videos"; if(h.startsWith("video-")) return "video"; if(h.startsWith("course")||h==="docs") return "course"; if(h==="admin"||h.startsWith("admin-")) return "admin"; if(h==="gioi-thieu") return "gv"; if(h==="truyen") return "stories"; if(h.startsWith("truyen-")) return "story"; if(h==="so-tu") return "book"; if(h==="tap-viet") return "write"; if(h==="phat-am") return "phatam"; if(h==="chu-han") return "chuhan"; if(h==="doc-dem") return "yedu"; if(h==="van-hoa") return "vanhoa"; if(h==="thanh-ngu"||h.startsWith("thanh-ngu-")) return "chengyu"; if(h==="tranh-truyen"||h.startsWith("tranh-truyen-")) return "comics"; if(h==="tiem-tap-hoa") return "shopgame"; if(h==="tro-choi") return "games"; if(h==="vong-quanh-the-gioi") return "worldgame"; if(h==="ghep-bo-ba") return "triogame"; if(h==="bep-nau-an") return "cookgame"; if(h==="ngoi-nha") return "housegame"; if(h==="du-lich"||h.startsWith("du-lich-")) return "trip"; if(h==="bang-chu-nhat") return "kana"; if(h==="nhap-mon"||h.startsWith("nhap-mon-")) return "intro"; if(h.startsWith("tu-vung-")) return "envoc"; if(h.startsWith("ngu-phap-")) return "engram"; if(h==="dang-ky") return "reg"; if(h.startsWith("lesson-")) return "lesson"; return "home"; }
+function curView(){ const h=location.hash.slice(1); if(h==="video") return "videos"; if(h.startsWith("video-")) return "video"; if(h.startsWith("course")||h==="docs") return "course"; if(h==="admin"||h.startsWith("admin-")) return "admin"; if(h==="gioi-thieu") return "gv"; if(h==="truyen") return "stories"; if(h.startsWith("truyen-")) return "story"; if(h==="so-tu") return "book"; if(h==="tap-viet") return "write"; if(h==="phat-am") return "phatam"; if(h==="chu-han") return "chuhan"; if(h==="doc-dem") return "yedu"; if(h==="van-hoa") return "vanhoa"; if(h==="thanh-ngu"||h.startsWith("thanh-ngu-")) return "chengyu"; if(h==="tranh-truyen"||h.startsWith("tranh-truyen-")) return "comics"; if(h==="tiem-tap-hoa") return "shopgame"; if(h==="tro-choi") return "games"; if(h==="vong-quanh-the-gioi") return "worldgame"; if(h==="ghep-bo-ba") return "triogame"; if(h==="giao-tiep") return "giaotiep"; if(h==="bep-nau-an") return "cookgame"; if(h==="ngoi-nha") return "housegame"; if(h==="du-lich"||h.startsWith("du-lich-")) return "trip"; if(h==="bang-chu-nhat") return "kana"; if(h==="nhap-mon"||h.startsWith("nhap-mon-")) return "intro"; if(h.startsWith("tu-vung-")) return "envoc"; if(h.startsWith("ngu-phap-")) return "engram"; if(h==="dang-ky") return "reg"; if(h.startsWith("lesson-")) return "lesson"; return "home"; }
 const MEDIA_ON=new Set(); let SND_GEN=0, SND_MUTE=0;
 (function(){ const op=HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play=function(){ MEDIA_ON.add(this); this.addEventListener("ended",()=>MEDIA_ON.delete(this),{once:true}); return op.apply(this,arguments); }; })();
 /* Mọi câu đọc chỉ được nối tiếp nếu chưa bị "tắt" giữa chừng */
@@ -2353,7 +2380,7 @@ function route(){
   document.body.classList.remove("admin-mode");
   renderLocks();
   if(v==="write") renderWriting($("#writeBody"),{});
-  if(v==="phatam") renderPhatam(); if(v==="chuhan") renderChuhan(); if(v==="yedu"){ renderYedu(); skyStart(); } else stopYedu(); if(v==="vanhoa") renderVanhoa(); if(v==="comics"){ renderComics(); window.scrollTo(0,0); } else if(typeof CMX!=="undefined") CMX.stop(); if(v==="shopgame"){ renderShopGame(); window.scrollTo(0,0); } else if(typeof SHOP!=="undefined") SHOP.stop(); if(v==="cookgame"){ renderCookGame(); window.scrollTo(0,0); } else if(typeof COOK!=="undefined") COOK.stop(); if(v==="games"){ renderGamesHub(); window.scrollTo(0,0); } if(v==="triogame"){ renderTrioGame(); window.scrollTo(0,0); } else if(typeof TRIO!=="undefined") TRIO.stop(); if(v==="worldgame"){ renderWorldGame(); window.scrollTo(0,0); } else if(typeof WORLD!=="undefined") WORLD.stop(); if(v==="housegame"){ renderHouseGame(); window.scrollTo(0,0); } else if(typeof HOUSE!=="undefined") HOUSE.stop(); if(v==="chengyu"){ renderChengyu(); window.scrollTo(0,0); } if(v==="trip") renderTrip(); if(v==="kana") renderKana(); if(v==="intro") renderIntro(); if(v==="envoc") renderEnVoc(); if(v==="engram") renderEnGram();
+  if(v==="phatam") renderPhatam(); if(v==="chuhan") renderChuhan(); if(v==="yedu"){ renderYedu(); skyStart(); } else stopYedu(); if(v==="vanhoa") renderVanhoa(); if(v==="comics"){ renderComics(); window.scrollTo(0,0); } else if(typeof CMX!=="undefined") CMX.stop(); if(v==="shopgame"){ renderShopGame(); window.scrollTo(0,0); } else if(typeof SHOP!=="undefined") SHOP.stop(); if(v==="cookgame"){ renderCookGame(); window.scrollTo(0,0); } else if(typeof COOK!=="undefined") COOK.stop(); if(v==="games"){ renderGamesHub(); window.scrollTo(0,0); } if(v==="giaotiep"){ renderGiaoTiep(); window.scrollTo(0,0); } else if(typeof GT!=="undefined") GT.stop(); if(v==="triogame"){ renderTrioGame(); window.scrollTo(0,0); } else if(typeof TRIO!=="undefined") TRIO.stop(); if(v==="worldgame"){ renderWorldGame(); window.scrollTo(0,0); } else if(typeof WORLD!=="undefined") WORLD.stop(); if(v==="housegame"){ renderHouseGame(); window.scrollTo(0,0); } else if(typeof HOUSE!=="undefined") HOUSE.stop(); if(v==="chengyu"){ renderChengyu(); window.scrollTo(0,0); } if(v==="trip") renderTrip(); if(v==="kana") renderKana(); if(v==="intro") renderIntro(); if(v==="envoc") renderEnVoc(); if(v==="engram") renderEnGram();
   if(v!=="story"){ stopStory(); if(rfRd.on) rfReadStop(); }
   if(v==="lesson"){ const id=h.slice(7); const L=id==="preview"?PREVIEW:getLesson(id); if(!L){ if(lessonsState==="loading"){ $("#content").innerHTML='<p class="muted">Đang tải bài học…</p>'; setTimeout(route,800); return; } location.hash="course-"+curLevel; return; }
     if(!L.preview&&!lvApproved(L.level)){ if(!ACCESS_LOADED){ $("#content").innerHTML='<p class="muted">Đang kiểm tra quyền học…</p>'; clearTimeout(route._a); route._a=setTimeout(route,600); return; } curLevel=L.level; toast(`🔒 Cần được duyệt cấp độ ${lvName(L.level)} trước khi học`); location.replace("#course-"+L.level); return; }
@@ -3243,9 +3270,10 @@ const STEPS=[
   {vi:"Luyện dịch",zh:"翻译",ic:"🌐",r:rTrans,isNew:true},
   {vi:"Luyện viết từ",zh:"写词",ic:"🖌️",r:rWriteW,isNew:true},
   {vi:"Gõ từ",zh:"打字",ic:"⌨️",r:rTypeW,isNew:true},
-  {vi:"Ôn tập: Ghép bộ ba",zh:"三连配对",ic:"🧩",r:rTrio,isNew:true}
+  {vi:"Ôn tập: Ghép bộ ba",zh:"三连配对",ic:"🧩",r:rTrio,isNew:true},
+  {vi:"Từ vựng mở rộng",zh:"扩展词汇",ic:"📚",r:rVocX,isNew:true}
 ];
-function ORDER(lang){ const l=lang||CUR_LANG; return ["zh","ja","ko","ru"].includes(l)?[0,1,2,15,16,3,4,5,6,7,9,17,10,14,11,12]:[0,1,2,3,4,5,6,7,9,17,10,14,11,12]; }
+function ORDER(lang){ const l=lang||CUR_LANG; return ["zh","ja","ko","ru"].includes(l)?[0,1,18,2,15,16,3,4,5,6,7,9,17,10,14,11,12]:[0,1,18,2,3,4,5,6,7,9,17,10,14,11,12]; }
 function stepCount(l){ return ORDER(langOf(l.level)).length; }
 function fixSticky(){}
 window.addEventListener("resize",fixSticky);
@@ -3646,6 +3674,275 @@ function rDeep(el){
   show(0);
 }
 const guide=t=>`<p class="guide">${t}</p>`;
+/* 📚 Từ vựng mở rộng: tự gợi ý theo chủ đề của bài */
+const VXB=(()=>{ const T={intro:["🌏","Làm quen & quốc gia",["tên","làm quen","quốc gia","người","quốc tịch","giới thiệu","tuổi","rất vui","xin chào","chào","quen biết","nước nào","người nước"]],fam:["👨‍👩‍👧","Gia đình",["gia đình","bố","mẹ","ba","má","anh trai","chị gái","em trai","em gái","ông","bà","con trai","con gái","vợ","chồng","người nhà","họ hàng","cô","chú","bác","dì","cháu","anh chị em"]],
+ food:["🍜","Ăn uống",["ăn","uống","cơm","món","nhà hàng","quán","đói","ngon","mì","bánh","trà","cà phê","bữa","thịt","cá","rau","đồ ăn","gọi món","nước uống","bia","sữa"]],
+ school:["🏫","Trường học",["học","trường","lớp","giáo viên","thầy","cô giáo","học sinh","sinh viên","bài","thi","sách","vở","bút","đại học","giờ học","lên lớp"]],
+ work:["💼","Công việc",["công việc","làm việc","công ty","văn phòng","đồng nghiệp","lương","phỏng vấn","giám đốc","họp","nhân viên","đi làm","tuyển","kinh nghiệm"]],
+ shop:["🛍️","Mua sắm",["mua","bán","tiền","giá","đắt","rẻ","cửa hàng","siêu thị","chợ","trả","đồng","bao nhiêu","mua sắm","khách hàng"]],
+ trav:["✈️","Du lịch & đi lại",["du lịch","máy bay","sân bay","tàu","xe buýt","xe","khách sạn","vé","ga","đường","lái","taxi","đi chơi","chuyến","hành lý","đặt"]],
+ weath:["☀️","Thời tiết & mùa",["thời tiết","trời","mưa","nắng","nóng","lạnh","gió","tuyết","mùa","mùa xuân","mùa hè","mùa thu","mùa đông","nhiệt độ","độ"]],
+ health:["🏥","Sức khỏe",["bệnh","ốm","đau","bác sĩ","bệnh viện","thuốc","sức khỏe","khám","sốt","mệt","khỏe","cảm","ra viện","nằm viện"]],
+ hobby:["⚽","Sở thích & thể thao",["thích","sở thích","thể thao","bóng","chơi","bơi","chạy","hát","nhạc","âm nhạc","phim","vẽ","đọc sách","múa","tập","đánh","vận động"]],
+ home:["🏠","Nhà cửa",["nhà","phòng","giường","bàn","ghế","bếp","cửa","sống","thuê","chung cư","dọn","khu","tầng","căn hộ","nhà vệ sinh"]],
+ time:["📅","Thời gian & lịch",["giờ","phút","ngày","tuần","tháng","năm","hôm nay","ngày mai","hôm qua","buổi sáng","buổi chiều","buổi tối","lịch","sinh nhật","thứ","bây giờ","khi nào"]],
+ clothes:["👕","Quần áo & màu sắc",["áo","quần","váy","giày","mũ","mặc","đeo","màu","đỏ","xanh","trắng","đen","vàng","quần áo","đẹp"]],
+ body:["🧍","Cơ thể",["mắt","tai","mũi","miệng","tay","chân","đầu","tóc","mặt","bụng","răng","cơ thể","cao","béo","gầy"]],
+ emo:["😊","Cảm xúc & tính cách",["vui","buồn","giận","sợ","lo","yêu","cảm thấy","hạnh phúc","tức","tính cách","vui vẻ","thích thú","hài lòng","tâm trạng","cảm xúc"]],
+ nature:["🌳","Thiên nhiên & môi trường",["cây","hoa","núi","sông","biển","rừng","động vật","môi trường","thiên nhiên","hồ","đất","gấu trúc","chim","công viên"]],
+ tech:["📱","Công nghệ & internet",["điện thoại","máy tính","mạng","internet","email","tin nhắn","ứng dụng","công nghệ","video","mật khẩu","khoa học","gửi","trên mạng"]],
+ city:["🏙️","Thành phố & địa điểm",["thành phố","ngân hàng","bưu điện","công viên","bệnh viện","siêu thị","ở đâu","bên trái","bên phải","gần","xa","phía","đối diện","khu","nơi"]],
+ fruit:["🥦","Rau củ & trái cây",["táo","chuối","cam","rau","quả","trái cây","dưa","cà chua","khoai","hoa quả","nho","lê","dưa hấu"]],
+ jobs:["👩‍⚕️","Nghề nghiệp",["bác sĩ","giáo viên","nghề","kỹ sư","công nhân","nhân viên","luật sư","cảnh sát","y tá","tài xế","nghề nghiệp","làm nghề"]],
+ culture:["🎎","Văn hóa & lễ hội",["lễ","tết","văn hóa","truyền thống","lễ hội","phong tục","chúc mừng","quà","năm mới","đám cưới","kết hôn"]]};
+ const COLS=["zh","py","ja","ko","en","de","fr","es","it","ru","sv"]; const W={};
+ `intro|quốc tịch|国籍|guójí|国籍(こくせき)|국적|nationality|die Staatsangehörigkeit|la nationalité|la nacionalidad|la nazionalità|гражданство|ett medborgarskap
+intro|ngôn ngữ|语言|yǔyán|言語(げんご)|언어|language|die Sprache|la langue|el idioma|la lingua|язык|ett språk
+intro|Nhật Bản|日本|Rìběn|日本(にほん)|일본|Japan|Japan|le Japon|Japón|il Giappone|Япония|Japan
+intro|Hàn Quốc|韩国|Hánguó|韓国(かんこく)|한국|South Korea|Südkorea|la Corée du Sud|Corea del Sur|la Corea del Sud|Южная Корея|Sydkorea
+intro|nước Mỹ|美国|Měiguó|アメリカ|미국|the USA|die USA|les États-Unis|Estados Unidos|gli Stati Uniti|США|USA
+intro|nước Anh|英国|Yīngguó|イギリス|영국|the UK|Großbritannien|le Royaume-Uni|el Reino Unido|il Regno Unito|Великобритания|Storbritannien
+intro|nước Pháp|法国|Fǎguó|フランス|프랑스|France|Frankreich|la France|Francia|la Francia|Франция|Frankrike
+intro|nước Nga|俄罗斯|Éluósī|ロシア|러시아|Russia|Russland|la Russie|Rusia|la Russia|Россия|Ryssland
+intro|danh thiếp|名片|míngpiàn|名刺(めいし)|명함|business card|die Visitenkarte|la carte de visite|la tarjeta de visita|il biglietto da visita|визитная карточка|ett visitkort
+intro|tuổi|年龄|niánlíng|年齢(ねんれい)|나이|age|das Alter|l'âge|la edad|l'età|возраст|ålder
+intro|địa chỉ|地址|dìzhǐ|住所(じゅうしょ)|주소|address|die Adresse|l'adresse|la dirección|l'indirizzo|адрес|en adress
+intro|số điện thoại|电话号码|diànhuà hàomǎ|電話番号(でんわばんごう)|전화번호|phone number|die Telefonnummer|le numéro de téléphone|el número de teléfono|il numero di telefono|номер телефона|ett telefonnummer
+fam|ông nội|爷爷|yéye|祖父(そふ)|할아버지|grandfather|der Großvater|le grand-père|el abuelo|il nonno|дедушка|en farfar
+fam|bà nội|奶奶|nǎinai|祖母(そぼ)|할머니|grandmother|die Großmutter|la grand-mère|la abuela|la nonna|бабушка|en farmor
+fam|cha mẹ|父母|fùmǔ|両親(りょうしん)|부모님|parents|die Eltern|les parents|los padres|i genitori|родители|föräldrar
+fam|vợ|妻子|qīzi|妻(つま)|아내|wife|die Ehefrau|la femme|la esposa|la moglie|жена|en fru
+fam|chồng|丈夫|zhàngfu|夫(おっと)|남편|husband|der Ehemann|le mari|el esposo|il marito|муж|en man
+fam|con trai|儿子|érzi|息子(むすこ)|아들|son|der Sohn|le fils|el hijo|il figlio|сын|en son
+fam|con gái|女儿|nǚ'ér|娘(むすめ)|딸|daughter|die Tochter|la fille|la hija|la figlia|дочь|en dotter
+fam|họ hàng|亲戚|qīnqi|親戚(しんせき)|친척|relatives|die Verwandten|les proches|los parientes|i parenti|родственники|släktingar
+fam|sinh đôi|双胞胎|shuāngbāotāi|双子(ふたご)|쌍둥이|twins|die Zwillinge|les jumeaux|los gemelos|i gemelli|близнецы|tvillingar
+fam|thú cưng|宠物|chǒngwù|ペット|반려동물|pet|das Haustier|l'animal de compagnie|la mascota|l'animale domestico|домашнее животное|ett husdjur
+food|bữa sáng|早饭|zǎofàn|朝(あさ)ご飯(はん)|아침 식사|breakfast|das Frühstück|le petit-déjeuner|el desayuno|la colazione|завтрак|en frukost
+food|bữa trưa|午饭|wǔfàn|昼(ひる)ご飯(はん)|점심|lunch|das Mittagessen|le déjeuner|el almuerzo|il pranzo|обед|en lunch
+food|bữa tối|晚饭|wǎnfàn|晩(ばん)ご飯(はん)|저녁 식사|dinner|das Abendessen|le dîner|la cena|la cena|ужин|en middag
+food|thực đơn|菜单|càidān|メニュー|메뉴|menu|die Speisekarte|le menu|el menú|il menù|меню|en meny
+food|đũa|筷子|kuàizi|箸(はし)|젓가락|chopsticks|die Stäbchen|les baguettes|los palillos|le bacchette|палочки|ätpinnar
+food|thìa|勺子|sháozi|スプーン|숟가락|spoon|der Löffel|la cuillère|la cuchara|il cucchiaio|ложка|en sked
+food|ngọt|甜|tián|甘(あま)い|달다|sweet|süß|sucré|dulce|dolce|сладкий|söt
+food|cay|辣|là|辛(から)い|맵다|spicy|scharf|épicé|picante|piccante|острый|stark
+food|mặn|咸|xián|しょっぱい|짜다|salty|salzig|salé|salado|salato|солёный|salt
+food|hóa đơn (tính tiền)|买单|mǎidān|お会計(かいけい)|계산서|the bill|die Rechnung|l'addition|la cuenta|il conto|счёт|notan
+school|bài tập về nhà|作业|zuòyè|宿題(しゅくだい)|숙제|homework|die Hausaufgaben|les devoirs|los deberes|i compiti|домашнее задание|läxor
+school|kỳ thi|考试|kǎoshì|試験(しけん)|시험|exam|die Prüfung|l'examen|el examen|l'esame|экзамен|ett prov
+school|thư viện|图书馆|túshūguǎn|図書館(としょかん)|도서관|library|die Bibliothek|la bibliothèque|la biblioteca|la biblioteca|библиотека|ett bibliotek
+school|bảng (lớp học)|黑板|hēibǎn|黒板(こくばん)|칠판|blackboard|die Tafel|le tableau|la pizarra|la lavagna|доска|en tavla
+school|bạn cùng lớp|同学|tóngxué|クラスメート|반 친구|classmate|der Mitschüler|le camarade de classe|el compañero de clase|il compagno di classe|одноклассник|en klasskamrat
+school|điểm số|成绩|chéngjì|成績(せいせき)|성적|grade|die Note|la note|la nota|il voto|оценка|ett betyg
+school|môn học|科目|kēmù|科目(かもく)|과목|subject|das Fach|la matière|la asignatura|la materia|предмет|ett ämne
+school|nghỉ hè|暑假|shǔjià|夏休(なつやす)み|여름 방학|summer holidays|die Sommerferien|les vacances d'été|las vacaciones de verano|le vacanze estive|летние каникулы|sommarlov
+school|ký túc xá|宿舍|sùshè|寮(りょう)|기숙사|dormitory|das Wohnheim|la résidence universitaire|la residencia|il dormitorio|общежитие|ett studenthem
+school|từ điển|词典|cídiǎn|辞書(じしょ)|사전|dictionary|das Wörterbuch|le dictionnaire|el diccionario|il dizionario|словарь|en ordbok
+work|đồng nghiệp|同事|tóngshì|同僚(どうりょう)|동료|colleague|der Kollege|le collègue|el colega|il collega|коллега|en kollega
+work|cuộc họp|会议|huìyì|会議(かいぎ)|회의|meeting|die Besprechung|la réunion|la reunión|la riunione|совещание|ett möte
+work|tiền lương|工资|gōngzī|給料(きゅうりょう)|월급|salary|das Gehalt|le salaire|el sueldo|lo stipendio|зарплата|en lön
+work|phỏng vấn xin việc|面试|miànshì|面接(めんせつ)|면접|job interview|das Vorstellungsgespräch|l'entretien d'embauche|la entrevista de trabajo|il colloquio di lavoro|собеседование|en anställningsintervju
+work|tăng ca|加班|jiābān|残業(ざんぎょう)|야근|overtime|die Überstunden|les heures supplémentaires|las horas extra|gli straordinari|сверхурочная работа|övertid
+work|sếp|老板|lǎobǎn|上司(じょうし)|상사|boss|der Chef|le patron|el jefe|il capo|начальник|en chef
+work|sơ yếu lý lịch|简历|jiǎnlì|履歴書(りれきしょ)|이력서|CV|der Lebenslauf|le CV|el currículum|il curriculum|резюме|ett CV
+work|nghỉ phép|请假|qǐngjià|休(やす)みを取(と)る|휴가를 내다|take a day off|frei nehmen|prendre un congé|pedir un día libre|prendere un giorno libero|взять выходной|ta ledigt
+work|hợp đồng|合同|hétong|契約(けいやく)|계약|contract|der Vertrag|le contrat|el contrato|il contratto|договор|ett kontrakt
+work|tan làm|下班|xiàbān|退勤(たいきん)する|퇴근하다|finish work|Feierabend machen|finir le travail|salir del trabajo|staccare dal lavoro|закончить работу|sluta jobbet
+shop|giảm giá|打折|dǎzhé|割引(わりびき)|할인|discount|der Rabatt|la réduction|el descuento|lo sconto|скидка|en rabatt
+shop|hóa đơn mua hàng|小票|xiǎopiào|レシート|영수증|receipt|die Quittung|le ticket de caisse|el recibo|lo scontrino|чек|ett kvitto
+shop|tiền mặt|现金|xiànjīn|現金(げんきん)|현금|cash|das Bargeld|les espèces|el efectivo|i contanti|наличные|kontanter
+shop|thẻ ngân hàng|银行卡|yínhángkǎ|キャッシュカード|은행 카드|bank card|die Bankkarte|la carte bancaire|la tarjeta bancaria|la carta bancaria|банковская карта|ett bankkort
+shop|mặc cả|讲价|jiǎngjià|値切(ねぎ)る|흥정하다|bargain|handeln|marchander|regatear|contrattare|торговаться|pruta
+shop|cỡ (quần áo)|尺码|chǐmǎ|サイズ|사이즈|size|die Größe|la taille|la talla|la taglia|размер|en storlek
+shop|thử đồ|试穿|shìchuān|試着(しちゃく)する|입어 보다|try on|anprobieren|essayer|probarse|provare|примерить|prova
+shop|trả lại hàng|退货|tuìhuò|返品(へんぴん)|반품|return (an item)|zurückgeben|rendre un article|devolver|restituire|вернуть товар|lämna tillbaka
+shop|mua hàng trên mạng|网购|wǎnggòu|ネットショッピング|온라인 쇼핑|online shopping|das Online-Shopping|les achats en ligne|las compras por internet|gli acquisti online|покупки в интернете|näthandel
+shop|giỏ hàng|购物车|gòuwùchē|カート|장바구니|shopping cart|der Einkaufswagen|le panier|el carrito|il carrello|корзина|en kundvagn
+trav|hộ chiếu|护照|hùzhào|パスポート|여권|passport|der Reisepass|le passeport|el pasaporte|il passaporto|паспорт|ett pass
+trav|hành lý|行李|xíngli|荷物(にもつ)|짐|luggage|das Gepäck|les bagages|el equipaje|i bagagli|багаж|bagage
+trav|đặt chỗ|预订|yùdìng|予約(よやく)|예약|booking|die Buchung|la réservation|la reserva|la prenotazione|бронирование|en bokning
+trav|tàu điện ngầm|地铁|dìtiě|地下鉄(ちかてつ)|지하철|underground|die U-Bahn|le métro|el metro|la metropolitana|метро|tunnelbana
+trav|chuyến bay|航班|hángbān|便(びん)|항공편|flight|der Flug|le vol|el vuelo|il volo|рейс|ett flyg
+trav|bản đồ|地图|dìtú|地図(ちず)|지도|map|die Karte|la carte|el mapa|la mappa|карта|en karta
+trav|hướng dẫn viên du lịch|导游|dǎoyóu|ガイド|가이드|tour guide|der Reiseleiter|le guide|el guía|la guida|гид|en guide
+trav|khứ hồi|往返|wǎngfǎn|往復(おうふく)|왕복|return trip|hin und zurück|aller-retour|ida y vuelta|andata e ritorno|туда и обратно|tur och retur
+trav|quà lưu niệm|纪念品|jìniànpǐn|お土産(みやげ)|기념품|souvenir|das Souvenir|le souvenir|el recuerdo|il souvenir|сувенир|en souvenir
+trav|tắc đường|堵车|dǔchē|渋滞(じゅうたい)|교통 체증|traffic jam|der Stau|l'embouteillage|el atasco|l'ingorgo|пробка|en bilkö
+weath|dự báo thời tiết|天气预报|tiānqì yùbào|天気予報(てんきよほう)|일기 예보|weather forecast|der Wetterbericht|la météo|el pronóstico del tiempo|le previsioni del tempo|прогноз погоды|en väderprognos
+weath|nhiệt độ|温度|wēndù|気温(きおん)|기온|temperature|die Temperatur|la température|la temperatura|la temperatura|температура|temperatur
+weath|ô (dù)|雨伞|yǔsǎn|傘(かさ)|우산|umbrella|der Regenschirm|le parapluie|el paraguas|l'ombrello|зонт|ett paraply
+weath|sấm|雷|léi|雷(かみなり)|천둥|thunder|der Donner|le tonnerre|el trueno|il tuono|гром|åska
+weath|bão|台风|táifēng|台風(たいふう)|태풍|typhoon|der Taifun|le typhon|el tifón|il tifone|тайфун|en tyfon
+weath|sương mù|雾|wù|霧(きり)|안개|fog|der Nebel|le brouillard|la niebla|la nebbia|туман|dimma
+weath|cầu vồng|彩虹|cǎihóng|虹(にじ)|무지개|rainbow|der Regenbogen|l'arc-en-ciel|el arcoíris|l'arcobaleno|радуга|en regnbåge
+weath|ẩm ướt|潮湿|cháoshī|湿(しめ)っぽい|습하다|humid|feucht|humide|húmedo|umido|влажный|fuktig
+weath|trời nắng|晴天|qíngtiān|晴(は)れ|맑음|sunny|sonnig|ensoleillé|soleado|soleggiato|солнечно|soligt
+weath|mát mẻ|凉快|liángkuai|涼(すず)しい|시원하다|cool|kühl|frais|fresco|fresco|прохладно|svalt
+health|cảm cúm|感冒|gǎnmào|風邪(かぜ)|감기|cold|die Erkältung|le rhume|el resfriado|il raffreddore|простуда|en förkylning
+health|sốt|发烧|fāshāo|熱(ねつ)|열|fever|das Fieber|la fièvre|la fiebre|la febbre|жар|feber
+health|ho|咳嗽|késou|咳(せき)|기침|cough|der Husten|la toux|la tos|la tosse|кашель|hosta
+health|đau đầu|头疼|tóuténg|頭痛(ずつう)|두통|headache|die Kopfschmerzen|le mal de tête|el dolor de cabeza|il mal di testa|головная боль|huvudvärk
+health|y tá|护士|hùshi|看護師(かんごし)|간호사|nurse|die Pflegekraft|l'infirmier|el enfermero|l'infermiere|медсестра|en sjuksköterska
+health|đơn thuốc|药方|yàofāng|処方箋(しょほうせん)|처방전|prescription|das Rezept|l'ordonnance|la receta|la ricetta|рецепт|ett recept
+health|tiêm|打针|dǎzhēn|注射(ちゅうしゃ)|주사|injection|die Spritze|la piqûre|la inyección|l'iniezione|укол|en spruta
+health|hiệu thuốc|药店|yàodiàn|薬局(やっきょく)|약국|pharmacy|die Apotheke|la pharmacie|la farmacia|la farmacia|аптека|ett apotek
+health|dị ứng|过敏|guòmǐn|アレルギー|알레르기|allergy|die Allergie|l'allergie|la alergia|l'allergia|аллергия|en allergi
+health|nghỉ ngơi|休息|xiūxi|休(やす)む|쉬다|rest|sich ausruhen|se reposer|descansar|riposarsi|отдыхать|vila
+hobby|bóng đá|足球|zúqiú|サッカー|축구|football|der Fußball|le football|el fútbol|il calcio|футбол|fotboll
+hobby|bóng rổ|篮球|lánqiú|バスケットボール|농구|basketball|der Basketball|le basket|el baloncesto|la pallacanestro|баскетбол|basket
+hobby|bơi lội|游泳|yóuyǒng|水泳(すいえい)|수영|swimming|das Schwimmen|la natation|la natación|il nuoto|плавание|simning
+hobby|chạy bộ|跑步|pǎobù|ジョギング|조깅|jogging|das Joggen|le jogging|correr|la corsa|бег|jogging
+hobby|leo núi|爬山|páshān|山登(やまのぼ)り|등산|hiking|das Wandern|la randonnée|el senderismo|l'escursionismo|поход в горы|vandring
+hobby|chụp ảnh|拍照|pāizhào|写真(しゃしん)を撮(と)る|사진을 찍다|take photos|fotografieren|prendre des photos|sacar fotos|fare foto|фотографировать|fotografera
+hobby|chơi đàn piano|弹钢琴|tán gāngqín|ピアノを弾(ひ)く|피아노를 치다|play the piano|Klavier spielen|jouer du piano|tocar el piano|suonare il pianoforte|играть на пианино|spela piano
+hobby|câu cá|钓鱼|diàoyú|釣(つ)り|낚시|fishing|das Angeln|la pêche|la pesca|la pesca|рыбалка|fiske
+hobby|trò chơi điện tử|电子游戏|diànzǐ yóuxì|テレビゲーム|게임|video games|die Videospiele|les jeux vidéo|los videojuegos|i videogiochi|видеоигры|tv-spel
+hobby|cắm trại|露营|lùyíng|キャンプ|캠핑|camping|das Camping|le camping|la acampada|il campeggio|поход с палатками|camping
+home|tiền thuê nhà|房租|fángzū|家賃(やちん)|월세|rent|die Miete|le loyer|el alquiler|l'affitto|квартплата|hyra
+home|hàng xóm|邻居|línjū|隣(となり)の人(ひと)|이웃|neighbour|der Nachbar|le voisin|el vecino|il vicino|сосед|en granne
+home|ban công|阳台|yángtái|ベランダ|발코니|balcony|der Balkon|le balcon|el balcón|il balcone|балкон|en balkong
+home|thang máy|电梯|diàntī|エレベーター|엘리베이터|lift|der Aufzug|l'ascenseur|el ascensor|l'ascensore|лифт|en hiss
+home|máy giặt|洗衣机|xǐyījī|洗濯機(せんたくき)|세탁기|washing machine|die Waschmaschine|la machine à laver|la lavadora|la lavatrice|стиральная машина|en tvättmaskin
+home|tủ lạnh|冰箱|bīngxiāng|冷蔵庫(れいぞうこ)|냉장고|fridge|der Kühlschrank|le réfrigérateur|la nevera|il frigorifero|холодильник|ett kylskåp
+home|điều hòa|空调|kōngtiáo|エアコン|에어컨|air conditioner|die Klimaanlage|le climatiseur|el aire acondicionado|il condizionatore|кондиционер|en luftkonditionering
+home|dọn dẹp|打扫|dǎsǎo|掃除(そうじ)する|청소하다|clean|putzen|faire le ménage|limpiar|pulire|убирать|städa
+home|chuyển nhà|搬家|bānjiā|引(ひ)っ越(こ)す|이사하다|move house|umziehen|déménager|mudarse|traslocare|переезжать|flytta
+home|chìa khóa|钥匙|yàoshi|鍵(かぎ)|열쇠|key|der Schlüssel|la clé|la llave|la chiave|ключ|en nyckel
+time|cuối tuần|周末|zhōumò|週末(しゅうまつ)|주말|weekend|das Wochenende|le week-end|el fin de semana|il fine settimana|выходные|en helg
+time|ngày nghỉ lễ|假日|jiàrì|祝日(しゅくじつ)|공휴일|public holiday|der Feiertag|le jour férié|el día festivo|il giorno festivo|праздничный день|en helgdag
+time|sinh nhật|生日|shēngrì|誕生日(たんじょうび)|생일|birthday|der Geburtstag|l'anniversaire|el cumpleaños|il compleanno|день рождения|en födelsedag
+time|nửa tiếng|半个小时|bàn ge xiǎoshí|三十分(さんじゅっぷん)|삼십 분|half an hour|eine halbe Stunde|une demi-heure|media hora|mezz'ora|полчаса|en halvtimme
+time|nửa đêm|半夜|bànyè|夜中(よなか)|한밤중|midnight|die Mitternacht|minuit|la medianoche|la mezzanotte|полночь|midnatt
+time|lịch|日历|rìlì|カレンダー|달력|calendar|der Kalender|le calendrier|el calendario|il calendario|календарь|en kalender
+time|tuần sau|下个星期|xià ge xīngqī|来週(らいしゅう)|다음 주|next week|nächste Woche|la semaine prochaine|la semana que viene|la settimana prossima|на следующей неделе|nästa vecka
+time|năm ngoái|去年|qùnián|去年(きょねん)|작년|last year|letztes Jahr|l'année dernière|el año pasado|l'anno scorso|в прошлом году|förra året
+time|đúng giờ|准时|zhǔnshí|時間通(じかんどお)り|제시간에|on time|pünktlich|à l'heure|puntual|puntuale|вовремя|i tid
+time|thế kỷ|世纪|shìjì|世紀(せいき)|세기|century|das Jahrhundert|le siècle|el siglo|il secolo|век|ett sekel
+clothes|áo khoác|外套|wàitào|コート|코트|coat|der Mantel|le manteau|el abrigo|il cappotto|пальто|en kappa
+clothes|áo len|毛衣|máoyī|セーター|스웨터|sweater|der Pullover|le pull|el jersey|il maglione|свитер|en tröja
+clothes|quần bò|牛仔裤|niúzǎikù|ジーンズ|청바지|jeans|die Jeans|le jean|los vaqueros|i jeans|джинсы|jeans
+clothes|cà vạt|领带|lǐngdài|ネクタイ|넥타이|tie|die Krawatte|la cravate|la corbata|la cravatta|галстук|en slips
+clothes|thắt lưng|腰带|yāodài|ベルト|벨트|belt|der Gürtel|la ceinture|el cinturón|la cintura|ремень|ett bälte
+clothes|găng tay|手套|shǒutào|手袋(てぶくろ)|장갑|gloves|die Handschuhe|les gants|los guantes|i guanti|перчатки|handskar
+clothes|khăn quàng cổ|围巾|wéijīn|マフラー|목도리|scarf|der Schal|l'écharpe|la bufanda|la sciarpa|шарф|en halsduk
+clothes|màu tím|紫色|zǐsè|紫(むらさき)|보라색|purple|lila|violet|morado|viola|фиолетовый|lila
+clothes|màu xám|灰色|huīsè|灰色(はいいろ)|회색|grey|grau|gris|gris|grigio|серый|grå
+clothes|màu hồng|粉色|fěnsè|ピンク|분홍색|pink|rosa|rose|rosa|rosa|розовый|rosa
+body|vai|肩膀|jiānbǎng|肩(かた)|어깨|shoulder|die Schulter|l'épaule|el hombro|la spalla|плечо|en axel
+body|lưng|后背|hòubèi|背中(せなか)|등|back|der Rücken|le dos|la espalda|la schiena|спина|en rygg
+body|đầu gối|膝盖|xīgài|膝(ひざ)|무릎|knee|das Knie|le genou|la rodilla|il ginocchio|колено|ett knä
+body|ngón tay|手指|shǒuzhǐ|指(ゆび)|손가락|finger|der Finger|le doigt|el dedo|il dito|палец|ett finger
+body|cổ|脖子|bózi|首(くび)|목|neck|der Hals|le cou|el cuello|il collo|шея|en hals
+body|lông mày|眉毛|méimao|眉毛(まゆげ)|눈썹|eyebrow|die Augenbraue|le sourcil|la ceja|il sopracciglio|бровь|ett ögonbryn
+body|lưỡi|舌头|shétou|舌(した)|혀|tongue|die Zunge|la langue|la lengua|la lingua|язык|en tunga
+body|tim|心脏|xīnzàng|心臓(しんぞう)|심장|heart|das Herz|le cœur|el corazón|il cuore|сердце|ett hjärta
+body|da|皮肤|pífū|肌(はだ)|피부|skin|die Haut|la peau|la piel|la pelle|кожа|hud
+body|xương|骨头|gǔtou|骨(ほね)|뼈|bone|der Knochen|l'os|el hueso|l'osso|кость|ett ben
+emo|lo lắng|担心|dānxīn|心配(しんぱい)する|걱정하다|worried|besorgt|inquiet|preocupado|preoccupato|беспокоиться|orolig
+emo|ngạc nhiên|吃惊|chījīng|驚(おどろ)く|놀라다|surprised|überrascht|surpris|sorprendido|sorpreso|удивлённый|förvånad
+emo|thất vọng|失望|shīwàng|がっかりする|실망하다|disappointed|enttäuscht|déçu|decepcionado|deluso|разочарованный|besviken
+emo|hồi hộp|紧张|jǐnzhāng|緊張(きんちょう)する|긴장하다|nervous|nervös|nerveux|nervioso|nervoso|нервный|nervös
+emo|ngại ngùng|害羞|hàixiū|恥(は)ずかしい|부끄럽다|shy|schüchtern|timide|tímido|timido|застенчивый|blyg
+emo|kiên nhẫn|耐心|nàixīn|我慢強(がまんづよ)い|참을성 있다|patient|geduldig|patient|paciente|paziente|терпеливый|tålmodig
+emo|lười biếng|懒|lǎn|怠(なま)け者(もの)の|게으르다|lazy|faul|paresseux|perezoso|pigro|ленивый|lat
+emo|chăm chỉ|勤奋|qínfèn|勤勉(きんべん)な|부지런하다|hard-working|fleißig|travailleur|trabajador|diligente|трудолюбивый|flitig
+emo|cô đơn|孤单|gūdān|寂(さび)しい|외롭다|lonely|einsam|seul|solo|solo|одинокий|ensam
+emo|tự tin|自信|zìxìn|自信(じしん)がある|자신감 있다|confident|selbstbewusst|confiant|seguro de sí mismo|sicuro di sé|уверенный в себе|självsäker
+nature|môi trường|环境|huánjìng|環境(かんきょう)|환경|environment|die Umwelt|l'environnement|el medio ambiente|l'ambiente|окружающая среда|miljön
+nature|ô nhiễm|污染|wūrǎn|汚染(おせん)|오염|pollution|die Verschmutzung|la pollution|la contaminación|l'inquinamento|загрязнение|föroreningar
+nature|tái chế|回收|huíshōu|リサイクル|재활용|recycling|das Recycling|le recyclage|el reciclaje|il riciclaggio|переработка|återvinning
+nature|rác|垃圾|lājī|ゴミ|쓰레기|rubbish|der Müll|les déchets|la basura|la spazzatura|мусор|sopor
+nature|thác nước|瀑布|pùbù|滝(たき)|폭포|waterfall|der Wasserfall|la cascade|la cascada|la cascata|водопад|ett vattenfall
+nature|sa mạc|沙漠|shāmò|砂漠(さばく)|사막|desert|die Wüste|le désert|el desierto|il deserto|пустыня|en öken
+nature|hòn đảo|岛|dǎo|島(しま)|섬|island|die Insel|l'île|la isla|l'isola|остров|en ö
+nature|lá cây|叶子|yèzi|葉(は)っぱ|잎|leaf|das Blatt|la feuille|la hoja|la foglia|лист|ett löv
+nature|bầu trời|天空|tiānkōng|空(そら)|하늘|sky|der Himmel|le ciel|el cielo|il cielo|небо|himlen
+nature|ngôi sao|星星|xīngxing|星(ほし)|별|star|der Stern|l'étoile|la estrella|la stella|звезда|en stjärna
+tech|mật khẩu|密码|mìmǎ|パスワード|비밀번호|password|das Passwort|le mot de passe|la contraseña|la password|пароль|ett lösenord
+tech|tải xuống|下载|xiàzài|ダウンロードする|다운로드하다|download|herunterladen|télécharger|descargar|scaricare|скачать|ladda ner
+tech|sạc pin|充电|chōngdiàn|充電(じゅうでん)する|충전하다|charge|aufladen|recharger|cargar|ricaricare|заряжать|ladda
+tech|ứng dụng|应用|yìngyòng|アプリ|앱|app|die App|l'application|la aplicación|l'app|приложение|en app
+tech|màn hình|屏幕|píngmù|画面(がめん)|화면|screen|der Bildschirm|l'écran|la pantalla|lo schermo|экран|en skärm
+tech|bàn phím|键盘|jiànpán|キーボード|키보드|keyboard|die Tastatur|le clavier|el teclado|la tastiera|клавиатура|ett tangentbord
+tech|mạng xã hội|社交媒体|shèjiāo méitǐ|SNS|소셜 미디어|social media|die sozialen Medien|les réseaux sociaux|las redes sociales|i social network|социальные сети|sociala medier
+tech|trang web|网站|wǎngzhàn|ウェブサイト|웹사이트|website|die Website|le site web|el sitio web|il sito web|сайт|en webbplats
+tech|tin nhắn|短信|duǎnxìn|メッセージ|메시지|text message|die Nachricht|le message|el mensaje|il messaggio|сообщение|ett meddelande
+tech|trí tuệ nhân tạo|人工智能|réngōng zhìnéng|人工知能(じんこうちのう)|인공지능|artificial intelligence|die künstliche Intelligenz|l'intelligence artificielle|la inteligencia artificial|l'intelligenza artificiale|искусственный интеллект|artificiell intelligens
+city|ngã tư|十字路口|shízì lùkǒu|交差点(こうさてん)|사거리|crossroads|die Kreuzung|le carrefour|el cruce|l'incrocio|перекрёсток|en korsning
+city|đèn giao thông|红绿灯|hónglǜdēng|信号(しんごう)|신호등|traffic lights|die Ampel|le feu tricolore|el semáforo|il semaforo|светофор|ett trafikljus
+city|bưu điện|邮局|yóujú|郵便局(ゆうびんきょく)|우체국|post office|die Post|la poste|la oficina de correos|l'ufficio postale|почта|ett postkontor
+city|quảng trường|广场|guǎngchǎng|広場(ひろば)|광장|square|der Platz|la place|la plaza|la piazza|площадь|ett torg
+city|cây cầu|桥|qiáo|橋(はし)|다리|bridge|die Brücke|le pont|el puente|il ponte|мост|en bro
+city|bảo tàng|博物馆|bówùguǎn|博物館(はくぶつかん)|박물관|museum|das Museum|le musée|el museo|il museo|музей|ett museum
+city|đồn cảnh sát|派出所|pàichūsuǒ|交番(こうばん)|파출소|police station|die Polizeiwache|le commissariat|la comisaría|il commissariato|полицейский участок|en polisstation
+city|trạm xe buýt|公交车站|gōngjiāochē zhàn|バス停(てい)|버스 정류장|bus stop|die Bushaltestelle|l'arrêt de bus|la parada de autobús|la fermata dell'autobus|автобусная остановка|en busshållplats
+city|vỉa hè|人行道|rénxíngdào|歩道(ほどう)|인도|pavement|der Gehweg|le trottoir|la acera|il marciapiede|тротуар|en trottoar
+city|trung tâm thương mại|商场|shāngchǎng|ショッピングモール|쇼핑몰|shopping centre|das Einkaufszentrum|le centre commercial|el centro comercial|il centro commerciale|торговый центр|ett köpcentrum
+fruit|dâu tây|草莓|cǎoméi|苺(いちご)|딸기|strawberry|die Erdbeere|la fraise|la fresa|la fragola|клубника|en jordgubbe
+fruit|nho|葡萄|pútao|葡萄(ぶどう)|포도|grapes|die Weintrauben|le raisin|las uvas|l'uva|виноград|vindruvor
+fruit|dứa|菠萝|bōluó|パイナップル|파인애플|pineapple|die Ananas|l'ananas|la piña|l'ananas|ананас|en ananas
+fruit|xoài|芒果|mángguǒ|マンゴー|망고|mango|die Mango|la mangue|el mango|il mango|манго|en mango
+fruit|cà rốt|胡萝卜|húluóbo|人参(にんじん)|당근|carrot|die Karotte|la carotte|la zanahoria|la carota|морковь|en morot
+fruit|khoai tây|土豆|tǔdòu|ジャガイモ|감자|potato|die Kartoffel|la pomme de terre|la patata|la patata|картофель|en potatis
+fruit|hành tây|洋葱|yángcōng|玉(たま)ねぎ|양파|onion|die Zwiebel|l'oignon|la cebolla|la cipolla|лук|en lök
+fruit|dưa chuột|黄瓜|huánggua|胡瓜(きゅうり)|오이|cucumber|die Gurke|le concombre|el pepino|il cetriolo|огурец|en gurka
+fruit|nấm|蘑菇|mógu|キノコ|버섯|mushroom|der Pilz|le champignon|el champiñón|il fungo|гриб|en svamp
+fruit|tỏi|大蒜|dàsuàn|ニンニク|마늘|garlic|der Knoblauch|l'ail|el ajo|l'aglio|чеснок|vitlök
+jobs|kỹ sư|工程师|gōngchéngshī|エンジニア|엔지니어|engineer|der Ingenieur|l'ingénieur|el ingeniero|l'ingegnere|инженер|en ingenjör
+jobs|luật sư|律师|lǜshī|弁護士(べんごし)|변호사|lawyer|der Anwalt|l'avocat|el abogado|l'avvocato|юрист|en advokat
+jobs|cảnh sát|警察|jǐngchá|警察官(けいさつかん)|경찰관|police officer|der Polizist|le policier|el policía|il poliziotto|полицейский|en polis
+jobs|đầu bếp|厨师|chúshī|コック|요리사|cook|der Koch|le cuisinier|el cocinero|il cuoco|повар|en kock
+jobs|nhà báo|记者|jìzhě|記者(きしゃ)|기자|journalist|der Journalist|le journaliste|el periodista|il giornalista|журналист|en journalist
+jobs|kế toán|会计|kuàijì|会計士(かいけいし)|회계사|accountant|der Buchhalter|le comptable|el contable|il contabile|бухгалтер|en revisor
+jobs|phiên dịch viên|翻译|fānyì|通訳(つうやく)|통역사|interpreter|der Dolmetscher|l'interprète|el intérprete|l'interprete|переводчик|en tolk
+jobs|lập trình viên|程序员|chéngxùyuán|プログラマー|프로그래머|programmer|der Programmierer|le programmeur|el programador|il programmatore|программист|en programmerare
+jobs|nông dân|农民|nóngmín|農家(のうか)の人(ひと)|농부|farmer|der Bauer|l'agriculteur|el agricultor|il contadino|фермер|en bonde
+jobs|tài xế|司机|sījī|運転手(うんてんしゅ)|운전기사|driver|der Fahrer|le chauffeur|el conductor|l'autista|водитель|en chaufför
+culture|Tết Nguyên đán|春节|Chūnjié|旧正月(きゅうしょうがつ)|설날|Lunar New Year|das Neujahrsfest|le Nouvel An lunaire|el Año Nuevo lunar|il Capodanno lunare|Лунный Новый год|månnyåret
+culture|truyền thống|传统|chuántǒng|伝統(でんとう)|전통|tradition|die Tradition|la tradition|la tradición|la tradizione|традиция|en tradition
+culture|phong tục|习俗|xísú|風習(ふうしゅう)|풍습|custom|der Brauch|la coutume|la costumbre|l'usanza|обычай|en sed
+culture|pháo hoa|烟花|yānhuā|花火(はなび)|불꽃놀이|fireworks|das Feuerwerk|le feu d'artifice|los fuegos artificiales|i fuochi d'artificio|фейерверк|fyrverkeri
+culture|đám cưới|婚礼|hūnlǐ|結婚式(けっこんしき)|결혼식|wedding|die Hochzeit|le mariage|la boda|il matrimonio|свадьба|ett bröllop
+culture|tiền lì xì|红包|hóngbāo|お年玉(としだま)|세뱃돈|New Year money|das Neujahrsgeld|les étrennes|el aguinaldo|la mancia di Capodanno|новогодние деньги|nyårspengar
+culture|chúc mừng|祝贺|zhùhè|祝(いわ)う|축하하다|congratulate|gratulieren|féliciter|felicitar|congratularsi|поздравлять|gratulera
+culture|món quà|礼物|lǐwù|プレゼント|선물|present|das Geschenk|le cadeau|el regalo|il regalo|подарок|en present
+culture|múa lân|舞狮|wǔshī|獅子舞(ししまい)|사자춤|lion dance|der Löwentanz|la danse du lion|la danza del león|la danza del leone|танец льва|lejondans
+culture|Tết Trung thu|中秋节|Zhōngqiūjié|十五夜(じゅうごや)|추석|Mid-Autumn Festival|das Mondfest|la fête de la Mi-Automne|el Festival del Medio Otoño|la Festa di metà autunno|Праздник середины осени|midhöstfesten`.trim().split("\n").forEach(l=>{ const a=l.split("|"); const r={vi:a[1]}; COLS.forEach((c,i)=>r[c]=a[2+i]); (W[a[0]]=W[a[0]]||[]).push(r); });
+ return {T,W}; })();
+function vxWord(r,l){ const raw=r[l]; if(!raw) return null;
+  if(l==="zh") return {w:raw,py:r.py,vi:r.vi};
+  if(l==="ja"){ const d=raw.replace(/\(([^)]*)\)/g,""), rd=raw.replace(/[\u3400-\u9fff々]+\(([^)]*)\)/g,"$1"); return {w:d,py:rd!==d?rd:"",vi:r.vi}; }
+  let py=""; try{ if(l==="ko"&&typeof tRomKo==="function") py=tRomKo(raw); if(l==="ru"&&typeof tRomRu==="function") py=tRomRu(raw); }catch(e){}
+  return {w:raw,py,vi:r.vi}; }
+function vxNorm(s){ return " "+String(s||"").toLowerCase().replace(/[.,;:!?()"“”«»\/\-–—]/g," ").replace(/\s+/g," ")+" "; }
+function vxTopics(){ const L=LS||{}; const parts=[L.zh,L.vi,L.title,L.titleVi,L.topic]; (L.vocab||[]).forEach(v=>parts.push(v.vi)); (L.vocab||[]).forEach(v=>parts.push(v.vi)); (L.dialogue||[]).forEach(d=>parts.push(d.vi||d[1]||""));
+  const txt=vxNorm(parts.filter(Boolean).join(" | ")); const sc=[];
+  Object.keys(VXB.T).forEach(k=>{ let s=0; VXB.T[k][2].forEach(kw=>{ const n=txt.split(" "+kw+" ").length-1; if(n) s+=Math.min(3,n)+(kw.includes(" ")?1:0); }); sc.push([k,s]); });
+  sc.sort((a,b)=>b[1]-a[1]); const top=sc[0][1]; return sc.filter((x,i)=>x[1]>=3&&(i===0||x[1]>=top*.6)).slice(0,3).map(x=>x[0]); }
+let VX_SEL=null, VX_LID=null;
+function rVocX(el){ const STEP=18, l=CUR_LANG; const have=new Set(V().map(v=>String(v.w).trim()));
+  const teacher=VEXT(); const sug=vxTopics(); if(VX_LID!==LS.id){ VX_LID=LS.id; VX_SEL=sug[0]||(teacher.length?"_t":Object.keys(VXB.T)[0]); }
+  const list=k=>k==="_t"?teacher:(VXB.W[k]||[]).map(r=>vxWord(r,l)).filter(v=>v&&!have.has(v.w));
+  const tabs=[...(teacher.length?[["_t","📝","Giáo viên thêm"]]:[]),...sug.map(k=>[k,VXB.T[k][0],VXB.T[k][1],1]),...Object.keys(VXB.T).filter(k=>!sug.includes(k)).map(k=>[k,VXB.T[k][0],VXB.T[k][1]])];
+  const cur=list(VX_SEL);
+  const tile=(v,i)=>`<button class="wtile" data-vx="${i}"><span class="wt-n">${i+1}</span><span class="wt-w zh${wtLen(v.w)}">${esc(v.w)}</span><span class="wt-py">${esc(v.py||"")}</span><span class="wt-vi">${esc(v.vi)}</span></button>`;
+  el.innerHTML=guide(`Từ vựng mở rộng theo chủ đề của bài – học thêm để nói được nhiều hơn. ${sug.length?`Chủ đề gợi ý cho bài này: <b>${sug.map(k=>VXB.T[k][1]).join(", ")}</b>.`:"Chọn một chủ đề bên dưới."} Bấm vào từ để nghe và xem thẻ học.`)+
+   `<div class="vx-tabs">${tabs.map(t=>`<button class="vx-tab ${t[0]===VX_SEL?"on":""} ${t[3]?"sug":""}" data-vt="${t[0]}">${t[1]} ${esc(t[2])}${t[3]?` <em>gợi ý</em>`:""}</button>`).join("")}</div>
+   <div class="vx-bar"><b>${VX_SEL==="_t"?"📝 Giáo viên thêm":VXB.T[VX_SEL][0]+" "+esc(VXB.T[VX_SEL][1])}</b><span class="muted">${cur.length} từ</span><span style="flex:1"></span>${cur.length?`<button class="btn" data-a="vxall">🔊 Nghe cả chủ đề</button><button class="btn p" data-a="vxq">🎯 Kiểm tra nhanh</button>`:""}</div>
+   ${cur.length?`<div class="wtiles wtiles-x">${cur.map(tile).join("")}</div>`:`<div class="empty">Các từ của chủ đề này đã có trong bài rồi – hãy chọn chủ đề khác.</div>`}<div id="vxQ"></div>`;
+  el.querySelectorAll("[data-vt]").forEach(b=>b.onclick=()=>{ VX_SEL=b.dataset.vt; rVocX(el); });
+  el.querySelectorAll(".wtile[data-vx]").forEach(b=>b.onclick=()=>wordCard(+b.dataset.vx,cur));
+  const all=el.querySelector('[data-a="vxall"]'); if(all) all.onclick=async()=>{ for(const v of cur){ if(!document.body.contains(el)) break; say(v.w); await new Promise(r=>setTimeout(r,1500)); } };
+  const qb=el.querySelector('[data-a="vxq"]'); if(qb) qb.onclick=()=>vxQuiz(el.querySelector("#vxQ"),cur);
+  markDone(STEP); }
+function vxQuiz(box,pool){ const qs=shuffle(pool).slice(0,Math.min(6,pool.length)); let i=0, ok=0;
+  const step=()=>{ if(i>=qs.length){ box.innerHTML=`<div class="vx-quiz"><h4>🎉 Xong! Đúng ${ok}/${qs.length} câu</h4><button class="btn p" data-a="vxr">Làm lại</button></div>`; box.querySelector('[data-a="vxr"]').onclick=()=>vxQuiz(box,pool); return; }
+   const v=qs[i]; const opts=shuffle([v,...shuffle(pool.filter(x=>x!==v&&x.vi!==v.vi)).slice(0,3)]);
+   box.innerHTML=`<div class="vx-quiz"><div class="muted">Câu ${i+1}/${qs.length} · Từ này nghĩa là gì?</div><div class="vx-qw zh">${esc(v.w)} <button class="btn" data-a="vxs">🔊</button></div>${v.py?`<div class="vx-qp">${esc(v.py)}</div>`:""}<div class="vx-opts">${opts.map((o,k)=>`<button class="vx-o" data-k="${k}">${esc(o.vi)}</button>`).join("")}</div></div>`;
+   say(v.w); box.querySelector('[data-a="vxs"]').onclick=()=>say(v.w);
+   box.querySelectorAll(".vx-o").forEach(b=>b.onclick=()=>{ const o=opts[+b.dataset.k]; box.querySelectorAll(".vx-o").forEach(x=>{ x.disabled=true; if(opts[+x.dataset.k]===v) x.classList.add("ok"); }); if(o===v) ok++; else b.classList.add("no"); setTimeout(()=>{ i++; step(); },900); }); };
+  step(); box.scrollIntoView({behavior:"smooth",block:"nearest"}); }
+
 /* Ôn tập: Ghép bộ ba (chữ · phiên âm · nghĩa) – dùng từ mới của bài */
 function rTrio(el){
   const all=V().filter(v=>v&&v.w&&v.vi); const STEP=17;
@@ -15176,6 +15473,181 @@ function renderTrioGame(){
   root.innerHTML='<div id="trioMount"></div>';
   TRIO.mount($("#trioMount"));
 }
+
+const GT_D=[
+{id:"d1",c:"d",ic:"🗺️",t:"Hỏi đường",s:"Bạn lạc đường ở thành phố lạ và hỏi một người đi đường cách đến ga tàu điện ngầm.",r:[["🧳","Du khách"],["🧑","Người đi đường"]],
+ vi:["Xin lỗi, cho tôi hỏi ga tàu điện ngầm ở đâu ạ?","Bạn cứ đi thẳng, đến ngã tư thứ hai thì rẽ trái.","Đi bộ có xa không?","Không xa lắm, khoảng mười phút thôi.","Cảm ơn bạn nhiều!","Không có gì. Chúc bạn một ngày vui vẻ!"],
+ zh:["请问，地铁站在哪儿？","你一直往前走，到第二个路口往左拐。","走路远吗？","不太远，大概十分钟。","太谢谢你了！","不客气，祝你今天愉快！"],
+ py:["Qǐngwèn, dìtiězhàn zài nǎr?","Nǐ yìzhí wǎng qián zǒu, dào dì-èr ge lùkǒu wǎng zuǒ guǎi.","Zǒulù yuǎn ma?","Bú tài yuǎn, dàgài shí fēnzhōng.","Tài xièxie nǐ le!","Bú kèqi, zhù nǐ jīntiān yúkuài!"],
+ ja:["すみません、/地下鉄(ちかてつ)の/駅(えき)は^/どこ/ですか？","まっすぐ/行(い)って、/二(ふた)つ目(め)の/交差点(こうさてん)を/左(ひだり)に/曲(ま)がって/ください。","歩(ある)いて/遠(とお)い/ですか？","そんなに/遠(とお)くない/です。/十分(じゅっぷん)ぐらい/です。","どうも/ありがとう/ございます！","どういたしまして。/良(よ)い/一日(いちにち)を！"],
+ ko:["실례합니다, 지하철역이 어디예요?","쭉 가다가 두 번째 사거리에서 왼쪽으로 도세요.","걸어서 멀어요?","별로 안 멀어요. 십 분쯤 걸려요.","정말 감사합니다!","천만에요. 좋은 하루 보내세요!"],
+ en:["Excuse me, where is the underground station?","Go straight ahead and turn left at the second crossroads.","Is it far to walk?","Not very far, about ten minutes.","Thank you so much!","You're welcome. Have a nice day!"],
+ de:["Entschuldigung, wo ist die U-Bahn-Station?","Gehen Sie geradeaus und an der zweiten Kreuzung links.","Ist es zu Fuß weit?","Nicht sehr weit, ungefähr zehn Minuten.","Vielen Dank!","Gern geschehen. Einen schönen Tag noch!"],
+ fr:["Excusez-moi, où est la station de métro ?","Allez tout droit et tournez à gauche au deuxième carrefour.","C'est loin à pied ?","Pas très loin, environ dix minutes.","Merci beaucoup !","De rien. Bonne journée !"],
+ es:["Perdone, ¿dónde está la estación de metro?","Siga recto y gire a la izquierda en el segundo cruce.","¿Está lejos a pie?","No muy lejos, unos diez minutos.","¡Muchas gracias!","De nada. ¡Que tenga un buen día!"],
+ it:["Scusi, dov'è la stazione della metropolitana?","Vada sempre dritto e al secondo incrocio giri a sinistra.","È lontano a piedi?","Non molto, circa dieci minuti.","Grazie mille!","Prego. Buona giornata!"],
+ ru:["Извините, где станция метро?","Идите прямо, а на втором перекрёстке поверните налево.","Пешком далеко?","Не очень, минут десять.","Большое спасибо!","Не за что. Хорошего дня!"],
+ sv:["Ursäkta, var ligger tunnelbanestationen?","Gå rakt fram och sväng vänster vid andra korsningen.","Är det långt att gå?","Inte så långt, ungefär tio minuter.","Tack så mycket!","Ingen orsak. Ha en trevlig dag!"]},
+{id:"d2",c:"d",ic:"☕",t:"Gọi đồ uống ở quán cà phê",s:"Bạn vào quán cà phê, gọi đồ uống và bánh, rồi hỏi cách thanh toán.",r:[["🧑‍🍳","Nhân viên"],["🙋","Khách"]],
+ vi:["Xin chào! Bạn muốn uống gì?","Cho tôi một cốc cà phê sữa, ít đường.","Bạn uống ở đây hay mang đi?","Uống ở đây. Quán có bánh ngọt không?","Có bánh sô-cô-la, ngon lắm.","Vậy cho tôi một miếng. Tôi trả bằng thẻ được không?"],
+ zh:["你好！你想喝点儿什么？","给我一杯拿铁，少放糖。","在这儿喝还是带走？","在这儿喝。有蛋糕吗？","有巧克力蛋糕，很好吃。","那来一块。可以刷卡吗？"],
+ py:["Nǐ hǎo! Nǐ xiǎng hē diǎnr shénme?","Gěi wǒ yì bēi nátiě, shǎo fàng táng.","Zài zhèr hē háishi dàizǒu?","Zài zhèr hē. Yǒu dàngāo ma?","Yǒu qiǎokèlì dàngāo, hěn hǎochī.","Nà lái yí kuài. Kěyǐ shuākǎ ma?"],
+ ja:["いらっしゃいませ！/お飲(の)み物(もの)は^/何(なに)に/しますか？","カフェラテを/一(ひと)つ、/砂糖(さとう)/少(すく)なめで/お願(ねが)いします。","店内(てんない)で/お召(め)し上(あ)がり/ですか、/お持(も)ち帰(かえ)り/ですか？","店内(てんない)で。/ケーキは^/ありますか？","チョコレートケーキが/あります。/とても/おいしい/ですよ。","じゃあ、/それを/一(ひと)つ。/カードで/払(はら)えますか？"],
+ ko:["어서 오세요! 뭐 드시겠어요?","카페라테 한 잔 주세요. 설탕은 조금만요.","여기서 드세요, 가져가세요?","여기서 마실게요. 케이크 있어요?","초콜릿 케이크가 있어요. 아주 맛있어요.","그럼 하나 주세요. 카드로 계산해도 돼요?"],
+ en:["Hi! What would you like to drink?","A latte with a little sugar, please.","For here or to take away?","For here. Do you have any cakes?","We have chocolate cake. It's delicious.","Then I'll have a piece. Can I pay by card?"],
+ de:["Hallo! Was möchten Sie trinken?","Einen Milchkaffee mit wenig Zucker, bitte.","Zum Hiertrinken oder zum Mitnehmen?","Zum Hiertrinken. Haben Sie Kuchen?","Wir haben Schokoladenkuchen, der ist sehr lecker.","Dann nehme ich ein Stück. Kann ich mit Karte zahlen?"],
+ fr:["Bonjour ! Qu'est-ce que vous voulez boire ?","Un café au lait avec peu de sucre, s'il vous plaît.","Sur place ou à emporter ?","Sur place. Vous avez des gâteaux ?","Nous avons un gâteau au chocolat, il est délicieux.","Alors j'en prends une part. Je peux payer par carte ?"],
+ es:["¡Hola! ¿Qué quiere tomar?","Un café con leche con poco azúcar, por favor.","¿Para tomar aquí o para llevar?","Para tomar aquí. ¿Tienen pasteles?","Tenemos tarta de chocolate, está muy rica.","Entonces quiero un trozo. ¿Puedo pagar con tarjeta?"],
+ it:["Buongiorno! Cosa desidera da bere?","Un caffellatte con poco zucchero, per favore.","Qui o da portare via?","Qui. Avete dei dolci?","Abbiamo la torta al cioccolato, è buonissima.","Allora ne prendo una fetta. Posso pagare con la carta?"],
+ ru:["Здравствуйте! Что будете пить?","Кофе с молоком и немного сахара, пожалуйста.","Здесь или с собой?","Здесь. У вас есть пирожные?","Есть шоколадный торт, очень вкусный.","Тогда один кусочек. Можно оплатить картой?"],
+ sv:["Hej! Vad vill du dricka?","En kaffe latte med lite socker, tack.","Äta här eller ta med?","Här. Har ni någon kaka?","Vi har chokladkaka, den är jättegod.","Då tar jag en bit. Kan jag betala med kort?"]},
+{id:"d3",c:"d",ic:"📞",t:"Hẹn bạn đi chơi cuối tuần",s:"Hai người bạn gọi điện hẹn nhau đi xem phim vào cuối tuần.",r:[["🙂","Bạn A"],["😊","Bạn B"]],
+ vi:["A lô, cuối tuần này bạn có rảnh không?","Thứ bảy mình bận, nhưng chủ nhật thì rảnh.","Chủ nhật mình đi xem phim nhé?","Hay đấy! Mấy giờ và gặp nhau ở đâu?","Hai giờ chiều, ở trước cửa rạp chiếu phim.","Được, hẹn gặp bạn chủ nhật!"],
+ zh:["喂，这个周末你有空吗？","星期六我很忙，星期天有空。","星期天我们去看电影吧？","好主意！几点？在哪儿见？","下午两点，在电影院门口见。","好的，星期天见！"],
+ py:["Wéi, zhège zhōumò nǐ yǒu kòng ma?","Xīngqīliù wǒ hěn máng, xīngqītiān yǒu kòng.","Xīngqītiān wǒmen qù kàn diànyǐng ba?","Hǎo zhǔyi! Jǐ diǎn? Zài nǎr jiàn?","Xiàwǔ liǎng diǎn, zài diànyǐngyuàn ménkǒu jiàn.","Hǎo de, xīngqītiān jiàn!"],
+ ja:["もしもし、/今週末(こんしゅうまつ)、/暇(ひま)？","土曜日(どようび)は^/忙(いそが)しいけど、/日曜日(にちようび)は^/暇(ひま)だよ。","日曜日(にちようび)に/映画(えいが)を/見(み)に/行(い)かない？","いいね！/何時(なんじ)に/どこで/会(あ)う？","午後(ごご)/二時(にじ)に/映画館(えいがかん)の/前(まえ)で。","わかった、/じゃあ/日曜日(にちようび)に！"],
+ ko:["여보세요, 이번 주말에 시간 있어?","토요일은 바쁜데 일요일은 시간 있어.","일요일에 영화 보러 갈래?","좋아! 몇 시에 어디서 만날까?","오후 두 시에 영화관 앞에서 만나.","그래, 일요일에 보자!"],
+ en:["Hi, are you free this weekend?","I'm busy on Saturday, but I'm free on Sunday.","Shall we go to the cinema on Sunday?","Great idea! What time, and where shall we meet?","At two in the afternoon, in front of the cinema.","OK, see you on Sunday!"],
+ de:["Hallo, hast du am Wochenende Zeit?","Am Samstag habe ich viel zu tun, aber am Sonntag habe ich Zeit.","Wollen wir am Sonntag ins Kino gehen?","Gute Idee! Um wie viel Uhr und wo treffen wir uns?","Um zwei Uhr nachmittags vor dem Kino.","Okay, bis Sonntag!"],
+ fr:["Allô, tu es libre ce week-end ?","Samedi j'ai beaucoup de choses à faire, mais dimanche je suis libre.","On va au cinéma dimanche ?","Bonne idée ! À quelle heure et où est-ce qu'on se retrouve ?","À deux heures de l'après-midi, devant le cinéma.","D'accord, à dimanche !"],
+ es:["Hola, ¿estás libre este fin de semana?","El sábado tengo mucho que hacer, pero el domingo estoy libre.","¿Vamos al cine el domingo?","¡Buena idea! ¿A qué hora y dónde quedamos?","A las dos de la tarde, en la puerta del cine.","Vale, ¡nos vemos el domingo!"],
+ it:["Pronto, hai tempo questo fine settimana?","Sabato ho molto da fare, ma domenica ho tempo.","Andiamo al cinema domenica?","Bella idea! A che ora e dove ci vediamo?","Alle due del pomeriggio, davanti al cinema.","Va bene, a domenica!"],
+ ru:["Алло, у тебя есть время в эти выходные?","В субботу у меня много дел, а в воскресенье есть время.","Давай в воскресенье сходим в кино?","Отличная идея! Во сколько и где встретимся?","В два часа дня у входа в кинотеатр.","Хорошо, до воскресенья!"],
+ sv:["Hej, är du ledig i helgen?","På lördag är jag upptagen, men på söndag är jag ledig.","Ska vi gå på bio på söndag?","Bra idé! Vilken tid och var ses vi?","Klockan två på eftermiddagen, utanför biografen.","Okej, vi ses på söndag!"]},
+{id:"w1",c:"w",ic:"🤝",t:"Ngày đầu đi làm",s:"Nhân viên mới làm quen với đồng nghiệp và hỏi chỗ để máy in.",r:[["🧑‍💼","Nhân viên mới"],["👩‍💼","Đồng nghiệp"]],
+ vi:["Xin chào, tôi là nhân viên mới của phòng kinh doanh.","Chào bạn! Rất vui được làm việc cùng bạn.","Tôi còn nhiều điều chưa biết, mong bạn giúp đỡ.","Đừng lo, có gì không hiểu cứ hỏi tôi nhé.","Cho tôi hỏi, máy in ở đâu ạ?","Ở cuối hành lang, cạnh phòng họp."],
+ zh:["你好，我是销售部的新同事。","你好！很高兴和你一起工作。","我还有很多不懂的地方，请多多指教。","别担心，有不明白的就问我。","请问，打印机在哪儿？","在走廊尽头，会议室旁边。"],
+ py:["Nǐ hǎo, wǒ shì xiāoshòubù de xīn tóngshì.","Nǐ hǎo! Hěn gāoxìng hé nǐ yìqǐ gōngzuò.","Wǒ hái yǒu hěn duō bù dǒng de dìfang, qǐng duōduō zhǐjiào.","Bié dānxīn, yǒu bù míngbai de jiù wèn wǒ.","Qǐngwèn, dǎyìnjī zài nǎr?","Zài zǒuláng jìntóu, huìyìshì pángbiān."],
+ ja:["はじめまして、/営業部(えいぎょうぶ)に/入(はい)った/新人(しんじん)です。","はじめまして！/一緒(いっしょ)に/働(はたら)けて/うれしいです。","まだ/わからない/ことが/多(おお)いので、/よろしく/お願(ねが)いします。","心配(しんぱい)/しないで。/わからない/ことが/あったら、/何(なん)でも/聞(き)いてね。","すみません、/プリンターは^/どこ/ですか？","廊下(ろうか)の/奥(おく)、/会議室(かいぎしつ)の/隣(となり)です。"],
+ ko:["안녕하세요, 영업부에 새로 온 직원입니다.","안녕하세요! 함께 일하게 되어 반가워요.","아직 모르는 게 많으니 잘 부탁드립니다.","걱정하지 마세요. 모르는 게 있으면 언제든지 물어보세요.","혹시 프린터가 어디에 있어요?","복도 끝, 회의실 옆에 있어요."],
+ en:["Hello, I'm new in the sales department.","Hi! Nice to be working with you.","There's still a lot I don't know, so I'd really appreciate your help.","Don't worry. If there's anything you don't understand, just ask me.","Could you tell me where the printer is?","At the end of the corridor, next to the meeting room."],
+ de:["Hallo, ich bin neu hier im Vertrieb.","Hallo! Schön, dass wir zusammenarbeiten.","Ich kenne mich noch nicht gut aus und freue mich über deine Hilfe.","Keine Sorge, wenn du etwas nicht verstehst, frag mich einfach.","Wo steht eigentlich der Drucker?","Am Ende des Flurs, neben dem Besprechungsraum."],
+ fr:["Bonjour, je viens d'arriver au service commercial.","Bonjour ! C'est un plaisir de travailler avec vous.","Il y a encore beaucoup de choses que je ne connais pas, merci d'avance pour votre aide.","Pas de souci, si vous ne comprenez pas quelque chose, demandez-moi.","Excusez-moi, où se trouve l'imprimante ?","Au bout du couloir, à côté de la salle de réunion."],
+ es:["Hola, acabo de empezar en el departamento de ventas.","¡Hola! Es un placer trabajar contigo.","Todavía hay muchas cosas que no sé; gracias de antemano por tu ayuda.","No te preocupes, si no entiendes algo, pregúntame.","¿Dónde está la impresora?","Al final del pasillo, al lado de la sala de reuniones."],
+ it:["Ciao, ho appena cominciato nell'ufficio vendite.","Ciao! Piacere di lavorare con te.","Ci sono ancora tante cose che non so, grazie in anticipo per l'aiuto.","Non preoccuparti, se non capisci qualcosa chiedimi pure.","Scusa, dov'è la stampante?","In fondo al corridoio, accanto alla sala riunioni."],
+ ru:["Здравствуйте, я недавно работаю в отделе продаж.","Очень приятно! Добро пожаловать в команду.","Я ещё многого не знаю, помогите мне, пожалуйста.","Не волнуйтесь, если что-то непонятно, спрашивайте.","Скажите, пожалуйста, где принтер?","В конце коридора, рядом с переговорной."],
+ sv:["Hej, jag har precis börjat på försäljningsavdelningen.","Hej! Kul att få jobba med dig.","Det är mycket jag inte kan än, så jag uppskattar din hjälp.","Ingen fara, fråga mig bara om det är något du inte förstår.","Var står skrivaren?","I slutet av korridoren, bredvid konferensrummet."]},
+{id:"w2",c:"w",ic:"🤒",t:"Xin nghỉ phép",s:"Nhân viên bị ốm, xin quản lý cho nghỉ một ngày.",r:[["🧑‍💼","Nhân viên"],["👨‍💼","Quản lý"]],
+ vi:["Thưa anh, thứ sáu tuần này em xin nghỉ một ngày được không ạ?","Có chuyện gì vậy?","Em bị ốm, phải đi khám bác sĩ.","Được, nhớ bàn giao công việc cho đồng nghiệp nhé.","Vâng, em sẽ gửi email cho cả nhóm.","Chúc em mau khỏe!"],
+ zh:["经理，这个星期五我可以请一天假吗？","怎么了？","我生病了，要去看医生。","可以，记得把工作交给同事。","好的，我会给大家发邮件。","祝你早日康复！"],
+ py:["Jīnglǐ, zhège xīngqīwǔ wǒ kěyǐ qǐng yì tiān jià ma?","Zěnme le?","Wǒ shēngbìng le, yào qù kàn yīshēng.","Kěyǐ, jìde bǎ gōngzuò jiāo gěi tóngshì.","Hǎo de, wǒ huì gěi dàjiā fā yóujiàn.","Zhù nǐ zǎorì kāngfù!"],
+ ja:["すみません、/今週(こんしゅう)の/金曜日(きんようび)、/休(やす)みを/いただけますか？","どうしたんですか？","体調(たいちょう)が/悪(わる)くて、/病院(びょういん)に/行(い)かなければ/なりません。","わかりました。/仕事(しごと)は^/同僚(どうりょう)に/引(ひ)き継(つ)いで/おいてくださいね。","はい、/チームの/皆(みな)さんに/メールを/送(おく)ります。","お大事(だいじ)に！"],
+ ko:["팀장님, 이번 주 금요일에 하루 쉬어도 될까요?","무슨 일 있어요?","몸이 안 좋아서 병원에 가야 해요.","그래요. 업무는 동료에게 잘 넘겨 주세요.","네, 팀원들에게 이메일을 보내겠습니다.","빨리 나아요!"],
+ en:["Excuse me, could I take this Friday off?","What's the matter?","I'm ill and need to see a doctor.","Sure. Remember to hand your work over to a colleague.","Of course, I'll email the whole team.","Get well soon!"],
+ de:["Entschuldigung, könnte ich diesen Freitag freinehmen?","Was ist denn los?","Ich bin krank und muss zum Arzt.","In Ordnung. Geben Sie Ihre Aufgaben bitte an einen Kollegen ab.","Natürlich, ich schreibe dem ganzen Team eine E-Mail.","Gute Besserung!"],
+ fr:["Excusez-moi, est-ce que je pourrais prendre ma journée vendredi ?","Qu'est-ce qui se passe ?","Je suis malade et je dois aller chez le médecin.","D'accord. Pensez à transmettre votre travail à un collègue.","Bien sûr, j'enverrai un e-mail à toute l'équipe.","Bon rétablissement !"],
+ es:["Perdone, ¿podría tomarme el viernes libre?","¿Qué le pasa?","No me encuentro bien y tengo que ir al médico.","De acuerdo. Recuerde pasarle su trabajo a un compañero.","Por supuesto, enviaré un correo a todo el equipo.","¡Que se mejore!"],
+ it:["Scusi, potrei prendere un giorno di ferie venerdì?","Cosa succede?","Non sto bene e devo andare dal medico.","Va bene. Si ricordi di passare il suo lavoro a un collega.","Certo, manderò un'e-mail a tutto il gruppo.","Guarisca presto!"],
+ ru:["Извините, можно мне взять выходной в эту пятницу?","Что случилось?","Мне нездоровится, нужно сходить к врачу.","Хорошо. Не забудьте передать дела коллеге.","Конечно, я напишу всей команде.","Выздоравливайте!"],
+ sv:["Ursäkta, kan jag ta ledigt på fredag?","Vad har hänt?","Jag är sjuk och måste gå till läkaren.","Okej. Kom ihåg att lämna över dina uppgifter till en kollega.","Absolut, jag mejlar hela teamet.","Krya på dig!"]},
+{id:"w3",c:"w",ic:"📊",t:"Họp nhóm báo cáo tiến độ",s:"Trưởng nhóm hỏi tiến độ dự án; thành viên báo cáo và hẹn ngày gửi báo cáo.",r:[["👩‍💼","Trưởng nhóm"],["🧑‍💻","Thành viên"]],
+ vi:["Chúng ta bắt đầu họp nhé. Dự án tiến triển thế nào rồi?","Chúng tôi đã hoàn thành khoảng tám mươi phần trăm.","Có gặp khó khăn gì không?","Khách hàng muốn thay đổi thiết kế, nên hơi chậm một chút.","Vậy thứ năm tuần sau có xong kịp không?","Kịp ạ, thứ tư tôi sẽ gửi báo cáo cho chị."],
+ zh:["我们开始开会吧。项目进展得怎么样？","我们已经完成了百分之八十左右。","遇到什么困难了吗？","客户想改设计，所以有点儿慢。","那下周四能完成吗？","能，我星期三把报告发给您。"],
+ py:["Wǒmen kāishǐ kāihuì ba. Xiàngmù jìnzhǎn de zěnmeyàng?","Wǒmen yǐjīng wánchéng le bǎi fēn zhī bāshí zuǒyòu.","Yùdào shénme kùnnan le ma?","Kèhù xiǎng gǎi shèjì, suǒyǐ yǒudiǎnr màn.","Nà xià zhōusì néng wánchéng ma?","Néng, wǒ xīngqīsān bǎ bàogào fā gěi nín."],
+ ja:["では、/会議(かいぎ)を/始(はじ)めましょう。/プロジェクトの/進(しん)み具合(ぐあい)は^/どうですか？","八十(はちじゅう)パーセントぐらい/終(お)わりました。","何(なに)か/問題(もんだい)は^/ありましたか？","お客様(きゃくさま)が/デザインを/変(か)えたいそうで、/少(すこ)し/遅(おく)れています。","では、/来週(らいしゅう)の/木曜日(もくようび)までに/終(お)わりますか？","はい、/水曜日(すいようび)に/報告書(ほうこくしょ)を/お送(おく)りします。"],
+ ko:["회의를 시작합시다. 프로젝트는 어떻게 진행되고 있어요?","팔십 퍼센트 정도 끝냈습니다.","어려운 점은 없었어요?","고객이 디자인을 바꾸고 싶어 해서 조금 늦어지고 있습니다.","그럼 다음 주 목요일까지 끝낼 수 있어요?","네, 수요일에 보고서를 보내 드리겠습니다."],
+ en:["Let's start the meeting. How is the project going?","We've finished about eighty per cent.","Have you run into any problems?","The client wants to change the design, so we're a bit behind.","Can you finish by next Thursday, then?","Yes. I'll send you the report on Wednesday."],
+ de:["Fangen wir mit der Besprechung an. Wie läuft das Projekt?","Wir haben ungefähr achtzig Prozent geschafft.","Gibt es Probleme?","Der Kunde möchte das Design ändern, deshalb sind wir etwas im Verzug.","Schaffen Sie es dann bis nächsten Donnerstag?","Ja, ich schicke Ihnen den Bericht am Mittwoch."],
+ fr:["Commençons la réunion. Où en est le projet ?","Nous avons terminé environ quatre-vingts pour cent.","Vous avez rencontré des difficultés ?","Le client veut changer le design, donc nous avons un peu de retard.","Vous pourrez finir d'ici jeudi prochain ?","Oui, je vous enverrai le rapport mercredi."],
+ es:["Empecemos la reunión. ¿Cómo va el proyecto?","Hemos terminado aproximadamente el ochenta por ciento.","¿Han tenido algún problema?","El cliente quiere cambiar el diseño, así que vamos un poco retrasados.","Entonces, ¿podrán terminar para el próximo jueves?","Sí, le enviaré el informe el miércoles."],
+ it:["Cominciamo la riunione. Come procede il progetto?","Abbiamo completato circa l'ottanta per cento.","Avete incontrato delle difficoltà?","Il cliente vuole cambiare il design, quindi siamo un po' in ritardo.","Allora riuscite a finire entro giovedì prossimo?","Sì, le mando il rapporto mercoledì."],
+ ru:["Давайте начнём совещание. Как идёт проект?","Мы выполнили примерно восемьдесят процентов.","Были какие-то трудности?","Клиент хочет изменить дизайн, поэтому мы немного отстаём.","Тогда успеете к следующему четвергу?","Да, отчёт я пришлю вам в среду."],
+ sv:["Vi börjar mötet. Hur går det med projektet?","Vi har gjort ungefär åttio procent.","Har ni stött på några problem?","Kunden vill ändra designen, så vi ligger lite efter.","Hinner ni bli klara till nästa torsdag då?","Ja, jag skickar rapporten till dig på onsdag."]},
+{id:"s1",c:"s",ic:"🙋",t:"Hỏi bài thầy cô",s:"Sau giờ học, học sinh hỏi cô giáo phần ngữ pháp chưa hiểu.",r:[["🧑‍🎓","Học sinh"],["👩‍🏫","Cô giáo"]],
+ vi:["Thưa cô, em có thể hỏi một câu được không ạ?","Được chứ, em hỏi đi.","Em chưa hiểu lắm ngữ pháp hôm nay.","Em thấy phần nào khó?","Phần cách dùng từ này trong câu hỏi ạ.","Cô sẽ cho em thêm vài ví dụ. Về nhà em làm bài tập nhé."],
+ zh:["老师，我可以问一个问题吗？","当然可以，你问吧。","今天的语法我还不太懂。","你觉得哪部分难？","这个词在问句里的用法。","我再给你举几个例子。回家做练习吧。"],
+ py:["Lǎoshī, wǒ kěyǐ wèn yí ge wèntí ma?","Dāngrán kěyǐ, nǐ wèn ba.","Jīntiān de yǔfǎ wǒ hái bú tài dǒng.","Nǐ juéde nǎ bùfen nán?","Zhège cí zài wènjù li de yòngfǎ.","Wǒ zài gěi nǐ jǔ jǐ ge lìzi. Huí jiā zuò liànxí ba."],
+ ja:["先生(せんせい)、/質問(しつもん)しても/いいですか？","もちろん、/どうぞ。","今日(きょう)の/文法(ぶんぽう)が/よく/わかりません。","どこが/難(むずか)しいですか？","この/言葉(ことば)の、/質問文(しつもんぶん)での/使(つか)い方(かた)です。","もう/少(すこ)し/例(れい)を/あげましょう。/家(いえ)で/練習問題(れんしゅうもんだい)を/やってくださいね。"],
+ ko:["선생님, 질문 하나 해도 될까요?","물론이죠, 물어보세요.","오늘 배운 문법을 잘 모르겠어요.","어느 부분이 어려워요?","이 단어를 질문할 때 쓰는 방법이요.","예문을 몇 개 더 알려 줄게요. 집에서 연습 문제를 풀어 보세요."],
+ en:["Excuse me, may I ask a question?","Of course, go ahead.","I don't quite understand today's grammar.","Which part do you find difficult?","How to use this word in questions.","I'll give you a few more examples. Do the exercises at home."],
+ de:["Entschuldigung, darf ich eine Frage stellen?","Natürlich, frag ruhig.","Ich verstehe die Grammatik von heute noch nicht ganz.","Welcher Teil ist schwierig für dich?","Wie man dieses Wort in Fragen benutzt.","Ich gebe dir noch ein paar Beispiele. Mach zu Hause die Übungen."],
+ fr:["Excusez-moi, je peux poser une question ?","Bien sûr, vas-y.","Je ne comprends pas très bien la grammaire d'aujourd'hui.","Quelle partie te semble difficile ?","L'emploi de ce mot dans les questions.","Je vais te donner quelques exemples de plus. Fais les exercices à la maison."],
+ es:["Perdone, ¿puedo hacer una pregunta?","Claro, dime.","No entiendo muy bien la gramática de hoy.","¿Qué parte te parece difícil?","Cómo se usa esta palabra en las preguntas.","Te voy a dar unos ejemplos más. Haz los ejercicios en casa."],
+ it:["Scusi, posso fare una domanda?","Certo, dimmi.","Non ho capito bene la grammatica di oggi.","Quale parte ti sembra difficile?","Come si usa questa parola nelle domande.","Ti do ancora qualche esempio. A casa fai gli esercizi."],
+ ru:["Извините, можно задать вопрос?","Конечно, спрашивай.","Я не совсем понимаю сегодняшнюю грамматику.","Какая часть тебе кажется трудной?","Как употреблять это слово в вопросах.","Я дам тебе ещё несколько примеров. Сделай упражнения дома."],
+ sv:["Ursäkta, får jag ställa en fråga?","Självklart, fråga på.","Jag förstår inte riktigt dagens grammatik.","Vilken del tycker du är svår?","Hur man använder det här ordet i frågor.","Jag ger dig några exempel till. Gör övningarna hemma."]},
+{id:"s2",c:"s",ic:"📚",t:"Rủ bạn ôn thi ở thư viện",s:"Sắp thi, hai bạn cùng lớp hẹn nhau lên thư viện ôn bài.",r:[["🙂","Bạn A"],["😊","Bạn B"]],
+ vi:["Tuần sau thi rồi, bạn ôn bài chưa?","Mình mới ôn được một nửa thôi.","Chiều nay mình cùng lên thư viện ôn bài nhé?","Được đấy! Thư viện mấy giờ đóng cửa?","Chín giờ tối. Nhớ mang theo vở ghi nhé.","Ừ, hẹn gặp bạn lúc ba giờ."],
+ zh:["下周就考试了，你复习了吗？","我才复习了一半。","今天下午我们一起去图书馆复习吧？","好啊！图书馆几点关门？","晚上九点。记得带笔记。","好，三点见。"],
+ py:["Xià zhōu jiù kǎoshì le, nǐ fùxí le ma?","Wǒ cái fùxí le yíbàn.","Jīntiān xiàwǔ wǒmen yìqǐ qù túshūguǎn fùxí ba?","Hǎo a! Túshūguǎn jǐ diǎn guānmén?","Wǎnshang jiǔ diǎn. Jìde dài bǐjì.","Hǎo, sān diǎn jiàn."],
+ ja:["来週(らいしゅう)/試験(しけん)だけど、/もう/復習(ふくしゅう)した？","まだ/半分(はんぶん)しか/やってない。","今日(きょう)の/午後(ごご)、/一緒(いっしょ)に/図書館(としょかん)で/勉強(べんきょう)しない？","いいよ！/図書館(としょかん)は^/何時(なんじ)に/閉(し)まるの？","夜(よる)/九時(くじ)。/ノートを/忘(わす)れないでね。","うん、/じゃあ/三時(さんじ)に！"],
+ ko:["다음 주가 시험인데 복습했어?","아직 반밖에 못 했어.","오늘 오후에 같이 도서관에서 공부할래?","좋아! 도서관은 몇 시에 문 닫아?","밤 아홉 시. 노트 꼭 가져와.","응, 세 시에 보자."],
+ en:["The exam is next week. Have you revised yet?","I've only revised half of it.","Shall we revise together at the library this afternoon?","Sure! What time does the library close?","At nine in the evening. Remember to bring your notes.","OK, see you at three."],
+ de:["Nächste Woche ist die Prüfung. Hast du schon gelernt?","Ich habe erst die Hälfte gelernt.","Wollen wir heute Nachmittag zusammen in der Bibliothek lernen?","Gern! Wann macht die Bibliothek zu?","Um neun Uhr abends. Denk an deine Notizen.","Okay, bis um drei."],
+ fr:["L'examen est la semaine prochaine. Tu as révisé ?","Je n'ai révisé que la moitié.","On va réviser ensemble à la bibliothèque cet après-midi ?","Bonne idée ! La bibliothèque ferme à quelle heure ?","À neuf heures du soir. N'oublie pas tes notes.","D'accord, à trois heures."],
+ es:["El examen es la semana que viene. ¿Ya has repasado?","Solo he repasado la mitad.","¿Repasamos juntos en la biblioteca esta tarde?","¡Vale! ¿A qué hora cierra la biblioteca?","A las nueve de la noche. No olvides tus apuntes.","Vale, nos vemos a las tres."],
+ it:["L'esame è la settimana prossima. Hai già ripassato?","Ho ripassato solo metà.","Ripassiamo insieme in biblioteca oggi pomeriggio?","Volentieri! A che ora chiude la biblioteca?","Alle nove di sera. Ricordati di portare gli appunti.","Va bene, ci vediamo alle tre."],
+ ru:["Экзамен на следующей неделе. Ты уже готовишься?","Пока прошёл только половину материала.","Давай сегодня днём позанимаемся вместе в библиотеке?","Давай! Во сколько закрывается библиотека?","В девять вечера. Не забудь конспекты.","Хорошо, встретимся в три."],
+ sv:["Provet är nästa vecka. Har du pluggat?","Jag har bara pluggat hälften.","Ska vi plugga tillsammans på biblioteket i eftermiddag?","Gärna! När stänger biblioteket?","Klockan nio på kvällen. Glöm inte dina anteckningar.","Okej, vi ses klockan tre."]},
+{id:"s3",c:"s",ic:"📝",t:"Đăng ký khóa học",s:"Một sinh viên đến văn phòng đăng ký khóa học buổi tối và hỏi cách nộp học phí.",r:[["🧑‍🎓","Sinh viên"],["👨‍💼","Nhân viên"]],
+ vi:["Xin chào, em muốn đăng ký một khóa học buổi tối.","Em muốn học khóa nào?","Khóa giao tiếp trình độ sơ cấp ạ.","Khóa này học thứ hai và thứ tư, từ bảy đến chín giờ tối.","Học phí nộp ở đâu ạ?","Em điền vào tờ đơn này, rồi nộp học phí ở quầy số hai."],
+ zh:["你好，我想报名晚上的课程。","你想学哪个课程？","初级口语课。","这个课每周一和周三上，晚上七点到九点。","学费在哪儿交？","你填一下这张表，然后去二号窗口交学费。"],
+ py:["Nǐ hǎo, wǒ xiǎng bàomíng wǎnshang de kèchéng.","Nǐ xiǎng xué nǎge kèchéng?","Chūjí kǒuyǔ kè.","Zhège kè měi zhōuyī hé zhōusān shàng, wǎnshang qī diǎn dào jiǔ diǎn.","Xuéfèi zài nǎr jiāo?","Nǐ tián yíxià zhè zhāng biǎo, ránhòu qù èr hào chuāngkǒu jiāo xuéfèi."],
+ ja:["すみません、/夜(よる)の/講座(こうざ)に/申(もう)し込(こ)みたいんですが。","どの/講座(こうざ)を/希望(きぼう)しますか？","初級(しょきゅう)の/会話(かいわ)クラスです。","その/クラスは^/毎週(まいしゅう)/月曜日(げつようび)と/水曜日(すいようび)、/夜(よる)/七時(しちじ)から/九時(くじ)までです。","授業料(じゅぎょうりょう)は^/どこで/払(はら)えば/いいですか？","この/用紙(ようし)に/記入(きにゅう)して、/二番(にばん)/窓口(まどぐち)で/お支払(しはら)い/ください。"],
+ ko:["안녕하세요, 저녁 강좌에 등록하고 싶은데요.","어떤 강좌를 듣고 싶으세요?","초급 회화 강좌요.","그 강좌는 매주 월요일과 수요일, 저녁 일곱 시부터 아홉 시까지예요.","수강료는 어디에서 내요?","이 신청서를 작성하고 2번 창구에서 내세요."],
+ en:["Hello, I'd like to sign up for an evening course.","Which course would you like to take?","The beginner conversation course.","That course is on Mondays and Wednesdays, from seven to nine in the evening.","Where do I pay the fees?","Fill in this form, then pay at counter number two."],
+ de:["Guten Tag, ich möchte mich für einen Abendkurs anmelden.","Welchen Kurs möchten Sie belegen?","Den Konversationskurs für Anfänger.","Der Kurs ist montags und mittwochs von sieben bis neun Uhr abends.","Wo bezahle ich die Kursgebühr?","Füllen Sie dieses Formular aus und bezahlen Sie dann an Schalter zwei."],
+ fr:["Bonjour, je voudrais m'inscrire à un cours du soir.","Quel cours voulez-vous suivre ?","Le cours de conversation pour débutants.","Ce cours a lieu le lundi et le mercredi, de sept heures à neuf heures du soir.","Où est-ce que je paie les frais d'inscription ?","Remplissez ce formulaire, puis payez au guichet numéro deux."],
+ es:["Hola, quería inscribirme en un curso nocturno.","¿Qué curso quiere hacer?","El curso de conversación de nivel inicial.","Ese curso es los lunes y miércoles, de siete a nueve de la noche.","¿Dónde se paga la matrícula?","Rellene este formulario y luego pague en la ventanilla número dos."],
+ it:["Buongiorno, vorrei iscrivermi a un corso serale.","Quale corso vuole frequentare?","Il corso di conversazione per principianti.","Quel corso è il lunedì e il mercoledì, dalle sette alle nove di sera.","Dove si paga l'iscrizione?","Compili questo modulo e poi paghi allo sportello numero due."],
+ ru:["Здравствуйте, я хочу записаться на вечерний курс.","Какой курс вас интересует?","Разговорный курс для начинающих.","Этот курс по понедельникам и средам, с семи до девяти вечера.","Где оплатить обучение?","Заполните эту анкету и оплатите в окошке номер два."],
+ sv:["Hej, jag vill anmäla mig till en kvällskurs.","Vilken kurs vill du gå?","Nybörjarkursen i konversation.","Den kursen går på måndagar och onsdagar, klockan sju till nio på kvällen.","Var betalar jag kursavgiften?","Fyll i den här blanketten och betala sedan i lucka två."]}
+];
+/* ================== 💬 GIAO TIẾP: hội thoại hằng ngày · công việc · học tập ================== */
+const GT=(()=>{
+const CAT={d:["🏠","Hằng ngày"],w:["💼","Công việc"],s:["🎓","Học tập"]};
+const UI={lang:null,cat:"all",open:null,py:true,vi:true,role:null,shown:{},playing:-1};
+let ROOT=null, RUN=0;
+const doneK="srt_gt_done";
+const getDone=()=>{ try{ return JSON.parse(localStorage.getItem(doneK)||"{}"); }catch(e){ return {}; } };
+const setDone=k=>{ const d=getDone(); d[k]=1; try{ localStorage.setItem(doneK,JSON.stringify(d)); }catch(e){} };
+const E=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function avail(){ try{ return GL.avail(); }catch(e){ return []; } }
+function text(d,i,l){ const t=d[l][i]; return l==="ja"?GL.jaDisp(t):t; }
+function pron(d,i,l){ try{ if(l==="zh") return d.py[i]; if(l==="ja") return GL.romaji(GL.jaRead(d.ja[i])); if(l==="ko"&&typeof tRomKo==="function") return tRomKo(d.ko[i]); if(l==="ru"&&typeof tRomRu==="function") return tRomRu(d.ru[i]); }catch(e){} return ""; }
+function speak(t,l,rate){ return new Promise(res=>{ try{ if(!("speechSynthesis" in window)) return res(); speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang=(LANGS[l]||{}).tts||"en-US"; const vs=speechSynthesis.getVoices(); const v=vs.find(x=>x.lang.replace("_","-").toLowerCase()===u.lang.toLowerCase())||vs.find(x=>x.lang.slice(0,2).toLowerCase()===u.lang.slice(0,2).toLowerCase()); if(v) u.voice=v; u.rate=rate||.9; let ok=false; const fin=()=>{ if(!ok){ ok=true; res(); } }; u.onend=fin; u.onerror=fin; setTimeout(fin,1200+t.length*160); speechSynthesis.speak(u); }catch(e){ res(); } }); }
+function stop(){ RUN++; UI.playing=-1; try{ speechSynthesis.cancel(); }catch(e){} }
+function picker(){ const a=avail(); return `<div class="gt-langs">${a.map(l=>`<button class="gt-l ${l===UI.lang?"on":""}" data-l="${l}">${LANGS[l].flag} ${E(LANGS[l].name.replace("Tiếng ",""))}</button>`).join("")}</div>`; }
+function list(){ const dn=getDone(); const ds=GT_D.filter(d=>UI.cat==="all"||d.c===UI.cat);
+ return `${picker()}<div class="gt-cats"><button class="${UI.cat==="all"?"on":""}" data-c="all">Tất cả <small>${GT_D.length}</small></button>${Object.keys(CAT).map(c=>`<button class="${UI.cat===c?"on":""}" data-c="${c}">${CAT[c][0]} ${CAT[c][1]} <small>${GT_D.filter(d=>d.c===c).length}</small></button>`).join("")}</div>
+ <div class="gt-grid">${ds.map(d=>`<button class="gt-card" data-d="${d.id}"><span class="gt-ic">${d.ic}</span><span class="gt-tag ${d.c}">${CAT[d.c][0]} ${CAT[d.c][1]}</span>${dn[UI.lang+":"+d.id]?`<span class="gt-ok">✓ Đã luyện</span>`:""}<b>${E(d.t)}</b><span class="gt-first ${UI.lang==="zh"||UI.lang==="ja"?"zh":""}">${E(text(d,0,UI.lang))}</span><small>${E(d.s)}</small><em>${d.vi.length} câu · ${d.r[0][0]} ${E(d.r[0][1])} & ${d.r[1][0]} ${E(d.r[1][1])}</em></button>`).join("")}</div>`; }
+function dlg(){ const d=GT_D.find(x=>x.id===UI.open), l=UI.lang;
+ const lines=d.vi.map((v,i)=>{ const side=i%2, hide=UI.role!==null&&UI.role===side&&!UI.shown[i], p=pron(d,i,l);
+  return `<div class="gt-row ${side?"r":"l"} ${UI.playing===i?"play":""}" data-i="${i}"><div class="gt-av" title="${E(d.r[side][1])}">${d.r[side][0]}</div><div class="gt-bub">
+   <div class="gt-who">${E(d.r[side][1])}${UI.role===side?` <em>vai của bạn</em>`:""}</div>
+   ${hide?`<div class="gt-prompt">💭 ${E(v)}</div><div class="gt-hint">Hãy tự nói câu này bằng ${E(LANGS[l].name.replace("Tiếng","tiếng"))}, rồi bấm xem đáp án.</div><button class="btn sm" data-show="${i}">👁 Xem đáp án</button>`
+   :`<div class="gt-t ${l==="zh"||l==="ja"?"zh":""}">${E(text(d,i,l))}</div>${UI.py&&p?`<div class="gt-p">${E(p)}</div>`:""}${UI.vi?`<div class="gt-v">${E(v)}</div>`:""}`}
+  </div>${hide?"":`<button class="gt-spk" data-say="${i}" title="Nghe">🔊</button>`}</div>`; }).join("");
+ const has=["zh","ja","ko","ru"].includes(l);
+ return `<div class="gt-head"><button class="btn" data-a="back">← Danh sách</button><span class="gt-tag ${d.c}">${CAT[d.c][0]} ${CAT[d.c][1]}</span>${picker()}</div>
+ <div class="gt-title"><span>${d.ic}</span><div><h2>${E(d.t)}</h2><p>${E(d.s)}</p></div></div>
+ <div class="gt-tools"><button class="btn p" data-a="play">${UI.playing>=0?"⏹ Dừng":"▶ Nghe cả bài"}</button><button class="btn" data-a="slow">🐢 Nghe chậm</button>
+  ${has?`<label class="gt-sw"><input type="checkbox" data-t="py" ${UI.py?"checked":""}> Phiên âm</label>`:""}<label class="gt-sw"><input type="checkbox" data-t="vi" ${UI.vi?"checked":""}> Nghĩa tiếng Việt</label>
+  <span class="gt-rp">🎭 Đóng vai: <button class="${UI.role===0?"on":""}" data-r="0">${d.r[0][0]} ${E(d.r[0][1])}</button><button class="${UI.role===1?"on":""}" data-r="1">${d.r[1][0]} ${E(d.r[1][1])}</button>${UI.role!==null?`<button data-r="x">✕ Tắt</button>`:""}</span></div>
+ <div class="gt-chat">${lines}</div>
+ <div class="gt-foot">${(()=>{ const i=GT_D.indexOf(d), ds=GT_D; const pv=ds[i-1], nx=ds[i+1]; return `${pv?`<button class="btn" data-go="${pv.id}">← ${E(pv.t)}</button>`:"<span></span>"}${nx?`<button class="btn p" data-go="${nx.id}">${E(nx.t)} →</button>`:""}`; })()}</div>`; }
+async function playAll(rate){ if(UI.playing>=0){ stop(); draw(); return; } const d=GT_D.find(x=>x.id===UI.open), l=UI.lang, my=++RUN;
+ for(let i=0;i<d.vi.length;i++){ if(my!==RUN||!document.body.contains(ROOT)) return; if(UI.role===i%2&&!UI.shown[i]){ UI.playing=i; draw(); await new Promise(r=>setTimeout(r,3500)); continue; } UI.playing=i; draw(); await speak(text(d,i,l),l,rate); await new Promise(r=>setTimeout(r,350)); }
+ if(my===RUN){ UI.playing=-1; setDone(l+":"+d.id); draw(); } }
+function draw(){ if(!ROOT||!document.body.contains(ROOT)) return; const a=avail(); if(!a.length){ ROOT.innerHTML=`<div class="card pa-sec"><p>Bạn chưa được cấp quyền học ngôn ngữ nào.</p></div>`; return; }
+ if(!a.includes(UI.lang)) UI.lang=a.includes(CUR_LANG)?CUR_LANG:a[0];
+ ROOT.innerHTML=`<div class="gt">${UI.open?dlg():list()}</div>`;
+ const on=(s,f)=>ROOT.querySelectorAll(s).forEach(b=>b.onclick=()=>f(b));
+ on("[data-l]",b=>{ stop(); UI.lang=b.dataset.l; UI.shown={}; draw(); }); on("[data-c]",b=>{ UI.cat=b.dataset.c; draw(); });
+ on("[data-d]",b=>{ UI.open=b.dataset.d; UI.role=null; UI.shown={}; draw(); window.scrollTo(0,0); }); on("[data-go]",b=>{ stop(); UI.open=b.dataset.go; UI.role=null; UI.shown={}; draw(); window.scrollTo(0,0); });
+ on('[data-a="back"]',()=>{ stop(); UI.open=null; draw(); }); on('[data-a="play"]',()=>playAll(.9)); on('[data-a="slow"]',()=>{ stop(); playAll(.6); });
+ on("[data-say]",b=>{ const d=GT_D.find(x=>x.id===UI.open); stop(); speak(text(d,+b.dataset.say,UI.lang),UI.lang,.9); });
+ on("[data-show]",b=>{ const i=+b.dataset.show, d=GT_D.find(x=>x.id===UI.open); UI.shown[i]=true; draw(); speak(text(d,i,UI.lang),UI.lang,.9); });
+ on("[data-r]",b=>{ stop(); const r=b.dataset.r; UI.role=r==="x"?null:+r; UI.shown={}; draw(); });
+ ROOT.querySelectorAll("[data-t]").forEach(c=>c.onchange=()=>{ UI[c.dataset.t]=c.checked; draw(); });
+ if(UI.open) setDone(UI.lang+":"+UI.open+":seen"); }
+function mount(root){ ROOT=root; draw(); }
+return {mount,stop};
+})();
+function renderGiaoTiep(){ const root=$("#gtBody"); if(!root) return;
+  if(!ACCESS_LOADED&&!canTeach()){ root.innerHTML='<p class="muted">Đang kiểm tra quyền học…</p>'; clearTimeout(renderGiaoTiep._a); renderGiaoTiep._a=setTimeout(renderGiaoTiep,1500); return; }
+  root.innerHTML='<div class="pg-h"><h1>💬 Giao tiếp</h1><p class="muted">Hội thoại mẫu cho tình huống hằng ngày, công việc và học tập – nghe từng câu, bật/tắt phiên âm và nghĩa, rồi đóng vai để luyện nói.</p></div><div id="gtMount"></div>';
+  GT.mount($("#gtMount")); }
 
 const WORLD=(()=>{
 /* ================== BẢN ĐỒ (kinh độ, vĩ độ – vẽ phác) ================== */
