@@ -4437,13 +4437,26 @@ function rWarm(el){
 }
 /* 2. Từ mới */
 function rVocab(el){
-  const zh=CUR_LANG==="zh";
-  el.innerHTML=guide(zh?"Bấm vào một từ để mở thẻ học: nghe đọc mẫu, xem câu ví dụ, <b>nét viết & bộ thủ</b>, tập viết và ghi âm.":"Bấm vào một từ để mở thẻ học: nghe đọc mẫu, câu ví dụ và ghi âm.")+
-    `<div class="wtiles">${V().map((v,i)=>`<button class="wtile" data-k="${i}"><span class="wt-n">${i+1}</span><span class="wt-w zh${wtLen(v.w)}">${esc(v.w)}</span><span class="wt-py">${CUR_LANG==="ja"?(hasHan(v.w)&&v.py&&!isLatin(v.py)?`<small class="wt-kana">${esc(v.py)}</small>`:"")+esc(jaRomTok(v.w)||v.py):esc(v.py)}</span><span class="wt-vi">${esc(v.vi)}</span></button>`).join("")}</div>`;
-  const VX=VEXT(); if(VX.length){ const T=(v,i,pre)=>`<button class="wtile" data-${pre}="${i}"><span class="wt-n">${i+1}</span><span class="wt-w zh${wtLen(v.w)}">${esc(v.w)}</span><span class="wt-py">${CUR_LANG==="ja"?(hasHan(v.w)&&v.py&&!isLatin(v.py)?`<small class="wt-kana">${esc(v.py)}</small>`:"")+esc(jaRomTok(v.w)||v.py):esc(v.py||pyOf(v.w))}</span><span class="wt-vi">${esc(v.vi)}</span></button>`;
-    el.insertAdjacentHTML("beforeend",`<h3 class="sec-t" style="margin-top:22px">📚 Từ vựng mở rộng <small class="muted" style="font-weight:500">${VX.length} từ liên quan đến chủ đề bài</small></h3><div class="wtiles wtiles-x">${VX.map((v,i)=>T(v,i,"x")).join("")}</div>`); }
-  el.querySelectorAll(".wtile[data-k]").forEach(b=>b.onclick=()=>wordCard(+b.dataset.k));
-  el.querySelectorAll(".wtile[data-x]").forEach(b=>b.onclick=()=>wordCard(+b.dataset.x,VX));
+  const zh=CUR_LANG==="zh", L=CUR_LANG; const cmp=(()=>{ try{ return localStorage.getItem("srt_vx_cmp")!=="0"; }catch(e){ return true; } })();
+  const hanOf=w=>(zh&&hasHan(w))||(L==="ja"&&[...String(w)].some(isJaCh));
+  const pyTxt=v=>L==="ja"?[hasHan(v.w)&&v.py&&!isLatin(v.py)?v.py:"",jaRomTok(v.w)||v.py].filter(Boolean).join(" · "):(v.py||(zh?pyOf(v.w):""));
+  const card=(v,i,set)=>{ const exs=wordExamples(v); const more=exs.length||v.note; return `<div class="vx3-c ${cmp&&more?"cmp":""}"><div class="vx3-top"><span class="wt-n" style="position:static;margin-right:2px">${i+1}</span><span class="vx3-w zh" data-open="${set}:${i}" style="cursor:pointer" title="Mở thẻ học">${esc(v.w)}</span><button class="vx3-sb" data-vs="${set}:${i}">🔊</button>${hanOf(v.w)?`<button class="vx3-sb wr" data-vw="${set}:${i}" title="Xem cách viết">✍️</button>`:""}${set==="x"?`<span class="vx3-bd">MỞ RỘNG</span>`:""}</div>
+    ${pyTxt(v)?`<div class="vx3-py">${esc(pyTxt(v))}</div>`:""}${(zh&&v.hv)||v.tp?`<div class="vx3-hv">${zh&&v.hv?`Âm Hán Việt: ${esc(v.hv)}`:""}${zh&&v.hv&&v.tp?" · ":""}${esc(v.tp||"")}</div>`:""}
+    <div class="vx3-vi">→ ${esc(v.vi||"")}</div>
+    <div class="vx3-mb">${exs.map((e,k)=>`<div class="vx3-ex"><div class="vx3-exr"><span class="zh">${esc(L==="en"?PRON.enPause(e[0]):e[0])}</span><button class="vx3-sb s" data-ve="${set}:${i}:${k}">🔊</button></div>${zh||L==="ja"?`<div class="vx3-expy">${esc(sentPy(e[0]))}</div>`:""}<div class="vx3-exvi">${esc(e[1]||"")}</div></div>`).join("")}${v.note?`<div class="vx3-note">⚠️ ${esc(v.note)}</div>`:""}</div>
+    ${more?`<button class="vx3-tog" data-ct="1"><span class="o">▾ Mở rộng · ví dụ${v.note?" & ghi chú":""}</span><span class="c">▴ Thu gọn</span></button>`:""}<button class="vx3-tog" data-open="${set}:${i}" style="background:none;border:1px dashed #9ccbe8;margin-top:6px">📖 Thẻ học · ghi âm${hanOf(v.w)?" · nét viết":""}</button></div>`; };
+  const VX=VEXT(); const SETS={k:V(),x:VX};
+  el.innerHTML=guide(zh?"Mỗi thẻ có phát âm, từ loại, nghĩa. Bấm <b>▾ Mở rộng</b> để xem câu ví dụ, bấm <b>📖 Thẻ học</b> để nghe, ghi âm, xem <b>nét viết & bộ thủ</b>.":"Mỗi thẻ có phát âm, từ loại, nghĩa. Bấm <b>▾ Mở rộng</b> để xem câu ví dụ, bấm <b>📖 Thẻ học</b> để nghe và ghi âm.")+
+    `<div class="vx3-cbar" style="margin:4px 0 14px"><span>Thẻ từ:</span><button data-cmp="1" class="${cmp?"on":""}">⊟ Thu gọn tất cả</button><button data-cmp="0" class="${cmp?"":"on"}">⊞ Mở rộng tất cả</button><span class="muted" style="font-weight:600">${V().length} từ</span></div>
+    <div class="vx3-grid">${V().map((v,i)=>card(v,i,"k")).join("")}</div>`+
+    (VX.length?`<h3 class="sec-t" style="margin-top:22px">📚 Giáo viên bổ sung <small class="muted" style="font-weight:500">${VX.length} từ liên quan đến chủ đề bài</small></h3><div class="vx3-grid">${VX.map((v,i)=>card(v,i,"x")).join("")}</div>`:"");
+  const G=s=>{ const a=s.split(":"); return [SETS[a[0]],+a[1],a[2],a[0]==="x"?VX:undefined]; };
+  el.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{ const [,i,,WL]=G(b.dataset.open); wordCard(i,WL); });
+  el.querySelectorAll("[data-vs]").forEach(b=>b.onclick=()=>{ const [W,i]=G(b.dataset.vs); say(W[i].w,.8); });
+  el.querySelectorAll("[data-ve]").forEach(b=>b.onclick=()=>{ const [W,i,k]=G(b.dataset.ve); const e=wordExamples(W[i])[+k]; if(e) say(e[0],.85); });
+  el.querySelectorAll("[data-vw]").forEach(b=>b.onclick=()=>{ const [,i,,WL]=G(b.dataset.vw); wordCard(i,WL); setTimeout(()=>{ const s=document.querySelector("#wcStroke"); if(s&&!s.classList.contains("on")) s.click(); },60); });
+  el.querySelectorAll("[data-ct]").forEach(b=>b.onclick=()=>b.closest(".vx3-c").classList.toggle("cmp"));
+  el.querySelectorAll("[data-cmp]").forEach(b=>b.onclick=()=>{ const c=b.dataset.cmp==="1"; try{ localStorage.setItem("srt_vx_cmp",c?"1":"0"); }catch(e){} el.querySelectorAll(".vx3-c").forEach(x=>{ if(x.querySelector("[data-ct]")) x.classList.toggle("cmp",c); }); el.querySelectorAll("[data-cmp]").forEach(x=>x.classList.toggle("on",x===b)); });
   markDone(1);
 }
 function wtLen(w){ const n=String(w||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").length; const wide=/[\u3000-\u9fff\uac00-\ud7af]/.test(w); const k=wide?n*1.8:n; return k>16?" l3":k>12?" l2":k>8?" l1":""; }
