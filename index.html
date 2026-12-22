@@ -1369,6 +1369,8 @@ body.side-mini .sn{justify-content:center;padding:10px 0}body.side-mini .sng-h{j
 .rd-ck{display:flex;gap:8px;align-items:flex-start;margin-top:12px;line-height:1.35;cursor:pointer}.rd-ck input{margin-top:3px;accent-color:#1B7FB8}
 .rd-sub.off{opacity:.4;pointer-events:none}.rd-test{width:100%;margin-top:12px;border:none;background:#4C9A2A;color:#fff;font:inherit;font-weight:800;padding:9px;border-radius:10px;cursor:pointer}.rd-note{font-size:11.5px;color:#7a8b99;margin-top:8px}
 @media(min-width:900px){.rd-fab{bottom:18px;right:18px}.rd-pop{bottom:64px;right:18px}}
+.vx3-c.cmp .vx3-mb{display:none}.vx3-tog{margin-top:9px;width:100%;border:none;background:#F3F9FD;color:#1B7FB8;font:inherit;font-size:12px;font-weight:800;padding:6px;border-radius:9px;cursor:pointer}.vx3-tog:hover{background:#E3F1FA}.vx3-tog .c{display:inline}.vx3-tog .o{display:none}.vx3-c.cmp .vx3-tog .c{display:none}.vx3-c.cmp .vx3-tog .o{display:inline}
+.vx3-cbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:-6px 0 16px;font-size:12.5px;font-weight:700;color:#4A7791}.vx3-cbar button{border:1.5px solid #CFE6F5;background:#fff;border-radius:99px;padding:5px 12px;font:inherit;font-size:12.5px;font-weight:800;color:#12658F;cursor:pointer}.vx3-cbar button.on{background:#1B7FB8;border-color:#1B7FB8;color:#fff}
 /*WD*/.wd-panel{max-width:1060px;padding-top:44px}
 .wd-mapbox{position:relative;border:3px solid var(--ink);border-radius:18px;overflow:hidden;background:#7fc4e6}
 .wd-svg{display:block;width:100%;height:auto}
@@ -4289,15 +4291,16 @@ function rVocX(el){ const STEP=18, l=CUR_LANG, ZH=l==="zh"; const have=new Set(V
   const W=[].concat(...groups.map(g=>g.ws)); const others=OLD?[]:Object.keys(VXB.T).filter(k=>!VX_SHOW.includes(k));
   const hanOf=w=>(ZH&&hasHan(w))||(l==="ja"&&[...String(w)].some(isJaCh));
   const cul=ZH?[...(OLD&&OLD.culture?[OLD.culture]:[]),...VX_SHOW.map(k=>VX_CUL[k])].filter(Boolean):[];
-  const card=(v,id)=>`<div class="vx3-c"><div class="vx3-top"><span class="vx3-w zh">${esc(v.w)}</span><button class="vx3-sb" data-say="${id}">🔊</button>${hanOf(v.w)?`<button class="vx3-sb wr" data-wr="${id}" title="Xem cách viết">✍️</button>`:""}
+  const vxCmp=(()=>{ try{ return localStorage.getItem("srt_vx_cmp")!=="0"; }catch(e){ return true; } })();
+  const card=(v,id)=>{ const hasMore=v.cum||v.ex||v.ex2||v.note; return `<div class="vx3-c ${vxCmp&&hasMore?"cmp":""}" data-cid="${id}"><div class="vx3-top"><span class="vx3-w zh">${esc(v.w)}</span><button class="vx3-sb" data-say="${id}">🔊</button>${hanOf(v.w)?`<button class="vx3-sb wr" data-wr="${id}" title="Xem cách viết">✍️</button>`:""}
       <span class="vx3-bd ${v.m?"m":""}">${v.m?"BẮT BUỘC":"THAM KHẢO"}</span>${v.hsk?`<span class="vx3-tl">${esc(v.hsk)}</span>`:""}</div>
     ${v.py?`<div class="vx3-py">${esc(v.py)}</div>`:""}${(ZH&&v.hv)||v.tlx?`<div class="vx3-hv">${ZH&&v.hv?`Âm Hán Việt: ${esc(v.hv)}`:""}${ZH&&v.hv&&v.tlx?" · ":""}${esc(v.tlx||"")}</div>`:""}
-    <div class="vx3-vi">→ ${esc(v.vi)}</div>${v.cum?`<div class="vx3-cum zh">🔗 ${esc(v.cum)}</div>`:""}
+    <div class="vx3-vi">→ ${esc(v.vi)}</div><div class="vx3-mb">${v.cum?`<div class="vx3-cum zh">🔗 ${esc(v.cum)}</div>`:""}
     ${v.ex?`<div class="vx3-ex"><div class="vx3-exr"><span class="zh">${esc(v.ex)}</span><button class="vx3-sb s" data-sx="${id}">🔊</button></div><div class="vx3-expy">${esc(v.expy||"")}</div><div class="vx3-exvi">${esc(v.exvi||"")}</div></div>`:""}
     ${v.ex2?`<div class="vx3-ex"><div class="vx3-exr"><span class="zh">${esc(v.ex2)}</span><button class="vx3-sb s" data-sx2="${id}">🔊</button></div><div class="vx3-expy">${esc(v.ex2py||"")}</div><div class="vx3-exvi">${esc(v.ex2vi||"")}</div></div>`:""}
-    ${v.note?`<div class="vx3-note">⚠️ ${esc(v.note)}</div>`:""}</div>`;
+    ${v.note?`<div class="vx3-note">⚠️ ${esc(v.note)}</div>`:""}</div>${hasMore?`<button class="vx3-tog" data-ct="${id}"><span class="o">▾ Mở rộng · ví dụ${v.note?" & ghi chú":""}</span><span class="c">▴ Thu gọn</span></button>`:""}</div>`; };
   let id=0; const ids=[];
-  el.innerHTML=`<div class="vx3-t">🌱 Mở rộng từ vựng</div><div class="vx3-sub">Từ cùng chủ đề với bài học · <b>BẮT BUỘC</b> = phải dùng được, <b>THAM KHẢO</b> = hiểu là đủ.</div>
+  el.innerHTML=`<div class="vx3-t">🌱 Mở rộng từ vựng</div><div class="vx3-sub">Từ cùng chủ đề với bài học · <b>BẮT BUỘC</b> = phải dùng được, <b>THAM KHẢO</b> = hiểu là đủ.</div><div class="vx3-cbar"><span>Thẻ từ:</span><button data-cmp="1" class="${vxCmp?"on":""}">⊟ Thu gọn tất cả</button><button data-cmp="0" class="${vxCmp?"":"on"}">⊞ Mở rộng tất cả</button></div>
    ${cul.length?`<div class="vx3-cul"><div class="vx3-cul-h">🇨🇳 GHI CHÚ VĂN HOÁ · KHẨU NGỮ</div>${cul.map(c=>`<div>${esc(c)}</div>`).join("")}</div>`:""}
    ${groups.map((g,gi)=>{ const op=!VX_CLOSED.has(g.k); return `<div class="vx3-g"><button class="vx3-gh" data-tg="${g.k}"><span class="vx3-car">${op?"▾":"▸"}</span>📂 ${g.ic?g.ic+" ":""}${esc(g.n)}${g.zn?` <span class="zh">(${g.zn})</span>`:""}<span class="vx3-cnt">${g.ws.length} từ</span>${VX_SHOW.includes(g.k)&&!(sug.includes(g.k)&&!OLD)?`<span class="vx3-rm" data-rm="${g.k}" title="Bỏ chủ đề">✕</span>`:""}</button>
      ${op?`<div class="vx3-grid">${g.ws.map(v=>{ ids.push(v); return card(v,id++); }).join("")}</div>`:(g.ws.forEach(v=>{ ids.push(v); id++; }),"")}</div>`; }).join("")}
@@ -4305,6 +4308,8 @@ function rVocX(el){ const STEP=18, l=CUR_LANG, ZH=l==="zh"; const have=new Set(V
    ${W.length?`<div class="vx3-box" id="vxFc"></div>${ZH&&W.some(v=>(v.ex&&v.ex.includes(v.w))||(v.ex2&&v.ex2.includes(v.w)))?`<div class="vx3-box" id="vxFill"></div>`:""}${W.length>=4?`<div class="vx3-box" id="vxMq"></div>`:""}`:`<div class="empty">Các từ của chủ đề này đã có trong bài rồi – hãy thêm chủ đề khác.</div>`}`;
   const G=s=>ids[+s];
   el.querySelectorAll("[data-tg]").forEach(b=>b.onclick=e=>{ if(e.target.dataset.rm){ VX_SHOW=VX_SHOW.filter(k=>k!==e.target.dataset.rm); rVocX(el); return; } const k=b.dataset.tg; VX_CLOSED.has(k)?VX_CLOSED.delete(k):VX_CLOSED.add(k); rVocX(el); });
+  el.querySelectorAll("[data-ct]").forEach(b=>b.onclick=()=>b.closest(".vx3-c").classList.toggle("cmp"));
+  el.querySelectorAll("[data-cmp]").forEach(b=>b.onclick=()=>{ const c=b.dataset.cmp==="1"; try{ localStorage.setItem("srt_vx_cmp",c?"1":"0"); }catch(e){} el.querySelectorAll(".vx3-c").forEach(x=>{ if(x.querySelector(".vx3-tog")) x.classList.toggle("cmp",c); }); el.querySelectorAll("[data-cmp]").forEach(x=>x.classList.toggle("on",x===b)); });
   el.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{ VX_SHOW.push(b.dataset.add); VX_ST.fi=0; rVocX(el); });
   el.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>say(G(b.dataset.say).w));
   el.querySelectorAll("[data-sx]").forEach(b=>b.onclick=()=>say(G(b.dataset.sx).ex)); el.querySelectorAll("[data-sx2]").forEach(b=>b.onclick=()=>say(G(b.dataset.sx2).ex2));
