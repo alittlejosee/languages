@@ -1961,6 +1961,7 @@ body.amb-rain .amb-cloud{background:rgba(150,162,182,.85)}
 .tl-bi .tp-tabs .lz,.tl-bi .tp-stats .lz{font-size:.88em;opacity:.8}
 .tp-stats span span{border:0!important;background:none!important;padding:0!important;border-radius:0!important}
 .vh-ctry button.lk,.tp-ctry button.lk{opacity:.6;border-style:dashed}.tp-ctry{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}.tp-ctry button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;cursor:pointer;font-weight:700;color:var(--ink)}.tp-ctry button.on{background:var(--p);color:#fff;border-color:var(--p)}
+.tba{border:2px solid var(--line);border-radius:16px;background:#fff;padding:8px 14px;margin:0 0 14px}.tba>summary{cursor:pointer;font-weight:700;color:var(--p-dark);padding:4px 0}.tba-ctl{display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:13px;margin:8px 0}.tba-ctl select{border:1.5px solid var(--line);border-radius:8px;padding:2px 6px}.tba-list{display:grid;gap:8px;margin-bottom:6px}.tba-row{display:flex;align-items:center;gap:10px}.tba-row b{min-width:42px;font-size:13px;color:var(--p-dark)}.tba-row audio{flex:1;min-width:0;width:100%;height:36px}.tba-row a{text-decoration:none;font-weight:700}.tba-row.bad{opacity:.45}.tba-miss{font-size:13px;margin:4px 0}
 </style>
 </head>
 <body>
@@ -3206,10 +3207,10 @@ async function importTextbook(files, level, opt){ opt=opt||{};
   const lang=langOf(level); let made=0; const merged=[]; const bad=[]; const jsonLv=new Set(); let order=lessonsOf(level,true).length+1; let lastT=0;
   for(const f of files){
     if(extOf(f.name)==="json"){ try{ let arr=JSON.parse(await f.text()); if(!Array.isArray(arr)) arr=arr.lessons||[arr]; let n=0; const W=[];
-        for(const x of arr){ if(!x||!x.zh||!Array.isArray(x.vocab)||!Array.isArray(x.dialogue)) continue; const d=Object.assign({},x); const id=String(d.id||"").replace(/[^\w-]/g,"").slice(0,60); delete d.id; d.level=LEVELS.some(l=>l.id===d.level)?d.level:level; d.updatedAt=Date.now(); jsonLv.add(d.level);
-          const rp=Array.isArray(d.replace)?d.replace.filter(k=>typeof k==="string"):null; delete d.replace; delete d.dialogueFallback; delete d.kaiwaVi;
+        for(const x of arr){ if(!x||!(x.patchOnly&&Array.isArray(x.replace)&&x.order)&&(!x.zh||!Array.isArray(x.vocab)||!Array.isArray(x.dialogue))) continue; const d=Object.assign({},x); const id=String(d.id||"").replace(/[^\w-]/g,"").slice(0,60); delete d.id; d.level=LEVELS.some(l=>l.id===d.level)?d.level:level; d.updatedAt=Date.now(); jsonLv.add(d.level);
+          const rp=Array.isArray(d.replace)?d.replace.filter(k=>typeof k==="string"):null; const patchOnly=!!d.patchOnly; delete d.replace; delete d.patchOnly; delete d.dialogueFallback; delete d.kaiwaVi;
           if(rp){ const old=lessonsOf(d.level,true).find(o=>!o.builtin&&+o.order===+d.order);
-            if(old){ const doc=Object.assign({},old); delete doc.id; delete doc.builtin; rp.forEach(k=>{ if(d[k]!==undefined) doc[k]=d[k]; }); doc.updatedAt=Date.now(); W.push({id:old.id,data:doc}); merged.push(+d.order); n++; made++; continue; } }
+            if(old){ const doc=Object.assign({},old); delete doc.id; delete doc.builtin; rp.forEach(k=>{ if(d[k]!==undefined) doc[k]=d[k]; }); doc.updatedAt=Date.now(); W.push({id:old.id,data:doc}); merged.push(+d.order); n++; made++; continue; } if(patchOnly){ bad.push([f.name,`Không có bài số ${d.order} ở ${lvName(d.level)} để thêm ${rp.join(", ")}.`]); continue; } }
           W.push({id:id||null,data:d}); n++; made++; }
         if(!n) throw {msg:"File JSON không có bài học hợp lệ."};
         await saveLessonDocs(W,f.name);
@@ -4561,6 +4562,7 @@ function rVocab(el){
   el.querySelectorAll("[data-vw]").forEach(b=>b.onclick=()=>{ const [,i,,WL]=G(b.dataset.vw); wordCard(i,WL); setTimeout(()=>{ const s=document.querySelector("#wcStroke"); if(s&&!s.classList.contains("on")) s.click(); },60); });
   el.querySelectorAll("[data-ct]").forEach(b=>b.onclick=()=>b.closest(".vx3-c").classList.toggle("cmp"));
   el.querySelectorAll("[data-cmp]").forEach(b=>b.onclick=()=>{ const c=b.dataset.cmp==="1"; try{ localStorage.setItem("srt_vx_cmp",c?"1":"0"); }catch(e){} el.querySelectorAll(".vx3-c").forEach(x=>{ if(x.querySelector("[data-ct]")) x.classList.toggle("cmp",c); }); el.querySelectorAll("[data-cmp]").forEach(x=>x.classList.toggle("on",x===b)); });
+  { const gd=el.querySelector(".guide"); const h=tbAudioHTML(); if(h){ if(gd) gd.insertAdjacentHTML("afterend",h); else el.insertAdjacentHTML("afterbegin",h); tbAudioBind(el); } }
   markDone(1);
 }
 function wtLen(w){ const n=String(w||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").length; const wide=/[\u3000-\u9fff\uac00-\ud7af]/.test(w); const k=wide?n*1.8:n; return k>16?" l3":k>12?" l2":k>8?" l1":""; }
@@ -4698,8 +4700,28 @@ function rGram(el){
   markDone(3);
 }
 /* 5. Hội thoại */
+
+/* ---------- Bài nghe giáo trình (file mp3 trong thư mục audio/ của web) ---------- */
+const TB_AUDIO={"hsk1":{"1":7,"2":7,"3":7,"4":6,"5":6,"6":6,"7":6,"8":6,"9":6,"10":6,"11":6,"12":6,"13":6,"14":6,"15":6},"hsk2":{"1":8,"2":8,"3":8,"4":8,"5":8,"6":8,"7":8,"8":8,"9":8,"10":8,"11":8,"12":8,"13":8,"14":8,"15":8},"hsk3":{"1":8,"2":8,"3":8,"4":8,"5":8,"6":8,"7":8,"8":8,"9":8,"10":8,"11":8,"12":8,"13":8,"14":8,"15":8,"16":8,"17":8,"18":8},"hsk4":{"1":8,"2":8,"3":8,"4":8,"5":8,"6":8,"7":8,"8":8,"9":8,"10":8,"11":8,"12":8,"13":8,"14":8,"15":8,"16":8,"17":8,"18":8,"19":8,"20":8}};
+const TB_AUDIO_DIR="audio/"; const tbName=(lv,n,k)=>(lv==="hsk4"?n:String(n).padStart(2,"0"))+"-"+k+".mp3";
+function tbAudioList(){ if(!LS) return null; const ls=lessonsOf(LS.level,true); const idx=ls.findIndex(l=>l.id===LS.id); const n=+LS.order||idx+1; const own=(Array.isArray(LS.audio)?LS.audio:[]).map(a=>typeof a==="string"?a:(a&&a.src)||"").filter(u=>/^(https:\/\/|audio\/)/.test(u)); if(own.length) return {n,lv:LS.level,arr:own}; if(!TB_AUDIO[LS.level]) return null; const c=TB_AUDIO[LS.level][n]; return c?{n,lv:LS.level,arr:Array.from({length:c},(_,k)=>TB_AUDIO_DIR+LS.level+"/"+tbName(LS.level,n,k+1))}:null; }
+function tbAudioHTML(){ const t=tbAudioList(); if(!t) return "";
+  const open=store.get("srt_tba_open",true);
+  return `<details class="tba" ${open?"open":""}><summary>🎧 Bài nghe giáo trình · Bài ${t.n} <span class="muted">(${t.arr.length} file)</span></summary>
+   <div class="tba-ctl"><label>Tốc độ <select class="tba-rate"><option value="0.6">0.6×</option><option value="0.75">0.75×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option></select></label><label><input type="checkbox" class="tba-loop"> Lặp lại</label></div>
+   <div class="tba-list">${t.arr.map((u,k)=>`<div class="tba-row"><b>${t.n}-${k+1}</b><audio controls preload="none" src="${esc(u)}"></audio></div>`).join("")}<div class="tba-miss muted hidden">⚠️ Chưa tìm thấy file nghe trên máy chủ (thư mục <code>audio/</code>).</div></div></details>`; }
+function tbAudioBind(el){ const d=el.querySelector(".tba"); if(!d) return;
+  d.addEventListener("toggle",()=>store.set("srt_tba_open",d.open));
+  const rateSel=d.querySelector(".tba-rate"), loop=d.querySelector(".tba-loop");
+  const sr=+store.get("srt_tba_rate",1); rateSel.value=String(sr);
+  const auds=()=>[...d.querySelectorAll("audio")];
+  const apply=()=>auds().forEach(a=>{ a.playbackRate=+rateSel.value; a.loop=loop.checked; });
+  rateSel.onchange=()=>{ store.set("srt_tba_rate",+rateSel.value); apply(); }; loop.onchange=apply;
+  auds().forEach(a=>{ a.addEventListener("play",()=>{ try{speechSynthesis.cancel();}catch(e){} auds().forEach(o=>{ if(o!==a) o.pause(); }); a.playbackRate=+rateSel.value; a.loop=loop.checked; });
+    a.addEventListener("error",()=>{ const w=d.querySelector(".tba-miss"); if(w) w.classList.remove("hidden"); a.closest(".tba-row").classList.add("bad"); }); });
+}
 function rDialog(el){
-  el.innerHTML=guide("Bấm <b>▶ Nghe cả bài</b> hoặc bấm vào từng câu để nghe.")+
+  el.innerHTML=guide("Bấm <b>▶ Nghe cả bài</b> hoặc bấm vào từng câu để nghe.")+tbAudioHTML()+
    `<div style="margin-bottom:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn p" id="playAll">▶ Nghe cả bài</button><button class="btn" id="toSh">🎬 Sang Video shadowing</button></div>
    <div class="dlg">${DLG().map((d,i)=>`${d.sec&&(i===0||DLG()[i-1].sec!==d.sec)?`<div class="dsec">📖 ${esc(d.sec)}</div>`:""}${(()=>{ const u=(Array.isArray(d.imgs)?d.imgs:d.img?[d.img]:[]).filter(u=>/^(data:image\/(webp|png|jpe?g|gif);base64,|https:\/\/)/.test(String(u))); return u.length?`<div class="dsec-img">${u.map(x=>`<img src="${esc(x)}" alt="Tranh minh họa" loading="lazy" title="Bấm để phóng to">`).join("")}</div>`:""; })()}<div class="bub ${d.s==="B"?"r":""}" data-i="${i}" data-zh="${esc(d.zh)}" data-vi="${esc(d.vi)}"><div class="who"><div class="av">${esc(AVOF(d))}</div><div class="wn zh">${esc(d.n||WHO(d.s).name)}</div></div><div class="tx"><div class="zhs zh">${zhLine(tok(d.zh))}</div><div class="vi">${esc(d.vi)}</div></div></div>`).join("")}</div>`;
   let tk=0;
@@ -4708,7 +4730,7 @@ function rDialog(el){
       u.onend=()=>{ if(my!==tk) return; if(chain&&i<DLG().length-1) setTimeout(()=>playLine(i+1,true),350); else document.querySelectorAll(".bub").forEach(b=>b.classList.remove("play")); };
       speechSynthesis.speak(u); }catch(e){} };
   el.querySelectorAll(".bub").forEach(b=>b.onclick=e=>{ if(e.target.closest(".w")) return; playLine(+b.dataset.i,false); });
-  $("#playAll").onclick=()=>playLine(0,true); $("#toSh").onclick=()=>go(5);
+  $("#playAll").onclick=()=>playLine(0,true); $("#toSh").onclick=()=>go(5); tbAudioBind(el);
   el.querySelectorAll(".dsec-img img").forEach(im=>im.onclick=()=>{ const m=modal(`<h3>🖼 Tranh minh họa<button class="x" data-close>×</button></h3><img class="tb-img-big" alt="">`,true); m.querySelector(".tb-img-big").src=im.src; });
   markDone(4);
 }
