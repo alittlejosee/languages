@@ -2053,9 +2053,9 @@ body{font-family:"Twemoji Country Flags","Nunito","Be Vietnam Pro",system-ui,san
 .ws-tb{border:2px solid var(--p-soft);background:#fff;color:var(--p-dark);font:inherit;font-weight:800;font-size:13px;border-radius:99px;padding:6px 13px;cursor:pointer}.ws-tb:hover{background:var(--p-softer)}
 .ws-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,280px);gap:16px;background:var(--p-softer);border:2px solid var(--p-soft);border-radius:24px;padding:14px}
 .ws-board{container-type:inline-size;min-width:0;overflow:hidden;background:#fff;border-radius:20px;padding:12px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
-.ws-grid{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));width:100%;user-select:none;-webkit-user-select:none;touch-action:none;max-width:560px;margin:0 auto}
-.ws-c{position:relative;z-index:1;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-weight:800;color:#1c2a38;cursor:pointer;min-width:0;overflow:hidden;line-height:1;font-size:min(6.2cqw,26px)}
-.ws-grid.lat .ws-c{font-size:min(5.4cqw,22px)}
+.ws-grid{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));width:100%;user-select:none;-webkit-user-select:none;touch-action:none;max-width:620px;margin:0 auto}
+.ws-c{position:relative;z-index:1;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-weight:800;color:#1c2a38;cursor:pointer;min-width:0;overflow:hidden;line-height:1;font-size:var(--fs,20px)}
+
 .ws-ov{position:absolute;inset:0;pointer-events:none;z-index:0}.ws-pill{pointer-events:none;position:absolute;border-radius:99px;opacity:.62;transform-origin:center}.ws-pill.tmp{opacity:.9;outline:2px dashed var(--p)}
 .ws-grid.bad{animation:wsShake .3s}@keyframes wsShake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 .ws-list{display:flex;flex-direction:column;gap:8px;max-height:560px;overflow:auto;padding-right:4px}.ws-lh{font-weight:900;color:var(--p-dark);font-size:15px}
@@ -2159,6 +2159,11 @@ body.hf-script h1,body.hf-script h2,body.hf-script .sec-h h2{font-weight:400!imp
 .guest-box .btn.p{background:var(--p-dark);border-color:var(--p-dark);color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.15)}
 .guest-box .btn:not(.p){color:var(--p-dark);border:2px solid var(--p);background:#fff}
 @media(max-width:900px){.guest-box .btn{font-size:13.5px!important;padding:7px 12px!important}}
+
+.ws{container-type:inline-size}
+.ws-wrap{grid-template-columns:minmax(0,2fr) minmax(180px,1fr)!important}
+.ws-it{padding:6px 11px!important;gap:7px!important}.ws-vi{font-size:13.5px!important}
+@container (max-width:760px){.ws-wrap{grid-template-columns:1fr!important}.ws-list{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));max-height:none!important}.ws-lh{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -4744,7 +4749,7 @@ function wordSearch(box,pool,opt){ opt=opt||{}; const l=CUR_LANG;
      <div class="ws-wrap"><div class="ws-board"><div class="ws-grid ${latin?"lat":"zh"}" style="--n:${N}">${G.map((row,r)=>row.map((ch,c)=>`<span class="ws-c" data-r="${r}" data-c="${c}">${esc(ch)}</span>`).join("")).join("")}<div class="ws-ov"></div></div></div>
       <div class="ws-list"><div class="ws-lh">Từ cần tìm</div>${W.map((v,i)=>{ const f=S.found.includes(i); return `<button class="ws-it${f?" f":""}" data-wi="${i}" style="--c:${v.col}"><i></i><span class="ws-vi">${esc(v.vi)}</span>${S.hint||f?`<b class="ws-w ${latin?"":"zh"}">${esc(v.w)}</b>`:(v.py&&!latin?`<b class="ws-w">${esc(v.py)}</b>`:"")}</button>`; }).join("")}</div></div>
      ${fin?`<div class="vx3-perf">🎉 Tìm đủ ${W.length} từ trong ${Math.round((Date.now()-S.t0)/1000)} giây!</div>`:""}</div>`;
-    const grid=box.querySelector(".ws-grid"), ov=box.querySelector(".ws-ov");
+    const grid=box.querySelector(".ws-grid"), ov=box.querySelector(".ws-ov"); const fit=()=>{ const w=grid.clientWidth; if(w) grid.style.setProperty("--fs",Math.max(14,Math.min(34,w/N*(latin?.5:.6)))+"px"); }; fit(); if(window.ResizeObserver){ const ro=new ResizeObserver(()=>{ if(!grid.isConnected){ ro.disconnect(); return; } fit(); paint&&requestAnimationFrame(()=>paint()); }); ro.observe(grid); }
     const cell=(r,c)=>grid.querySelector(`.ws-c[data-r="${r}"][data-c="${c}"]`);
     const pill=(r,c,er,ec,col,tmp)=>{ const a=cell(r,c), b=cell(er,ec); if(!a||!b) return; const g=grid.getBoundingClientRect(), A=a.getBoundingClientRect(), B=b.getBoundingClientRect();
       const x1=A.left+A.width/2-g.left, y1=A.top+A.height/2-g.top, x2=B.left+B.width/2-g.left, y2=B.top+B.height/2-g.top; const h=A.height*.84, len=Math.hypot(x2-x1,y2-y1)+h;
