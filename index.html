@@ -2164,6 +2164,15 @@ body.hf-script h1,body.hf-script h2,body.hf-script .sec-h h2{font-weight:400!imp
 .ws-wrap{grid-template-columns:minmax(0,2fr) minmax(180px,1fr)!important}
 .ws-it{padding:6px 11px!important;gap:7px!important}.ws-vi{font-size:13.5px!important}
 @container (max-width:760px){.ws-wrap{grid-template-columns:1fr!important}.ws-list{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));max-height:none!important}.ws-lh{grid-column:1/-1}}
+
+.mm-stage.gv{display:block;padding:14px}.mm-stage.gv .mm-ctr{margin-bottom:16px}.mm-stage.gv .mm-cn{max-width:none;align-items:flex-start;text-align:left;display:inline-flex}
+.mm-stage.gv .mm-cols{gap:16px}.mm-stage.gv .mm-br{flex-direction:column;align-items:stretch;gap:8px;padding-left:26px}
+.mm-stage.gv .mm-bn{flex:none;width:100%;max-width:none;white-space:normal;overflow:visible;text-overflow:clip;font-size:15px;padding:9px 14px;justify-content:flex-start}
+.mm-stage.gv .mm-bn span{flex:1;white-space:normal;overflow:visible}
+.mm-stage.gv .mm-leaves{flex-direction:column;flex-wrap:nowrap;margin-left:12px;padding-left:14px}
+.mm-stage.gv .mm-leaf{width:100%;box-sizing:border-box}
+.mm-lb{font-style:normal;font-size:11px;font-weight:900;color:var(--c);text-transform:uppercase;letter-spacing:.3px;margin-right:4px;flex-basis:100%}
+.mm-f{flex-direction:column;align-items:flex-start}.mm-f span{font-size:15px!important}
 </style>
 </head>
 <body>
@@ -4794,15 +4803,15 @@ function rMind(el){ const STEP=20; if(MM_ST.lid!==LS.id){ MM_ST={tab:"v",hide:fa
   if(MM_ST.tab==="g"&&!hg) MM_ST.tab="v"; if(MM_ST.tab==="v"&&!hv) MM_ST.tab="g";
   const tab=MM_ST.tab, B=mmData(tab), zhCls=(CUR_LANG==="zh"||CUR_LANG==="ja")?"zh":"";
   const title=LS.zh||LS.title||"", sub=LS.vi||"";
-  const leaf=f=>f.f?`<div class="mm-leaf mm-f"><span class="${zhCls}">${esc(f.f)}</span></div>`
-    :`<button class="mm-leaf${f.ex?" mm-ex":""}" data-say="${esc(f.say||"")}" ${f.hv?`title="Hán Việt: ${esc(f.hv)}"`:""}><span class="mm-l1"><b class="${zhCls}">${esc(f.w)}</b>${!f.ex&&f.py?`<i>${esc(f.py)}</i>`:""}</span><span class="mm-vi${MM_ST.hide?" hid":""}">${esc(f.vi||"")}</span></button>`;
+  const leaf=f=>f.f?`<div class="mm-leaf mm-f"><em class="mm-lb">📐 Công thức</em><span class="${zhCls}">${esc(f.f)}</span></div>`
+    :`<button class="mm-leaf${f.ex?" mm-ex":""}" data-say="${esc(f.say||"")}" ${f.hv?`title="Hán Việt: ${esc(f.hv)}"`:""}><span class="mm-l1">${f.ex?`<em class="mm-lb">💬 Ví dụ</em>`:""}<b class="${zhCls}">${esc(f.w)}</b>${!f.ex&&f.py?`<i>${esc(f.py)}</i>`:""}</span><span class="mm-vi${MM_ST.hide?" hid":""}">${esc(f.vi||"")}</span></button>`;
   const branch=(b,bi)=>{ const col=WS_COL[bi%WS_COL.length], cl=MM_ST.closed.has(tab+bi);
     return `<div class="mm-br" style="--c:${col}"><button class="mm-bn" data-tg="${tab+bi}"><span>${esc(b.t)}</span>${b.n?`<small>${b.n}</small>`:""}<em>${cl?"▸":"▾"}</em></button>
       ${cl?"":`<div class="mm-leaves">${b.leaves.map(leaf).join("")}</div>`}</div>`; };
   el.innerHTML=`<div class="mm">
    <div class="mm-top"><div class="vxt-bar">${hv?`<button class="vxt${tab==="v"?" on":""}" data-mt="v"><span>📖</span>Từ vựng</button>`:""}${hg?`<button class="vxt${tab==="g"?" on":""}" data-mt="g"><span>📐</span>Ngữ pháp</button>`:""}</div>
     <div class="ws-tools">${tab==="v"?`<button class="ws-tb" data-mh>${MM_ST.hide?"👀 Hiện nghĩa":"🙈 Ẩn nghĩa"}</button>`:""}<button class="ws-tb" data-mall>${MM_ST.closed.size?"➕ Mở hết":"➖ Thu gọn"}</button></div></div>
-   <div class="mm-stage"><svg class="mm-svg"></svg>
+   <div class="mm-stage${tab==="g"?" gv":""}"><svg class="mm-svg"></svg>
     <div class="mm-ctr"><div class="mm-cn"><b class="${zhCls}">${esc(title)}</b>${sub?`<span>${esc(sub)}</span>`:""}<small>${tab==="v"?`${hv} từ · ${B.length} nhóm`:`${B.length} điểm ngữ pháp`}</small></div></div>
     <div class="mm-cols ${tab==="g"?"g":""}">${B.map(branch).join("")}</div></div>
    <div class="mm-hint">${tab==="v"?"Bấm từ để nghe · bấm tên nhóm để thu gọn":"Bấm câu ví dụ để nghe · bấm tên điểm ngữ pháp để thu gọn"}</div></div>`;
