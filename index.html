@@ -2173,6 +2173,16 @@ body.hf-script h1,body.hf-script h2,body.hf-script .sec-h h2{font-weight:400!imp
 .mm-stage.gv .mm-leaf{width:100%;box-sizing:border-box}
 .mm-lb{font-style:normal;font-size:11px;font-weight:900;color:var(--c);text-transform:uppercase;letter-spacing:.3px;margin-right:4px;flex-basis:100%}
 .mm-f{flex-direction:column;align-items:flex-start}.mm-f span{font-size:15px!important}
+
+@container (max-width:600px){
+ .mm-stage{padding:12px 10px!important}.mm-cn{padding:8px 12px}.mm-cn b{font-size:18px}.mm-cn span{font-size:12px}
+ .mm-br{padding-left:20px!important}
+ .mm-bn{font-size:14px;padding:6px 12px}
+ .mm-leaves{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:6px;margin-left:8px!important;padding:2px 0 2px 10px!important}
+ .mm-leaf{width:auto!important;padding:5px 9px;border-radius:10px}
+ .mm-leaf b{font-size:17px}.mm-leaf i{font-size:11.5px}.mm-vi{font-size:12px;line-height:1.3}
+ .mm-stage.gv .mm-leaves{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -4790,10 +4800,11 @@ function rSearch(el){ const STEP=19; const all=V().filter(v=>v&&v.w&&v.vi);
   if(all.length<3){ el.innerHTML=`<div class="empty">Bài này chưa đủ từ mới để chơi tìm chữ.</div>`; markDone(STEP); return; }
   el.innerHTML=`<div class="vx3-box" id="lsWs"></div>`; wordSearch(el.querySelector("#lsWs"),all,{max:10,onDone:()=>markDone(STEP)}); }
 /* Sơ đồ tư duy (mindmap) từ vựng / ngữ pháp theo bài */
+const MM_POS={"đt":"Đại từ","đt.":"Đại từ","đgt":"Động từ","đgt.":"Động từ","đg":"Động từ","động từ":"Động từ","dt":"Danh từ","dt.":"Danh từ","danh từ":"Danh từ","tt":"Tính từ","tt.":"Tính từ","tính từ":"Tính từ","pt":"Phó từ","pt.":"Phó từ","phó từ":"Phó từ","lt":"Liên từ","lt.":"Liên từ","trt":"Trợ từ","trt.":"Trợ từ","tr":"Trợ từ","st":"Số từ","st.":"Số từ","lgt":"Lượng từ","lgt.":"Lượng từ","lượng từ":"Lượng từ","gt":"Giới từ","gt.":"Giới từ","tht":"Thán từ","tht.":"Thán từ","cụm từ":"Cụm từ","dtr":"Danh từ riêng","dtr.":"Danh từ riêng","danh từ riêng":"Danh từ riêng","đại từ nghi vấn":"Đại từ nghi vấn"};
 let MM_ST={tab:"v",hide:false,closed:new Set(),lid:null};
 function mmData(tab){ const l=CUR_LANG, han=l==="zh"||l==="ja";
   if(tab==="v"){ const vs=V().filter(v=>v&&v.w); const M=new Map();
-    vs.forEach(v=>{ const k=String(v.tp||"").split(/[,;/]/)[0].trim()||"Từ vựng"; if(!M.has(k)) M.set(k,[]); M.get(k).push(v); });
+    vs.forEach(v=>{ const k0=String(v.tp||"").split(/[,;/]/)[0].trim(); const k=MM_POS[k0.toLowerCase()]||MM_POS[k0.toLowerCase().replace(/\.$/,"")]||(k0?k0.charAt(0).toUpperCase()+k0.slice(1):"Từ vựng"); if(!M.has(k)) M.set(k,[]); M.get(k).push(v); });
     let B=[...M.entries()].map(([k,a])=>({t:k,n:a.length,leaves:a.map(v=>({w:v.w,py:v.py,vi:v.vi,hv:l==="zh"?v.hv:"",say:v.w}))}));
     if(B.length===1&&B[0].leaves.length>8){ const a=B[0].leaves; B=[]; for(let i=0;i<a.length;i+=6) B.push({t:`Nhóm ${B.length+1}`,n:Math.min(6,a.length-i),leaves:a.slice(i,i+6)}); }
     return B; }
@@ -4824,7 +4835,7 @@ function rMind(el){ const STEP=20; if(MM_ST.lid!==LS.id){ MM_ST={tab:"v",hide:fa
       if(wide){ const mx=(cn.r+bn.l)/2; p+=P(`M${cn.r},${cn.cy} C${mx},${cn.cy} ${mx},${bn.cy} ${bn.l},${bn.cy}`,c,3); }
       else { const x=cn.l+12; p+=P(`M${x},${cn.b} L${x},${bn.cy-7} Q${x},${bn.cy} ${x+7},${bn.cy} L${bn.l},${bn.cy}`,c,3); }
       const lv=br.querySelector(".mm-leaves"); if(!lv) return; const q=R(lv);
-      p+= wide?P(`M${bn.r},${bn.cy} L${q.l},${bn.cy}`,c,2.5):P(`M${bn.l+14},${bn.b} L${bn.l+14},${q.t+10} L${q.l},${q.t+10}`,c,2.5); });
+      if(wide) p+=P(`M${bn.r},${bn.cy} L${q.l},${bn.cy}`,c,2.5); });
     svg.innerHTML=p; };
   requestAnimationFrame(wire); setTimeout(wire,350); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(wire);
   if(window.ResizeObserver){ const ro=new ResizeObserver(()=>{ if(!st.isConnected) ro.disconnect(); else wire(); }); ro.observe(st); }
